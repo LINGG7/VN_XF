@@ -6,6 +6,7 @@ using UnityEngine.Events;
 public class MonoManager :BaseManager<MonoManager>
 {
     public MonoController controller;
+    public bool CanRunCoroutines => controller != null && !controller.IsQuitting && controller.isActiveAndEnabled;
     public MonoManager()
     {
         //保证了MonoController对象的唯一性
@@ -47,27 +48,28 @@ public class MonoManager :BaseManager<MonoManager>
 
     public Coroutine StartCoroutine(IEnumerator routine)
     { 
-        return controller.StartCoroutine(routine);
+        return CanRunCoroutines ? controller.StartCoroutine(routine) : null;
     }
 
     public Coroutine StartCoroutine(string methodName, object value)
     {
-        return controller.StartCoroutine(methodName, value);
+        return CanRunCoroutines ? controller.StartCoroutine(methodName, value) : null;
     }
 
     public Coroutine StartCoroutine(string methodName)
     { 
-        return controller.StartCoroutine(methodName);
+        return CanRunCoroutines ? controller.StartCoroutine(methodName) : null;
     }
 
     public Coroutine StartCoroutine_Auto(IEnumerator routine)
     { 
-        return controller.StartCoroutine(routine);
+        return StartCoroutine(routine);
     }
 
     public void StopCoroutine(Coroutine routine)
     {
-        if (routine != null)
+        // Unity destroys the host's coroutines with it. Cleanup may run later.
+        if (controller != null && routine != null)
         {
             controller.StopCoroutine(routine);
         }
@@ -75,6 +77,6 @@ public class MonoManager :BaseManager<MonoManager>
 
     public void StopAllCoroutines()
     { 
-        controller.StopAllCoroutines();
+        if (controller != null) controller.StopAllCoroutines();
     }
 }

@@ -10,9 +10,16 @@ public class EndingPage : MonoBehaviour
     [SerializeField] private Button endingPrevPageButton;
     [SerializeField] private Button endingNextPageButton;
     [SerializeField] private TextMeshProUGUI endingPageText;
+    [SerializeField] private EndingSlot[] albumSlots;
+    [SerializeField] private GalleryBookView albumBook;
+    [SerializeField] private CanvasGroup albumPhotos;
+    [SerializeField] private Sprite[] albumThumbnails;
+    [SerializeField] private string[] albumThumbnailIds;
 
     private int currentEndingPage = 0;
     private const int ENDING_PER_PAGE = 12;
+    private bool UsesAlbum => albumSlots != null && albumSlots.Length > 0;
+    private int EndingsPerPage => UsesAlbum ? albumSlots.Length : ENDING_PER_PAGE;
 
     private EndingDataContainer endingDataContainer;
     private GlobalData globalData;
@@ -67,6 +74,7 @@ public class EndingPage : MonoBehaviour
 
     public void Hide()
     {
+        detailSpriteLoadVersion++;
         if (endingSlotDetail != null)
         {
             endingSlotDetail.Hide();
@@ -100,6 +108,7 @@ public class EndingPage : MonoBehaviour
     private void LoadEndingGallery()
     {
         ClearEndingSlots();
+        if (UsesAlbum) { UpdateAlbumPage(); return; }
 
         if (endingContentTransform == null)
         {
@@ -124,6 +133,7 @@ public class EndingPage : MonoBehaviour
 
     private void UpdateEndingPage()
     {
+        if (UsesAlbum) { UpdateAlbumPage(); return; }
         if (endingContentTransform == null || endingSlotPrefab == null) return;
 
         foreach (Transform child in endingContentTransform)
@@ -160,6 +170,34 @@ public class EndingPage : MonoBehaviour
                 CreateEndingSlot(endingData);
             }
         }
+    }
+
+    private void UpdateAlbumPage()
+    {
+        int totalPages = Mathf.Max(1, Mathf.CeilToInt((float)allEndingData.Count / EndingsPerPage));
+        currentEndingPage = Mathf.Clamp(currentEndingPage, 0, totalPages - 1);
+        endingSlots.Clear();
+        for (int index = 0; index < albumSlots.Length; index++)
+        {
+            var slot = albumSlots[index];
+            if (slot == null) continue;
+            int dataIndex = currentEndingPage * EndingsPerPage + index;
+            bool visible = dataIndex < allEndingData.Count && allEndingData[dataIndex] != null;
+            slot.gameObject.SetActive(visible);
+            if (!visible) continue;
+            var ending = allEndingData[dataIndex];
+            bool unlocked = ending.isUnLocked || (globalData != null && globalData.UnlockedEndings != null && globalData.UnlockedEndings.Contains(ending.EndingID));
+            Sprite thumbnail = null;
+            if (albumThumbnails != null && albumThumbnailIds != null)
+                for (int i = 0; i < albumThumbnails.Length && i < albumThumbnailIds.Length; i++)
+                    if (albumThumbnailIds[i] == ending.EndingID) { thumbnail = albumThumbnails[i]; break; }
+            slot.Init(ending, unlocked, OnEndingSlotClick, thumbnail);
+            slot.SetAlbumNumber(dataIndex + 1);
+            endingSlots.Add(slot);
+        }
+        if (endingPageText != null) endingPageText.text = $"{currentEndingPage + 1:D2}  /  {totalPages:D2}";
+        if (endingPrevPageButton != null) endingPrevPageButton.interactable = currentEndingPage > 0;
+        if (endingNextPageButton != null) endingNextPageButton.interactable = currentEndingPage < totalPages - 1;
     }
 
     private void CreateEndingSlot(VNEnding endingData)
@@ -276,25 +314,29 @@ public class EndingPage : MonoBehaviour
     {
         if (currentEndingPage > 0)
         {
-            currentEndingPage--;
-            UpdateEndingPage();
+            ChangeAlbumPage(currentEndingPage - 1);
         }
     }
 
     private void OnEndingNextPage()
     {
-        int totalPages = Mathf.CeilToInt((float)allEndingData.Count / ENDING_PER_PAGE);
+        int totalPages = Mathf.CeilToInt((float)allEndingData.Count / EndingsPerPage);
         if (totalPages == 0) totalPages = 1;
 
         if (currentEndingPage < totalPages - 1)
         {
-            currentEndingPage++;
-            UpdateEndingPage();
+            ChangeAlbumPage(currentEndingPage + 1);
         }
     }
 
     private void ClearEndingSlots()
     {
+        if (UsesAlbum)
+        {
+            foreach (var slot in albumSlots) if (slot != null) slot.gameObject.SetActive(false);
+            endingSlots.Clear();
+            return;
+        }
         if (endingContentTransform != null)
         {
             foreach (Transform child in endingContentTransform)
@@ -303,6 +345,17 @@ public class EndingPage : MonoBehaviour
             }
         }
         endingSlots.Clear();
+    }
+
+    private void ChangeAlbumPage(int target)
+    {
+        if (UsesAlbum && albumBook != null)
+        {
+            if (albumBook.IsAnimating) return;
+            if (albumBook.TurnContentPage(target > currentEndingPage, albumPhotos, () => { currentEndingPage = target; UpdateEndingPage(); })) return;
+        }
+        currentEndingPage = target;
+        UpdateEndingPage();
     }
 
     private void OnEndingUnlocked(string endingID)

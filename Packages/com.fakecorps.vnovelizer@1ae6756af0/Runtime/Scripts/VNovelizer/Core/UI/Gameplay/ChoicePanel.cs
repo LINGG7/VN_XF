@@ -10,6 +10,10 @@ public class ChoicePanel : BasePanel
     [Header("Choice Fade In")]
     [SerializeField, Min(0f)] private float choiceFadeDuration = 0.3f;
 
+    [Header("Choice Layout")]
+    [SerializeField] private bool expandChoiceWidthToFitText;
+    private const float ChoiceTextHorizontalPadding = 100f;
+
     private Transform container;
     private GameObject choiceItemPrefab;
     private List<GameObject> activeItems = new List<GameObject>();
@@ -132,7 +136,16 @@ public class ChoicePanel : BasePanel
     private void SetupChoiceItem(GameObject btnObj, string text, string command, string selectedFlagKey)
     {
         TMP_Text textComp = btnObj.GetComponentInChildren<TMP_Text>();
-        if (textComp != null) textComp.text = text;
+        if (textComp != null)
+        {
+            textComp.text = text;
+            if (expandChoiceWidthToFitText && btnObj.transform is RectTransform itemRect)
+            {
+                float textWidth = Mathf.Ceil(textComp.preferredWidth + ChoiceTextHorizontalPadding);
+                float width = Mathf.Max(itemRect.sizeDelta.x, textWidth);
+                itemRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+            }
+        }
 
         Transform selected = FindChildRecursive(btnObj.transform, "Selected");
         if (selected != null)

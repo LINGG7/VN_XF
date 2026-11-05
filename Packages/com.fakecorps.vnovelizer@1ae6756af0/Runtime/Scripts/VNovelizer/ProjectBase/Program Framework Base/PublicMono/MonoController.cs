@@ -13,6 +13,7 @@ public class MonoController : MonoBehaviour
     private event UnityAction updateEvent;
     private event UnityAction applicationQuitEvent;
     private event UnityAction<bool> applicationPauseEvent;
+    public bool IsQuitting { get; private set; }
 
     private void Awake()
     {
@@ -31,6 +32,8 @@ public class MonoController : MonoBehaviour
 
     private void OnApplicationQuit()
     {
+        // Set this before listeners run; teardown must not start new coroutines.
+        IsQuitting = true;
         applicationQuitEvent?.Invoke();
     }
 

@@ -23,6 +23,12 @@ public class LoadingProgressPanel : BasePanel
     [Header("其他组件")]
     [SerializeField] private GameObject loadingIcon;         // 加载图标（可选，用于旋转动画）
     [SerializeField] private float iconRotationSpeed = 180f; // 图标旋转速度（度/秒）
+
+    [Header("展示设置")]
+    [SerializeField] private bool showTaskCountDetails = true;
+    [SerializeField] private GameObject failureActionsRoot;
+    [SerializeField] private Button retryButton;
+    [SerializeField] private Button exitButton;
     
     #endregion
     
@@ -30,9 +36,6 @@ public class LoadingProgressPanel : BasePanel
     
     private LoadingProgressManager progressManager;
     private bool isListening = false;
-    private GameObject failureActionsRoot;
-    private Button retryButton;
-    private Button exitButton;
     
     #endregion
     
@@ -123,12 +126,12 @@ public class LoadingProgressPanel : BasePanel
         
         // 调试日志：输出组件查找结果
         Debug.Log($"[LoadingProgressPanel] 组件初始化结果:\n" +
-                  $"  progressBarFill: {(progressBarFill != null ? "✓" : "✗")}\n" +
-                  $"  progressSlider: {(progressSlider != null ? "✓" : "✗")}\n" +
-                  $"  progressText: {(progressText != null ? "✓" : "✗")}\n" +
-                  $"  taskNameText: {(taskNameText != null ? "✓" : "✗")}\n" +
-                  $"  detailText: {(detailText != null ? "✓" : "✗")}\n" +
-                  $"  loadingIcon: {(loadingIcon != null ? "✓" : "✗")}");
+                  $"  progressBarFill: {(progressBarFill != null ? "✓" : "X")}\n" +
+                  $"  progressSlider: {(progressSlider != null ? "✓" : "X")}\n" +
+                  $"  progressText: {(progressText != null ? "✓" : "X")}\n" +
+                  $"  taskNameText: {(taskNameText != null ? "✓" : "X")}\n" +
+                  $"  detailText: {(detailText != null ? "✓" : "X")}\n" +
+                  $"  loadingIcon: {(loadingIcon != null ? "✓" : "X")}");
     }
     
     public override void ShowMe()
@@ -303,7 +306,9 @@ public class LoadingProgressPanel : BasePanel
         // 更新详细信息文本（可选）
         if (detailText != null)
         {
-            if (activeTaskCount > 0)
+            bool showDetails = showTaskCountDetails && activeTaskCount > 0;
+            detailText.gameObject.SetActive(showDetails);
+            if (showDetails)
             {
                 detailText.text = $"正在加载 ({activeTaskCount} 个任务进行中)";
             }
@@ -337,6 +342,7 @@ public class LoadingProgressPanel : BasePanel
         if (detailText != null)
         {
             detailText.text = BuildRemoteContentFailureDetail(operationResult);
+            detailText.gameObject.SetActive(true);
         }
 
         if (loadingIcon != null)
@@ -408,7 +414,7 @@ public class LoadingProgressPanel : BasePanel
 
     private void EnsureFailureActions()
     {
-        if (failureActionsRoot != null)
+        if (failureActionsRoot != null && retryButton != null && exitButton != null)
         {
             return;
         }

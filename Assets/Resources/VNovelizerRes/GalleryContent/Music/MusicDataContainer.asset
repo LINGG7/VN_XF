@@ -18,7 +18,7 @@ MonoBehaviour:
     picturePath: 
     music: {fileID: 8300000, guid: 45b522f3688d13947ac44d9b48fe9e3f, type: 3}
     musicPath: VNovelizerRes/Audio/Music/BGM/1 enhanced alex-morgan-dark-suspense-thriller
-    isUnlocked: 0
+    isUnlocked: 1
   - name: Music2
     picture: {fileID: 0}
     picturePath: 
@@ -30,7 +30,7 @@ MonoBehaviour:
     picturePath: 
     music: {fileID: 8300000, guid: 691d09451133b75469b5a94965e652ad, type: 3}
     musicPath: VNovelizerRes/Audio/Music/BGM/3 enhanced leberch-horror-night
-    isUnlocked: 0
+    isUnlocked: 1
   - name: Music4
     picture: {fileID: 0}
     picturePath: 
@@ -60,7 +60,7 @@ MonoBehaviour:
     picturePath: 
     music: {fileID: 8300000, guid: 596d2f7fcc896e9459e60a8763947f3d, type: 3}
     musicPath: VNovelizerRes/Audio/Music/BGM/8 enhanced suspence-horror
-    isUnlocked: 0
+    isUnlocked: 1
   - name: Music9
     picture: {fileID: 0}
     picturePath: 

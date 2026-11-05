@@ -7,6 +7,7 @@ public class EndingSlotDetail : MonoBehaviour
 {
     [SerializeField] private Image endingImage;
     [SerializeField] private TextMeshProUGUI detailText;
+    [SerializeField] private GalleryOrnamentGraphic detailLabelPaper;
     [SerializeField] private Button closeButton;
     [SerializeField] private Button blockerButton;
     [SerializeField] private float fadeInDuration = 0.18f;
@@ -42,7 +43,24 @@ public class EndingSlotDetail : MonoBehaviour
         if (detailText != null)
         {
             detailText.text = BuildDetailText(endingData, isUnlocked);
+            LayoutDetailLabel();
         }
+    }
+
+    private void LayoutDetailLabel()
+    {
+        if (detailText == null || detailLabelPaper == null) return;
+        var panel = detailText.transform.parent as RectTransform;
+        if (panel == null) return;
+        const float padding = 16f;
+        float maxWidth = Mathf.Max(120f, panel.rect.width - 32f);
+        Vector2 preferred = detailText.GetPreferredValues(detailText.text, maxWidth - padding * 2, Mathf.Infinity);
+        float width = Mathf.Clamp(Mathf.Ceil(preferred.x) + padding * 2, 120f, maxWidth);
+        float height = Mathf.Max(64f, Mathf.Ceil(preferred.y) + 20f);
+        detailLabelPaper.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
+        detailLabelPaper.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+        detailText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width - padding * 2);
+        detailText.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height - 20f);
     }
 
     public void SetSprite(Sprite sprite)

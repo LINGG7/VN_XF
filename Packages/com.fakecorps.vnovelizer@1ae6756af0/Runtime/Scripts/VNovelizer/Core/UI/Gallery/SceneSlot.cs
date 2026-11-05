@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class SceneSlot : MonoBehaviour
 {
@@ -10,12 +11,17 @@ public class SceneSlot : MonoBehaviour
     public bool isUnlocked;
     private System.Action<VNScene> onClickCallback;
     private int spriteLoadVersion;
+    private TMP_Text albumNumber;
+    private GameObject lockedVeil;
+    [SerializeField] private Material albumLockedMaterial;
+    private Sprite albumFallbackSprite;
 
-    public void Init(VNScene sceneData, bool isUnlocked, System.Action<VNScene> onClickCallback)
+    public void Init(VNScene sceneData, bool isUnlocked, System.Action<VNScene> onClickCallback, Sprite albumThumbnail = null)
     {
         this.sceneData = sceneData;
         this.isUnlocked = isUnlocked;
         this.onClickCallback = onClickCallback;
+        albumFallbackSprite = albumThumbnail;
 
         // 初始化控件
         button = GetComponent<Button>();
@@ -25,7 +31,7 @@ public class SceneSlot : MonoBehaviour
         }
 
         // 获取Image
-        Transform imageTransform = transform.Find("Image");
+        Transform imageTransform = transform.Find("PhotoWindow/Image") ?? transform.Find("Image");
         if (imageTransform != null)
         {
             image = imageTransform.GetComponent<Image>();
@@ -46,6 +52,9 @@ public class SceneSlot : MonoBehaviour
             // 确保Image不会阻挡Button的点击
             image.raycastTarget = false;
         }
+        albumNumber = transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();
+        lockedVeil = transform.Find("LockedVeil")?.gameObject;
+        if (lockedVeil != null) lockedVeil.SetActive(!isUnlocked);
 
         // 设置图片
         UpdateImage();
@@ -81,14 +90,23 @@ public class SceneSlot : MonoBehaviour
             return;
         }
 
-        Sprite fallbackSprite = SceneImageLoader.GetFallbackSprite(sceneData, isUnlocked);
+        bool showPhoto = albumLockedMaterial != null || isUnlocked;
+        int version = ++spriteLoadVersion;
+        if (albumLockedMaterial != null) image.material = !isUnlocked ? albumLockedMaterial : null;
+        // The authored album has small local thumbnails. Full paintings are loaded by the detail view.
+        if (albumLockedMaterial != null && albumFallbackSprite != null)
+        {
+            ApplySprite(albumFallbackSprite);
+            image.enabled = true;
+            return;
+        }
+        Sprite fallbackSprite = SceneImageLoader.GetFallbackSprite(sceneData, showPhoto);
         ApplySprite(fallbackSprite);
 
-        string spritePath = SceneImageLoader.GetSpritePath(sceneData, isUnlocked);
-        int version = ++spriteLoadVersion;
+        string spritePath = SceneImageLoader.GetSpritePath(sceneData, showPhoto);
         if (!string.IsNullOrEmpty(spritePath))
         {
-            StartCoroutine(SceneImageLoader.LoadSpriteAsync(sceneData, isUnlocked, sprite =>
+            StartCoroutine(SceneImageLoader.LoadSpriteAsync(sceneData, showPhoto, sprite =>
             {
                 if (this == null || version != spriteLoadVersion)
                 {
@@ -104,8 +122,34 @@ public class SceneSlot : MonoBehaviour
 
     private void ApplySprite(Sprite sprite)
     {
+        if (sprite == null) sprite = albumFallbackSprite;
         image.sprite = sprite;
         image.color = sprite != null ? Color.white : new Color(0.3f, 0.3f, 0.3f, 1f);
+    }
+
+    public void SetAlbumNumber(int number)
+    {
+        if (albumNumber == null) albumNumber = transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();
+        if (albumNumber != null) albumNumber.text = number.ToString("D2");
+    }
+
+    public void CopyAlbumVisualTo(SceneSlot destination)
+    {
+        var sourceImage = transform.Find("PhotoWindow/Image")?.GetComponent<Image>();
+        var targetImage = destination.transform.Find("PhotoWindow/Image")?.GetComponent<Image>();
+        if (sourceImage != null && targetImage != null)
+        {
+            targetImage.sprite = sourceImage.sprite;
+            targetImage.color = sourceImage.color;
+            targetImage.material = sourceImage.material;
+        }
+        var number = transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();
+        var targetNumber = destination.transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();
+        if (number != null && targetNumber != null) targetNumber.text = number.text;
+        var veil = destination.transform.Find("LockedVeil");
+        var sourceVeil = transform.Find("LockedVeil");
+        if (veil != null) veil.gameObject.SetActive(sourceVeil != null && sourceVeil.gameObject.activeSelf);
+        destination.gameObject.SetActive(gameObject.activeSelf);
     }
     /// <summary>
     /// 解锁此场景槽位
@@ -113,6 +157,7 @@ public class SceneSlot : MonoBehaviour
     public void Unlock()
     {
         isUnlocked = true;
+        if (lockedVeil != null) lockedVeil.SetActive(false);
         UpdateImage();
     }
 

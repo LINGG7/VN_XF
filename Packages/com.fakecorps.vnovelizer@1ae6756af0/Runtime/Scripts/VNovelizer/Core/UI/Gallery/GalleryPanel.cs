@@ -30,6 +30,7 @@ public class GalleryPanel : BasePanel
     private GalleryPage currentPage = GalleryPage.Scene;
     private bool openedFromMainMenu;
     private bool isClosing;
+    private GalleryBookView albumBook;
 
     public void SetOpenedFromMainMenu(bool value)
     {
@@ -46,7 +47,19 @@ public class GalleryPanel : BasePanel
 
     private void SwitchPageInternal(GalleryPage page)
     {
+        if (albumBook != null && albumBook.IsAnimating) return;
+        if (albumBook != null && gameObject.activeInHierarchy && page != currentPage)
+        {
+            if (albumBook.IsAnimating) return;
+            if (albumBook.SwitchCategory(() => ApplyPage(page))) return;
+        }
+        ApplyPage(page);
+    }
+
+    private void ApplyPage(GalleryPage page)
+    {
         currentPage = page;
+        if (albumBook != null) albumBook.SetCategory(page);
         
         // 隐藏所有页面
         if (cgPage != null) cgPage.Hide();
@@ -98,7 +111,8 @@ public class GalleryPanel : BasePanel
         musicButton = GetControl<Button>("MusicBtn");
         
         // 获取页面容器
-        pageContainer = transform.Find("PageContainer")?.gameObject;
+        albumBook = GetComponent<GalleryBookView>();
+        pageContainer = (transform.Find("AlbumLayout/PageContainer") ?? transform.Find("PageContainer"))?.gameObject;
         if (pageContainer != null)
         {
             GameObject cgPageObj = pageContainer.transform.Find("CGPage")?.gameObject;
@@ -164,6 +178,7 @@ public class GalleryPanel : BasePanel
     
     public override void HideMe()
     {
+        if (albumBook != null) albumBook.CancelAnimation();
         gameObject.SetActive(false);
         // 页面会自己处理清理
         if (cgPage != null)
@@ -225,6 +240,17 @@ public class GalleryPanel : BasePanel
         }
 
         Image background = button.GetComponent<Image>();
+        if (albumBook != null)
+        {
+            if (background != null) background.color = selected ? new Color(.85f, .87f, .88f) : new Color(.14f, .17f, .24f);
+            foreach (var text in button.GetComponentsInChildren<TextMeshProUGUI>(true))
+                text.color = selected ? new Color(.13f, .17f, .23f) : new Color(.68f, .70f, .75f);
+            var icon = button.transform.Find("BookmarkIcon")?.GetComponent<GalleryOrnamentGraphic>();
+            if (icon != null) icon.color = selected ? new Color(.13f, .17f, .23f) : new Color(.68f, .70f, .75f);
+            var selectedMark = button.transform.Find("SelectedFrame");
+            if (selectedMark != null) selectedMark.gameObject.SetActive(selected);
+            return;
+        }
         if (background != null)
         {
             Color clearColor = new Color(1f, 1f, 1f, 0f);

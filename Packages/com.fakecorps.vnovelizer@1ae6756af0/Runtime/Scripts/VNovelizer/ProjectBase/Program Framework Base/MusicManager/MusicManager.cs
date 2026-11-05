@@ -300,12 +300,25 @@ public class MusicManager : BaseManager<MusicManager>
 
     private void StartFadeOutAndStop(int requestVersion)
     {
+        MonoManager monoManager = MonoManager.GetInstance();
         if (fadeCoroutine != null)
         {
-            MonoManager.GetInstance().StopCoroutine(fadeCoroutine);
+            monoManager.StopCoroutine(fadeCoroutine);
             fadeCoroutine = null;
         }
-        fadeCoroutine = MonoManager.GetInstance().StartCoroutine(FadeOutAndStop(requestVersion));
+        // OnDisable can run after the coroutine host quits or is destroyed.
+        // Stop synchronously during teardown instead of starting another fade.
+        if (!monoManager.CanRunCoroutines)
+        {
+            if (BGM != null)
+            {
+                BGM.Stop();
+                BGM.clip = null;
+            }
+            fadeVolumeFactor = 1f;
+            return;
+        }
+        fadeCoroutine = monoManager.StartCoroutine(FadeOutAndStop(requestVersion));
     }
 
     private IEnumerator FadeOutAndStop(int requestVersion)

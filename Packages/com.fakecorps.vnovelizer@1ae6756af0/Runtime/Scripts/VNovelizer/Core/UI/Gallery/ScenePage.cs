@@ -15,10 +15,15 @@ public class ScenePage : MonoBehaviour
     [SerializeField] private Button scenePrevPageButton;
     [SerializeField] private Button sceneNextPageButton;
     [SerializeField] private TextMeshProUGUI scenePageText;
+    [SerializeField] private SceneSlot[] albumSlots;
+    [SerializeField] private GalleryBookView albumBook;
+    [SerializeField] private Sprite[] albumThumbnails;
+    [SerializeField] private string[] albumThumbnailIds;
     
     // 状态
     private int currentScenePage = 0;
     private const int SCENE_PER_PAGE = 12; // 每页显示的场景数量
+    private int ScenesPerPage => albumSlots != null && albumSlots.Length == 8 ? 8 : SCENE_PER_PAGE;
     
     // 数据
     private SceneDataContainer sceneDataContainer;
@@ -129,6 +134,11 @@ public class ScenePage : MonoBehaviour
     private void LoadSceneGallery()
     {
         ClearSceneSlots();
+        if (albumSlots != null && albumSlots.Length == 8)
+        {
+            UpdateScenePage();
+            return;
+        }
         
         if (sceneContentTransform == null)
         {
@@ -158,6 +168,11 @@ public class ScenePage : MonoBehaviour
     /// </summary>
     private void UpdateScenePage()
     {
+        if (albumSlots != null && albumSlots.Length == 8)
+        {
+            UpdateAlbumPage();
+            return;
+        }
         if (sceneContentTransform == null || sceneSlotPrefab == null) return;
         
         // 清空现有场景槽位
@@ -200,6 +215,35 @@ public class ScenePage : MonoBehaviour
                 CreateSceneSlot(sceneData);
             }
         }
+    }
+
+    private void UpdateAlbumPage()
+    {
+        int totalPages = Mathf.Max(1, Mathf.CeilToInt((float)allSceneData.Count / ScenesPerPage));
+        currentScenePage = Mathf.Clamp(currentScenePage, 0, totalPages - 1);
+        sceneSlots.Clear();
+        for (int slotIndex = 0; slotIndex < albumSlots.Length; slotIndex++)
+        {
+            var slot = albumSlots[slotIndex];
+            if (slot == null) continue;
+            int dataIndex = currentScenePage * ScenesPerPage + slotIndex;
+            bool visible = dataIndex < allSceneData.Count && allSceneData[dataIndex] != null;
+            slot.gameObject.SetActive(visible);
+            if (!visible) continue;
+            var scene = allSceneData[dataIndex];
+            bool unlocked = scene.isUnLocked || (globalData != null && globalData.UnlockedScenes != null &&
+                !string.IsNullOrEmpty(scene.VNscriptID) && globalData.UnlockedScenes.Contains(scene.VNscriptID));
+            Sprite thumbnail = null;
+            if (albumThumbnails != null && albumThumbnailIds != null)
+                for (int i = 0; i < albumThumbnails.Length && i < albumThumbnailIds.Length; i++)
+                    if (albumThumbnailIds[i] == scene.VNscriptID) { thumbnail = albumThumbnails[i]; break; }
+            slot.Init(scene, unlocked, OnSceneSlotClick, thumbnail);
+            slot.SetAlbumNumber(dataIndex + 1);
+            sceneSlots.Add(slot);
+        }
+        if (scenePageText != null) scenePageText.text = $"{currentScenePage + 1:D2}  /  {totalPages:D2}";
+        if (scenePrevPageButton != null) scenePrevPageButton.interactable = currentScenePage > 0;
+        if (sceneNextPageButton != null) sceneNextPageButton.interactable = currentScenePage < totalPages - 1;
     }
     
     /// <summary>
@@ -354,8 +398,7 @@ public class ScenePage : MonoBehaviour
     {
         if (currentScenePage > 0)
         {
-            currentScenePage--;
-            UpdateScenePage();
+            ChangeAlbumPage(currentScenePage - 1);
         }
     }
     
@@ -364,14 +407,28 @@ public class ScenePage : MonoBehaviour
     /// </summary>
     private void OnSceneNextPage()
     {
-        int totalPages = Mathf.CeilToInt((float)allSceneData.Count / SCENE_PER_PAGE);
+        int totalPages = Mathf.CeilToInt((float)allSceneData.Count / ScenesPerPage);
         if (totalPages == 0) totalPages = 1;
         
         if (currentScenePage < totalPages - 1)
         {
-            currentScenePage++;
-            UpdateScenePage();
+            ChangeAlbumPage(currentScenePage + 1);
         }
+    }
+
+    private void ChangeAlbumPage(int target)
+    {
+        if (albumBook != null && albumSlots != null && albumSlots.Length == 8)
+        {
+            if (albumBook.IsAnimating) return;
+            if (albumBook.TurnPage(target > currentScenePage, albumSlots, () =>
+            {
+                currentScenePage = target;
+                UpdateScenePage();
+            })) return;
+        }
+        currentScenePage = target;
+        UpdateScenePage();
     }
     
     /// <summary>
@@ -379,6 +436,12 @@ public class ScenePage : MonoBehaviour
     /// </summary>
     private void ClearSceneSlots()
     {
+        if (albumSlots != null && albumSlots.Length == 8)
+        {
+            foreach (var slot in albumSlots) if (slot != null) slot.gameObject.SetActive(false);
+            sceneSlots.Clear();
+            return;
+        }
         if (sceneContentTransform != null)
         {
             foreach (Transform child in sceneContentTransform)

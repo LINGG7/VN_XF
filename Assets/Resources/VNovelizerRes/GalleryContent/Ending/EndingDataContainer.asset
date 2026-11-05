@@ -13,35 +13,11 @@ MonoBehaviour:
   m_Name: EndingDataContainer
   m_EditorClassIdentifier: 
   endingList:
-  - EndingID: Ending1
-    LockedText: "\u7ED3\u5C40\u4E00\uFF1A\uFF1F\uFF1F\uFF1F"
-    UnlockedText: "\u7ED3\u5C40\u4E00\uFF1A\u3010\u5F03\u7FFC\u8005\u7684\u9668\u843D\u3011"
-    LockedSprite: {fileID: 21300000, guid: 8a2c0e00c8eed5640b1c6f435d8446e1, type: 3}
+  - EndingID: New_Ending_1
+    LockedText: ???
+    UnlockedText: Test
+    LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 21300000, guid: 2571d0b624d60eb4aa08940a22fa3122, type: 3}
-    UnLockedSpritePath: VNovelizerRes/Backgrounds/sntzm_ending3_56
-    isUnLocked: 0
-  - EndingID: Ending2
-    LockedText: "\u7ED3\u5C40\u4E8C\uFF1A\uFF1F\uFF1F\uFF1F"
-    UnlockedText: "\u7ED3\u5C40\u4E8C\uFF1A\u3010\u6076\u9B54\u7684\u53CC\u7FFC\u3011"
-    LockedSprite: {fileID: 21300000, guid: 8a2c0e00c8eed5640b1c6f435d8446e1, type: 3}
-    LockedSpritePath: 
-    UnLockedSprite: {fileID: 21300000, guid: 4960cd2a77dc690438abcbfaf60ccf03, type: 3}
-    UnLockedSpritePath: VNovelizerRes/Backgrounds/sntzm_ending4(2)_56
-    isUnLocked: 0
-  - EndingID: Ending3
-    LockedText: "\u7ED3\u5C40\u4E09\uFF1A\uFF1F\uFF1F\uFF1F"
-    UnlockedText: "\u7ED3\u5C40\u4E09\uFF1A\u3010\u68A6\u4E4B\u6E0A\u3011"
-    LockedSprite: {fileID: 21300000, guid: 8a2c0e00c8eed5640b1c6f435d8446e1, type: 3}
-    LockedSpritePath: 
-    UnLockedSprite: {fileID: 21300000, guid: 5e43db9c840ace442b4ae210a9ca625d, type: 3}
-    UnLockedSpritePath: VNovelizerRes/Backgrounds/sntzm_ending5(3)_28
-    isUnLocked: 0
-  - EndingID: Ending4
-    LockedText: "\u7ED3\u5C40\u56DB\uFF1A\uFF1F\uFF1F\uFF1F"
-    UnlockedText: "\u7ED3\u5C40\u56DB\uFF1A\u3010\u7F6A\u4E4B\u7130\u3011"
-    LockedSprite: {fileID: 21300000, guid: 8a2c0e00c8eed5640b1c6f435d8446e1, type: 3}
-    LockedSpritePath: 
-    UnLockedSprite: {fileID: 21300000, guid: af85cf078e60bcc4984f39a9822a142f, type: 3}
-    UnLockedSpritePath: VNovelizerRes/Backgrounds/sntzm_truth(3)_39
+    UnLockedSprite: {fileID: 21300000, guid: 1db97863ab7f9674fbe0f49298eda543, type: 3}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u673A\u5668\u4EBA\u8BFE\u7A0B_46"
     isUnLocked: 0

@@ -29,13 +29,15 @@ public sealed class ProjectFontManagerWindow : EditorWindow
     public static void ShowWindow() => Open();
     public static ProjectFontManagerWindow Open(int page = 0)
     {
+        bool alreadyOpen = HasOpenInstances<ProjectFontManagerWindow>();
         var window = GetWindow<ProjectFontManagerWindow>("项目字体管理");
+        if (alreadyOpen) window.SelectFont(ProjectFontPipeline.FindProjectFont());
         window.minSize = new Vector2(720, 600); window.tab = page; window.Show(); return window;
     }
     void OnEnable()
     {
         minSize = new Vector2(720, 600);
-        if (targetFont == null) SelectFont(AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(ProjectFontPipeline.DefaultFontPath));
+        SelectFont(ProjectFontPipeline.FindProjectFont());
     }
     void SelectFont(TMP_FontAsset font)
     {

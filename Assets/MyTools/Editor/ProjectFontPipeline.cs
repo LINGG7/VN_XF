@@ -51,7 +51,6 @@ public sealed class ProjectFontApplyResult
 
 public static class ProjectFontPipeline
 {
-    public const string DefaultFontPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/ChillKai SDF 2048 v2.asset";
     public static string ProjectRoot => Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
     public static string OutputDirectory => Path.Combine(ProjectRoot, "output/FontTools");
     public const string LegacyCharacterSetAssetPath = "Assets/TextMesh Pro/Resources/Fonts & Materials/ProjectCharacters.txt";
@@ -134,6 +133,24 @@ public static class ProjectFontPipeline
         if (font == null || !visited.Add(font)) return false;
         if (font.characterLookupTable.ContainsKey(code)) return true;
         return fallbacks && font.fallbackFontAssetTable != null && font.fallbackFontAssetTable.Any(f => Contains(f, code, true, visited));
+    }
+    public static TMP_FontAsset FindProjectFont()
+    {
+        TMP_FontAsset defaultFont = TMP_Settings.LoadDefaultSettings() != null ? TMP_Settings.defaultFontAsset : null;
+        if (defaultFont != null) return defaultFont;
+
+        // An unset or stale TMP Settings reference can still leave fonts assigned in scenes and prefabs.
+        string[] roots = { "Assets" };
+        return AssetDatabase.FindAssets("t:Scene", roots)
+            .Concat(AssetDatabase.FindAssets("t:Prefab", roots))
+            .Select(AssetDatabase.GUIDToAssetPath)
+            .SelectMany(path => AssetDatabase.GetDependencies(path, false))
+            .GroupBy(path => path)
+            .Where(usage => AssetDatabase.GetMainAssetTypeAtPath(usage.Key) == typeof(TMP_FontAsset))
+            .OrderByDescending(usage => usage.Count())
+            .ThenBy(usage => usage.Key, StringComparer.Ordinal)
+            .Select(usage => AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(usage.Key))
+            .FirstOrDefault(font => font != null);
     }
     public static Font ResolveSource(TMP_FontAsset font)
     {

@@ -30,6 +30,11 @@ public class MusicPage : MonoBehaviour
     [SerializeField] private Slider progressSlider; // 播放进度条
     [SerializeField] private Slider volumeSlider; // 音量进度条
     [SerializeField] private TextMeshProUGUI progressText; // 播放进度文本（如：2:45/3:12）
+    [Header("Authored album presentation")]
+    [SerializeField] private MusicSlot albumSlotTemplate;
+    [SerializeField] private TextMeshProUGUI albumTrackTitle;
+    [SerializeField] private TextMeshProUGUI albumDuration;
+    [SerializeField] private GalleryOrnamentGraphic albumPlayPauseIcon;
     
     // 数据
     private MusicDataContainer musicDataContainer;
@@ -290,6 +295,7 @@ public class MusicPage : MonoBehaviour
         }
         
         // 加载音乐槽位预制体
+        if (albumSlotTemplate != null) musicSlotPrefab = albumSlotTemplate.gameObject;
         if (musicSlotPrefab == null)
         {
             string loadPath = VNProjectConfig.Instance.UI_GalleryPath + "/Music";
@@ -508,6 +514,8 @@ public class MusicPage : MonoBehaviour
         
         // 初始化音乐槽位
         slot.Init(music, isUnlocked, OnMusicSlotClick);
+        slot.SetAlbumNumber(index + 1);
+        slotObj.SetActive(true);
         
         musicSlots.Add(slot);
     }
@@ -959,6 +967,7 @@ public class MusicPage : MonoBehaviour
     /// </summary>
     private void UpdateMusicPicture()
     {
+        if (albumTrackTitle != null) albumTrackTitle.text = currentMusic != null ? currentMusic.name : "请选择曲目";
         if (musicPictureImage != null && currentMusic != null)
         {
             musicPictureImage.sprite = MusicAssetLoader.GetFallbackPicture(currentMusic, defaultImage);
@@ -1002,6 +1011,13 @@ public class MusicPage : MonoBehaviour
 
     private void UpdatePlayPauseButton()
     {
+        UpdateMusicSlotSelection();
+        if (albumPlayPauseIcon != null)
+        {
+            albumPlayPauseIcon.ornament = isPlaying ? GalleryOrnamentGraphic.Ornament.PauseCircle : GalleryOrnamentGraphic.Ornament.PlayCircle;
+            albumPlayPauseIcon.SetAllDirty();
+            return;
+        }
         if (playPauseButton == null) return;
         if (playPauseButtonImage == null)
         {
@@ -1062,7 +1078,8 @@ public class MusicPage : MonoBehaviour
         string currentTime = FormatTime(currentSeconds);
         string totalTime = FormatTime(totalSeconds);
         
-        progressText.text = $"{currentTime}/{totalTime}";
+        progressText.text = albumDuration != null ? currentTime : $"{currentTime}/{totalTime}";
+        if (albumDuration != null) albumDuration.text = totalTime;
     }
 
     private void AdvancePlaybackUiTime()
@@ -1165,7 +1182,7 @@ public class MusicPage : MonoBehaviour
             MusicSlot slot = musicSlots[i];
             if (slot != null)
             {
-                slot.SetSelected(i == currentMusicIndex);
+                slot.SetSelected(i == currentMusicIndex, isPlaying);
             }
         }
     }

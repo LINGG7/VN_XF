@@ -17,6 +17,12 @@ public class MusicSlot : MonoBehaviour
     public VNMusic musicData;
     private System.Action<VNMusic> onClickCallback;
     private bool isUnlocked;
+    [SerializeField] private bool albumStyle;
+    [SerializeField] private TextMeshProUGUI albumNumber;
+    [SerializeField] private Graphic albumPaper;
+    [SerializeField] private GalleryOrnamentGraphic albumStatus;
+    [SerializeField] private GalleryOrnamentGraphic albumLock;
+    private bool albumPlaying;
 
     private readonly Color normalBackgroundColor = new Color(0.03f, 0.05f, 0.08f, 0.78f);
     private readonly Color selectedBackgroundColor = new Color(0.16f, 0.10f, 0.07f, 0.92f);
@@ -63,14 +69,20 @@ public class MusicSlot : MonoBehaviour
         UpdateVisualState(false);
     }
 
-    public void SetSelected(bool selected)
+    public void SetSelected(bool selected, bool playing = true)
     {
+        albumPlaying = playing;
         UpdateVisualState(selected);
+    }
+
+    public void SetAlbumNumber(int number)
+    {
+        if (albumNumber != null) albumNumber.text = number.ToString("D2");
     }
 
     private void OnClick()
     {
-        if (onClickCallback != null && musicData != null)
+        if (isUnlocked && onClickCallback != null && musicData != null)
         {
             onClickCallback(musicData);
         }
@@ -79,6 +91,16 @@ public class MusicSlot : MonoBehaviour
     private void UpdateVisualState(bool selected)
     {
         EnsureVisualHierarchy();
+        if (albumStyle)
+        {
+            if(backgroundImage!=null)backgroundImage.color=Color.clear;
+            if(albumPaper!=null)albumPaper.color=selected?new Color(.87f,.90f,.92f,.97f):new Color(.22f,.24f,.29f,.15f);
+            if(nameText!=null)nameText.color=isUnlocked?new Color(.12f,.16f,.21f):new Color(.24f,.26f,.29f,.65f);
+            if(albumStatus!=null){albumStatus.gameObject.SetActive(isUnlocked);albumStatus.ornament=selected&&albumPlaying?GalleryOrnamentGraphic.Ornament.Equalizer:GalleryOrnamentGraphic.Ornament.PlayCircle;albumStatus.SetAllDirty();}
+            if(albumLock!=null)albumLock.gameObject.SetActive(!isUnlocked);
+            if(button!=null){button.targetGraphic=albumPaper;var colors=ColorBlock.defaultColorBlock;colors.highlightedColor=new Color(1.1f,1.1f,1.1f);colors.pressedColor=new Color(.85f,.89f,.94f);colors.selectedColor=Color.white;colors.disabledColor=Color.white;button.colors=colors;}
+            return;
+        }
 
         if (backgroundImage != null)
         {
@@ -123,6 +145,12 @@ public class MusicSlot : MonoBehaviour
 
     private void EnsureVisualHierarchy()
     {
+        if(albumStyle)
+        {
+            if(backgroundImage==null)backgroundImage=GetComponent<Image>();
+            if(nameText==null)nameText=transform.Find("Name")?.GetComponent<TextMeshProUGUI>();
+            return;
+        }
         if (backgroundImage == null)
         {
             backgroundImage = GetComponent<Image>();
