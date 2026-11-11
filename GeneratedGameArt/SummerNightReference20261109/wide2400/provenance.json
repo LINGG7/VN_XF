@@ -1,0 +1,41 @@
+{
+  "route": "built-in image_gen horizontal outpaint; exact-resolution PNG export",
+  "sourceDimensions": [
+    1870,
+    841
+  ],
+  "finalDimensions": [
+    2400,
+    1080
+  ],
+  "image": "Assets/ArtResources/UI/SummerNightTransition/ReferenceLake20261109.png",
+  "imageSha256": "97a0bcda1dcf76656c4cf0eda20480ce0ff4098f8cb29722ac60780edec8c440",
+  "prefab": "Assets/Resources/VNovelizerRes/VNPrefabs/Transitions/SummerNightTransition.prefab",
+  "backgroundRect": [
+    2400,
+    1080
+  ],
+  "foregroundDesign": [
+    1920,
+    1080
+  ],
+  "importerMaxTextureSize": 4096,
+  "verification": {
+    "status": "complete",
+    "sourceResolution": [
+      2400,
+      1080
+    ],
+    "unityPreviewResolution": [
+      2400,
+      1080
+    ],
+    "checks": [
+      "Only Horizon size changed in prefab; foreground and audio/timing preserved",
+      "Background sprite GUID preserved",
+      "Unity editor helper compiles successfully",
+      "Unity import/reference checks and 0/3 second upright-cabin renders passed",
+      "Visual review: both horizontal edges filled with continuous shoreline and lake"
+    ]
+  }
+}

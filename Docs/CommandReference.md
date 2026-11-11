@@ -3,7 +3,7 @@
 本文档依据当前项目源码整理，覆盖框架内置命令、项目自定义命令，以及 `parallel(...)` 组合语法。
 
 - 统计日期：2026-07-27
-- 普通命令：42 个
+- 普通命令：43 个
 - 组合语法：1 个（`parallel`）
 - 当前 CSV 剧本实际使用：19 个普通命令
 
@@ -40,7 +40,7 @@ parallel(wait(0.5);parallel(charmove(L,-300,0,1);charmove(R,300,0,1)))
 一行开始时，系统先更新背景、BGM、立绘和文本，然后执行 Command：
 
 - 大部分命令会在文字打字期间立即开始。
-- 顶层 `jump(...)` 和 `loadscript(...)` 在本行有文本时，会延迟到文字确认后执行。
+- 顶层 `jump(...)`、`loadscript(...)` 和 `blacktransition(...)` 在本行有文本时，会延迟到文字确认后执行。
 - `choice(...)` 会等待文字打完后再显示选项。
 - 不要把 `jump`、`loadscript`、`unlockending` 放入 `parallel`；嵌套在并行组内时不会应用顶层流程延迟规则。
 - `fadeblackout`、`panorama`、`panoramaChoice` 会请求命令结束后自动推进剧情，应当放在该行流程的末尾。
@@ -73,6 +73,7 @@ parallel(wait(0.5);parallel(charmove(L,-300,0,1);charmove(R,300,0,1)))
 | `bgfade` | 淡入切换背景 | 等待 | ✓ |
 | `fadeblackin` | 黑幕淡入 | 启动后返回 | — |
 | `fadeblackout` | 黑幕淡出 | 等待/推进 | — |
+| `blacktransition` | 确认文字后播放顶层黑场，可选展示图片 | 等待/推进 | — |
 | `shake` | 震动屏幕、对话框或立绘 | 启动后返回 | ✓ |
 | `charfadein` | 立绘淡入 | 等待 | ✓ |
 | `charfadeout` | 立绘淡出并隐藏 | 等待 | ✓ |
@@ -268,6 +269,47 @@ fadeblackout(duration)
 
 等待黑幕淡出完成，并登记“本行命令全部完成后自动前进”。建议放在该行末尾。
 
+### `blacktransition`
+
+```text
+blacktransition()
+blacktransition(图片文件名.png)
+blacktransition(图片文件名.png,宽,高,对齐方式,X偏移,Y偏移)
+blacktransition(图片文件名.png,宽,高,对齐方式,X偏移,Y偏移,音效名)
+blacktransition(图片文件名.png,宽,高,对齐方式,X偏移,Y偏移,音效名,黑场渐入秒数,全黑保持秒数,黑场渐出秒数)
+```
+
+- 填在需要过渡的**上一句对话**的 Command 列。文字打完后点击继续才执行。纯黑场在全黑保持阶段开始时进入下一句，保持结束后黑幕渐出。带图片或预制体时，内容开始渐出时进入下一句，内容完全退出后黑幕渐出。无文本行则直接执行。
+- 第八、九、十个参数分别控制**黑场渐入、全黑保持、黑场渐出**的秒数。渐入默认 `1` 秒，保持默认 `0` 秒，渐出省略时沿用渐入时长。支持小数和 `0`，不能为负数。只填写第八个参数时仍将该时长应用于渐入和渐出。
+- 全黑保持阶段发生在黑幕完全变黑后。有图片或预制体时，先完成这段纯黑等待，再开始内容渐入；图片或预制体的展示动画另按其设置执行，内容开始渐出时进入下一句。
+- 图片每次渐变为 `1` 秒，完整显示 `2` 秒（对应 `BlackTransitionCommand` 中的 `FadeDuration` 和 `ImageHoldDuration`）。图片完整显示后，待本行后续命令完成，在显示下一句或跳转目标的同帧开始图片渐出；此时黑幕保持全黑，直到图片完全退出再撤去黑幕。纯黑场在本行命令完成后，将保持和渐出交给独立协程，与下一句同时运行，整个过渡期间继续拦截 UI 输入。
+- 图片放在 `Assets/Resources/VNovelizerRes/Backgrounds/`（配置项 `VNProjectConfig.BackgroundResPath`），也支持该路径下的 Addressables 资源。参数可带或不带扩展名；子目录写作 `子目录/图片名.png`。
+- 第七个参数为可选音效名，在图片开始渐入的同帧触发一次，使用现有音效音量设置；不填图片或图片加载失败回退为纯黑场时，在黑幕开始渐入时触发。音效放在 `Assets/Resources/VNovelizerRes/Audio/SFX/`（配置项 `VNProjectConfig.SFXResPath`）或对应的 Addressables 地址，支持子目录和常见音频扩展名（如 `.wav`、`.mp3`、`.ogg`）；留空不播放。
+- 音效与过渡并行，不等待音效播放完才推进剧情；正常结束后允许尾音自然播完，中断转场时取消该音效，不影响其他音效。音效缺失时由音效系统报告，不阻塞过渡。
+- 可选参数默认值为 `0,0,center,0,0`，可以省略尾部参数，或用空字段跳过中间参数。宽高和偏移采用 `1920×1080` 参考分辨率的 UI 单位，随屏幕缩放；小数使用英文点号。
+- 宽高均为 `0` 或留空时，图片按原比例完整适配屏幕；只指定宽或高时，另一边按原比例计算；两边都指定时，严格使用指定宽高（可能改变原比例）。宽高不能为负数。
+- 对齐方式支持九宫格：`topLeft / top / topRight / left / center / right / bottomLeft / bottom / bottomRight`（不区分大小写），也接受 `左上 / 上 / 右上 / 左 / 中 / 右 / 左下 / 下 / 右下`。图片对应的边或角与屏幕对应位置对齐。
+- X 正值向右、负值向左；Y 正值向上、负值向下，均相对于所选对齐位置偏移。例如右下角向内缩进 40 单位，用 `bottomRight,-40,40`。
+- 图片不存在时警告并继续播放纯黑场，避免卡住剧情。数值或对齐参数无效时警告并使用对应默认值。
+- 运行时创建独立顶层 Canvas，覆盖所有 UI。整个过渡期间禁用 UI 输入模块并阻止剧情快捷键；结束或中断后恢复原有输入状态。
+- 可以写 `blacktransition(图片名)&jump(目标ID)` 或 `blacktransition()&loadscript(剧本名)`，按顺序执行过渡后跳转。放入 `parallel(...)` 时，包含黑场的整个并行组在文字确认后一起启动，成员全部结束后推进剧情。
+
+```text
+blacktransition(提示图.png,800,450,center,0,0)
+blacktransition(提示图.png,800,0,bottomRight,-40,40)
+blacktransition(提示图.png,,,top,0,-80)
+blacktransition(提示图.png,800,450,center,0,0,FireBurn)
+blacktransition(,,,,,,FireBurn)
+blacktransition(prefab:SummerNightTransition)
+blacktransition(prefab:SummerNightTransition,1920,1080,center,0,0,FireBurn)
+blacktransition(,,,,,,,0.5)
+blacktransition(prefab:SummerNightTransition,,,,,,,2)
+blacktransition(,,,,,,,0.5,2,1)
+parallel(playsfx(Clack,1,1);blacktransition(,,,,,,,0.5,2,1))
+```
+
+动态预制体模式：首个参数以 `prefab:` 开头，从 `VNovelizerRes/VNPrefabs/Transitions/` 加载 UI 预制体。根节点需要 `RectTransform`，可通过 `TransitionContent` 设置内容渐变时间、停留时间和默认音效。夏夜主题默认渐变 `1` 秒、停留 `4.5` 秒。第七个参数可覆盖默认音效；开始内容渐入时触发，内容开始渐出时进入下一句，内容完全退出后黑幕才渐出。预制体整体等比缩放，宽高同时指定时作为适配边界。`SummerNightTransitionMotion` 在 Inspector 中开放摩天轮转速、光晕、云层和光点设置。
+
 ### `shake`
 
 ```text
@@ -451,9 +493,18 @@ memoryoff()
 ```text
 playsfx(sfxName)
 playsfx(sfxName,times)
+playsfx(sfxName,times,delay)
 ```
 
-默认播放 1 次。每次等待音效播放完成，多次播放之间间隔 0.05 秒；资源加载最多等待 2 秒。
+默认播放 1 次，延迟为 0。第三个参数为首次播放前的延迟秒数，可使用小数。延迟期间预加载音效，使用非缩放时间计时；音频暂停或应用失焦时暂停计时，中断命令会取消等待。每次等待音效播放完成，多次播放之间间隔 0.05 秒。
+
+例如黑场立即开始，1 秒后播放一次 Clack：
+
+```text
+parallel(playsfx(Clack,1,1);blacktransition())
+```
+
+并行组会等各成员完成后再继续，因此音效长度也会影响下一句的推进时机。
 
 ### `playvideo`
 

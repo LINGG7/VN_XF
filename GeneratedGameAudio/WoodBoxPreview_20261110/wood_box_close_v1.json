@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "sample_rate": 48000,
+  "duration": 0.65,
+  "seed": 621110,
+  "gain": 0.85,
+  "peak_db": -6,
+  "fade_ms": 2,
+  "room": {
+    "delay_ms": 13,
+    "decay": 0.22,
+    "mix": 0.04,
+    "taps": 2
+  },
+  "layers": [
+    {
+      "type": "noise",
+      "start": 0.02,
+      "duration": 0.14,
+      "gain": 0.07,
+      "attack": 0.02,
+      "decay": 0.07,
+      "release": 0.03,
+      "lowpass_hz": 1600
+    },
+    {
+      "type": "noise",
+      "start": 0.17,
+      "duration": 0.055,
+      "gain": 0.32,
+      "attack": 0.0008,
+      "decay": 0.009,
+      "release": 0.01,
+      "lowpass_hz": 4800
+    },
+    {
+      "type": "modal",
+      "start": 0.17,
+      "duration": 0.22,
+      "gain": 0.4,
+      "attack": 0.0005,
+      "release": 0.025,
+      "modes": [
+        {"freq": 310, "gain": 0.8, "decay": 0.022},
+        {"freq": 640, "gain": 0.48, "decay": 0.017},
+        {"freq": 1120, "gain": 0.28, "decay": 0.011},
+        {"freq": 1880, "gain": 0.16, "decay": 0.007}
+      ]
+    },
+    {
+      "type": "modal",
+      "start": 0.193,
+      "duration": 0.09,
+      "gain": 0.075,
+      "attack": 0.0006,
+      "release": 0.015,
+      "modes": [
+        {"freq": 440, "gain": 0.6, "decay": 0.01},
+        {"freq": 970, "gain": 0.25, "decay": 0.006}
+      ]
+    }
+  ]
+}

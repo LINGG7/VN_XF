@@ -1,0 +1,28 @@
+{
+  "art_source": "code",
+  "skill": "game-svg-art",
+  "purpose": "layered black/gold title-card UI ornaments",
+  "canvas": [
+    1920,
+    1080
+  ],
+  "palette": [
+    "#000000",
+    "#d7ac6b",
+    "#ffe2a0",
+    "#8d4d34"
+  ],
+  "stroke": "0.7–2.6 design units",
+  "title_source": "Assets/Resources/VNovelizerRes/Backgrounds/致永不重启的夏夜.png",
+  "assets": [
+    "Cabin.svg",
+    "Cloud.svg",
+    "Dust.svg",
+    "Glow.svg",
+    "Horizon.svg",
+    "Sunset.svg",
+    "WheelRotor.svg",
+    "WheelSupport.svg"
+  ],
+  "prefab_output_proposal": "Assets/Resources/VNovelizerRes/VNPrefabs/Transitions/SummerNightTransition.prefab"
+}

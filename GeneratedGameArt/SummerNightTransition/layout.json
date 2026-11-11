@@ -1,0 +1,82 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "layers": [
+    {
+      "name": "Glow",
+      "x": 405,
+      "y": 670,
+      "w": 1100,
+      "h": 836,
+      "alpha": 0.85
+    },
+    {
+      "name": "Sunset",
+      "x": 405,
+      "y": 710,
+      "w": 480,
+      "h": 480,
+      "alpha": 0.8
+    },
+    {
+      "name": "Horizon",
+      "x": 960,
+      "y": 885,
+      "w": 1920,
+      "h": 350,
+      "alpha": 1
+    },
+    {
+      "name": "Cloud",
+      "x": 610,
+      "y": 640,
+      "w": 850,
+      "h": 182,
+      "alpha": 0.8
+    },
+    {
+      "name": "WheelSupport",
+      "x": 1500,
+      "y": 730,
+      "w": 620,
+      "h": 520,
+      "alpha": 0.8
+    },
+    {
+      "name": "WheelRotor",
+      "x": 1500,
+      "y": 530,
+      "w": 620,
+      "h": 620,
+      "alpha": 0.8
+    },
+    {
+      "name": "Title",
+      "x": 900,
+      "y": 455,
+      "w": 660,
+      "h": 393,
+      "alpha": 1
+    }
+  ],
+  "cabins": {
+    "count": 12,
+    "center": [
+      1500,
+      530
+    ],
+    "radius": 260,
+    "size": [
+      50,
+      65
+    ]
+  },
+  "motion": {
+    "wheelDegreesPerSecond": 10,
+    "glowFrequency": 0.2,
+    "cloudDrift": 40,
+    "holdSeconds": 4.5
+  }
+}

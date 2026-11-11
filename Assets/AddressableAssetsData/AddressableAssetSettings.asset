@@ -142,6 +142,7 @@ MonoBehaviour:
     - VNovelizerRes/Shader
     - VNovelizerRes/VFX/Textures
     - VNovelizerRes/VFX/MainMenuBurn
+    - VNovelizerRes/VNPrefabs/Transitions
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 17276fc68b7e47443ad3310ae2c8cca1, type: 2}

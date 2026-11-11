@@ -1110,7 +1110,8 @@ public partial class VNManager : BaseManager<VNManager>
 
         // 只有当打字机效果完成、语音播放完毕、命令执行完毕、流程协程完毕时，才能触发自动播放
         bool isBusy = isTextDisplaying || isTextTyping || isVoicePlaying ||
-                      CommandManager.GetInstance().IsRunning || _flowCoroutine != null;
+                      CommandManager.GetInstance().IsRunning || _flowCoroutine != null ||
+                      BlackTransitionCommand.IsActive;
 
         if (isAutoPlaying && !isBusy)
         {
@@ -1431,8 +1432,14 @@ public partial class VNManager : BaseManager<VNManager>
 
     private bool ShouldDeferCommandUntilTextConfirmed(string command)
     {
+        // 含黑场的并行组整体等待文字确认，保留成员之间的启动时差。
+        if (IsCommandName(command, "parallel") &&
+            Regex.IsMatch(command, @"(?:\(|;)\s*blacktransition\s*\(", RegexOptions.IgnoreCase))
+            return true;
+
         return IsCommandName(command, "loadscript") ||
-               IsCommandName(command, "jump");
+               IsCommandName(command, "jump") ||
+               IsCommandName(command, "blacktransition");
     }
 
     private bool IsCommandName(string command, string commandName)
@@ -3328,6 +3335,8 @@ public partial class VNManager : BaseManager<VNManager>
         _flowCoroutine = null;
 
         bool shouldAdvanceAfterCommands = ConsumeAdvanceAfterCommandsRequest();
+        // 本行命令完成后，纯黑保持或内容渐出与下一句/跳转显示在同帧启动。
+        BlackTransitionCommand.RevealPendingTransitions();
         VNDebug.LogVerbose($"[TypingTrace][ExecuteActionsAndContinue] finished currentLineIndex={CurrentLineIndex}, preIndex={preIndex}, shouldAdvanceAfterCommands={shouldAdvanceAfterCommands}");
 
         GameStateManager stateManager = GameStateManager.GetInstance();

@@ -106,4 +106,7 @@ public class ElementSprite
     public string Element; // 情绪名称
     public Sprite Sprite;  // 对应立绘
     public string SpritePath = ""; // Addressables/Resources key for remote loading
+
+    [Tooltip("单张立绘的额外位置偏移，与角色整体 Offset 相加；X 向右为正，Y 向上为正。头像不使用此设置。")]
+    public Vector2 Offset = Vector2.zero;
 }

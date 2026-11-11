@@ -265,7 +265,10 @@ public class CharacterEditorWindow : EditorWindow
         configPane.Add(scaleField);
 
         // Offset (Vector2)
-        var offsetField = new Vector2Field("偏移 (Offset)") { value = profile.offset };
+        var offsetField = new Vector2Field("角色偏移 (Offset)") {
+            value = profile.offset,
+            tooltip = "角色所有立绘共用的偏移，会与每张立绘的独立 Offset 相加。"
+        };
         offsetField.style.marginBottom = 5;
         offsetField.RegisterValueChangedCallback(evt => {
             profile.offset = evt.newValue;
@@ -379,7 +382,7 @@ public class CharacterEditorWindow : EditorWindow
         }, () => RemoveSelectedListItem(profile.ElementSprites, profile, elementListView));
         expressionContainer.Add(header);
 
-        elementListView = CreateStyledListView(profile.ElementSprites, profile, elementListView);
+        elementListView = CreateStyledListView(profile.ElementSprites, profile, true);
         expressionContainer.Add(elementListView);
     }
 
@@ -392,18 +395,19 @@ public class CharacterEditorWindow : EditorWindow
         }, () => RemoveSelectedListItem(profile.HeadSprites, profile, headSpriteListView));
         headContainer.Add(header);
 
-        headSpriteListView = CreateStyledListView(profile.HeadSprites, profile, headSpriteListView);
+        headSpriteListView = CreateStyledListView(profile.HeadSprites, profile, false);
         headContainer.Add(headSpriteListView);
     }
 
-    private ListView CreateStyledListView(List<ElementSprite> sourceList, CharacterProfile profile, ListView existingView)
+    private ListView CreateStyledListView(List<ElementSprite> sourceList, CharacterProfile profile, bool showOffset)
     {
         var listView = new ListView();
         listView.style.flexGrow = 1;
-        listView.fixedItemHeight = 58; // 行高
+        listView.fixedItemHeight = showOffset ? 84 : 58;
         listView.itemsSource = sourceList;
-        listView.makeItem = () => CreateListItem();
+        listView.makeItem = () => CreateListItem(showOffset);
         listView.bindItem = (e, i) => BindListItem(e, i, sourceList, profile, listView);
+        listView.unbindItem = (e, i) => e.userData = null;
 
         // 选中时更新预览
         listView.selectionChanged += (items) => {
@@ -414,7 +418,15 @@ public class CharacterEditorWindow : EditorWindow
     }
 
     // --- Item 渲染 ---
-    private VisualElement CreateListItem()
+    private sealed class SpriteListItemBinding
+    {
+        public ElementSprite Data;
+        public CharacterProfile Profile;
+        public List<ElementSprite> List;
+        public ListView View;
+    }
+
+    private VisualElement CreateListItem(bool showOffset)
     {
         var container = new VisualElement();
         container.style.flexDirection = FlexDirection.Column;
@@ -440,55 +452,78 @@ public class CharacterEditorWindow : EditorWindow
         topRow.Add(delBtn);
         container.Add(topRow);
         container.Add(pathField);
-        return container;
-    }
 
-    private void BindListItem(VisualElement element, int index, List<ElementSprite> list, CharacterProfile profile, ListView listView)
-    {
-        if (index >= list.Count) return;
-        var data = list[index];
-
-        var nameField = element.Q<TextField>("Name");
-        var spriteField = element.Q<ObjectField>("Sprite");
-        var pathField = element.Q<TextField>("Path");
-        var delBtn = element.Q<Button>("Delete");
-
-        nameField.SetValueWithoutNotify(data.Element);
-        spriteField.SetValueWithoutNotify(data.Sprite);
-        pathField.SetValueWithoutNotify(data.SpritePath ?? string.Empty);
-
-        // 交互逻辑
+        // 回调只注册一次，始终读取当前绑定的数据，避免列表复用行时修改其他立绘。
         nameField.RegisterValueChangedCallback(evt => {
-            data.Element = evt.newValue;
-            EditorUtility.SetDirty(profile);
+            if (!(container.userData is SpriteListItemBinding binding)) return;
+            binding.Data.Element = evt.newValue;
+            EditorUtility.SetDirty(binding.Profile);
         });
 
         spriteField.RegisterValueChangedCallback(evt => {
-            data.Sprite = evt.newValue as Sprite;
-            data.SpritePath = BuildRemoteAssetKey(data.Sprite);
-            pathField.SetValueWithoutNotify(data.SpritePath);
-            EditorUtility.SetDirty(profile);
-            if (listView.selectedIndex == index) UpdatePreview(data.Sprite);
+            if (!(container.userData is SpriteListItemBinding binding)) return;
+            binding.Data.Sprite = evt.newValue as Sprite;
+            binding.Data.SpritePath = BuildRemoteAssetKey(binding.Data.Sprite);
+            pathField.SetValueWithoutNotify(binding.Data.SpritePath);
+            EditorUtility.SetDirty(binding.Profile);
+            if (binding.View.selectedItem == binding.Data) UpdatePreview(binding.Data.Sprite);
         });
 
         pathField.RegisterValueChangedCallback(evt => {
-            data.SpritePath = evt.newValue;
-            EditorUtility.SetDirty(profile);
+            if (!(container.userData is SpriteListItemBinding binding)) return;
+            binding.Data.SpritePath = evt.newValue;
+            EditorUtility.SetDirty(binding.Profile);
         });
 
         // 聚焦时自动选中行
         EventCallback<FocusInEvent> onFocus = (evt) => {
-            if (listView.selectedIndex != index)
+            if (!(container.userData is SpriteListItemBinding binding)) return;
+            int index = binding.List.IndexOf(binding.Data);
+            if (index >= 0 && binding.View.selectedIndex != index)
             {
-                listView.SetSelection(index);
-                UpdatePreview(data.Sprite);
+                binding.View.SetSelection(index);
+                UpdatePreview(binding.Data.Sprite);
             }
         };
         nameField.RegisterCallback(onFocus);
         spriteField.RegisterCallback(onFocus);
         pathField.RegisterCallback(onFocus);
 
-        delBtn.clicked += () => RemoveListItem(list, profile, listView, index);
+        if (showOffset)
+        {
+            var spriteOffsetField = new Vector2Field("立绘偏移 (Offset)") {
+                name = "Offset",
+                tooltip = "当前立绘的额外偏移，与角色偏移相加。X 向右为正，Y 向上为正；0 表示不额外偏移。"
+            };
+            spriteOffsetField.style.marginTop = 1;
+            spriteOffsetField.RegisterValueChangedCallback(evt => {
+                if (!(container.userData is SpriteListItemBinding binding)) return;
+                binding.Data.Offset = evt.newValue;
+                EditorUtility.SetDirty(binding.Profile);
+            });
+            spriteOffsetField.RegisterCallback(onFocus);
+            container.Add(spriteOffsetField);
+        }
+
+        delBtn.clicked += () => {
+            if (!(container.userData is SpriteListItemBinding binding)) return;
+            RemoveListItem(binding.List, binding.Profile, binding.View, binding.List.IndexOf(binding.Data));
+        };
+        return container;
+    }
+
+    private void BindListItem(VisualElement element, int index, List<ElementSprite> list, CharacterProfile profile, ListView listView)
+    {
+        if (index < 0 || index >= list.Count) return;
+        var data = list[index];
+        element.userData = new SpriteListItemBinding {
+            Data = data, Profile = profile, List = list, View = listView
+        };
+
+        element.Q<TextField>("Name").SetValueWithoutNotify(data.Element);
+        element.Q<ObjectField>("Sprite").SetValueWithoutNotify(data.Sprite);
+        element.Q<TextField>("Path").SetValueWithoutNotify(data.SpritePath ?? string.Empty);
+        element.Q<Vector2Field>("Offset")?.SetValueWithoutNotify(data.Offset);
     }
 
     // --- 辅助方法 ---

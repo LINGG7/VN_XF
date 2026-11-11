@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1",
+    "cell": "K2",
+    "before": "",
+    "after": "bgfade(忽视异常（上）_7,1)"
+  },
+  {
+    "id": "5",
+    "cell": "D5",
+    "before": "",
+    "after": "希芙_0"
+  },
+  {
+    "id": "5",
+    "cell": "K5",
+    "before": "",
+    "after": "charfadein(L,1)"
+  },
+  {
+    "id": "6",
+    "cell": "D6",
+    "before": "",
+    "after": "希芙_0"
+  },
+  {
+    "id": "7",
+    "cell": "D7",
+    "before": "",
+    "after": "希芙_0"
+  },
+  {
+    "id": "7",
+    "cell": "K7",
+    "before": "",
+    "after": "charfadeout(L,1)"
+  },
+  {
+    "id": "14",
+    "cell": "D14",
+    "before": "",
+    "after": "希芙_0"
+  },
+  {
+    "id": "14",
+    "cell": "K14",
+    "before": "",
+    "after": "charfadein(L,1)"
+  },
+  {
+    "id": "15",
+    "cell": "D15",
+    "before": "",
+    "after": "希芙_0"
+  },
+  {
+    "id": "15",
+    "cell": "K15",
+    "before": "",
+    "after": "charfadeout(L,1)&bgfade(家中谈话（上）_89,1)"
+  },
+  {
+    "id": "16",
+    "cell": "K16",
+    "before": "jump(17)",
+    "after": "bgfade(忽视异常（上）_7,1)&jump(17)"
+  },
+  {
+    "id": "22",
+    "cell": "K21",
+    "before": "",
+    "after": "bgfade(家中谈话（下）_22,1)"
+  },
+  {
+    "id": "30",
+    "cell": "K29",
+    "before": "",
+    "after": "bgfade(家中谈话（下）_30,1)"
+  },
+  {
+    "id": "37",
+    "cell": "K36",
+    "before": "",
+    "after": "bgfade(家中谈话（下）_37,1)"
+  },
+  {
+    "id": "20",
+    "cell": "K92",
+    "before": "",
+    "after": "bgfade(家中谈话（上）_52,1)"
+  },
+  {
+    "id": "23",
+    "cell": "K94",
+    "before": "jump(24)",
+    "after": "bgfade(家中谈话（下）_22,1)&jump(24)"
+  }
+]

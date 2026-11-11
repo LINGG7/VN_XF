@@ -1,14 +1,16 @@
 using System.Collections;
+using System.Globalization;
 using UnityEngine;
 
 namespace VNovelizer.Core.Commands
 {
     /// <summary>
     /// 播放音效命令
-    /// 格式：playsfx(名称, 次数)
+    /// 格式：playsfx(名称, 次数, 延迟秒数)，次数和延迟可省略。
     /// 示例1：playsfx(click, 1) -> 播放一次点击音效
     /// 示例2：playsfx(click, 3) -> 播放3次点击音效
     /// 示例3：playsfx(click) -> 播放一次（默认）
+    /// 示例4：playsfx(click, 1, 1) -> 延迟1秒后播放一次
     /// </summary>
     public class PlaySFXCommand : VNCommand
     {
@@ -39,7 +41,7 @@ namespace VNovelizer.Core.Commands
                 yield break;
             }
 
-            // 解析参数：名称, 次数
+            // 解析参数：名称, 次数, 首次播放前的延迟秒数
             string[] parts = args.Split(',');
             string sfxName = parts[0].Trim();
             if (string.IsNullOrEmpty(sfxName)) yield break;
@@ -60,11 +62,35 @@ namespace VNovelizer.Core.Commands
                 yield break;
             }
 
+            float delay = 0f;
+            if (parts.Length >= 3 && !string.IsNullOrWhiteSpace(parts[2]))
+            {
+                if (!float.TryParse(parts[2].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out delay) ||
+                    float.IsNaN(delay) || float.IsInfinity(delay) || delay < 0f)
+                {
+                    Debug.LogWarning($"[PlaySFX] 延迟必须是非负秒数，使用默认值0。参数: {parts[2]}");
+                    delay = 0f;
+                }
+            }
+
             Debug.Log($"[PlaySFX] 准备播放音效: {sfxName}, 次数: {times}");
 
             MusicManager music = MusicManager.GetInstance();
             try
             {
+                if (delay > 0f)
+                {
+                    music.PreloadSFX(sfxName);
+                    float elapsed = 0f;
+                    while (!interrupted && elapsed < delay)
+                    {
+                        yield return null;
+                        if (!AudioListener.pause && Application.isFocused)
+                            elapsed += Time.unscaledDeltaTime;
+                    }
+                    if (interrupted) yield break;
+                }
+
                 for (int i = 0; i < times && !interrupted; i++)
                 {
                     activePlayback = music.PlaySFXTracked(sfxName, false);

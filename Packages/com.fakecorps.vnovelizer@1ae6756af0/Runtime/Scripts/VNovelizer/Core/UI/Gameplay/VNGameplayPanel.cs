@@ -1408,7 +1408,7 @@ public class VNGameplayPanel : BasePanel
 
         if (spriteEntry.Sprite != null)
         {
-            ApplyCharacterSprite(position, charImage, profile, spriteEntry.Sprite);
+            ApplyCharacterSprite(position, charImage, profile, spriteEntry.Sprite, spriteEntry.Offset);
         }
         else
         {
@@ -1425,7 +1425,7 @@ public class VNGameplayPanel : BasePanel
 
             if (sprite != null)
             {
-                ApplyCharacterSprite(position, charImage, profile, sprite);
+                ApplyCharacterSprite(position, charImage, profile, sprite, spriteEntry.Offset);
             }
         }));
     }
@@ -1463,7 +1463,7 @@ public class VNGameplayPanel : BasePanel
         return characterSpriteLoadVersions.TryGetValue(key, out int current) && current == version;
     }
 
-    private void ApplyCharacterSprite(string position, Image charImage, CharacterProfile profile, Sprite sprite)
+    private void ApplyCharacterSprite(string position, Image charImage, CharacterProfile profile, Sprite sprite, Vector2 spriteOffset)
     {
         if (charImage == null || profile == null || sprite == null)
         {
@@ -1496,7 +1496,7 @@ public class VNGameplayPanel : BasePanel
         }
 
         Vector2 basePosition = baseCharPositions[posCode];
-        charRect.anchoredPosition = basePosition + profile.offset;
+        charRect.anchoredPosition = basePosition + profile.offset + spriteOffset;
 
         float profileScale = profile.scale > 0 ? profile.scale : 1.0f;
         Vector3 scale = Vector3.one * profileScale;
@@ -1508,7 +1508,7 @@ public class VNGameplayPanel : BasePanel
         }
         charRect.localScale = scale;
 
-        VNDebug.LogVerbose($"[VNGameplayPanel] Applied character sprite {position}({posCode}) - Scale: {profileScale}, Offset: {profile.offset}, Flip: {savedScaleX}, BasePos: {basePosition}, FinalPos: {charRect.anchoredPosition}");
+        VNDebug.LogVerbose($"[VNGameplayPanel] Applied character sprite {position}({posCode}) - Scale: {profileScale}, Offset: {profile.offset}, SpriteOffset: {spriteOffset}, Flip: {savedScaleX}, BasePos: {basePosition}, FinalPos: {charRect.anchoredPosition}");
     }
     private void OnHideCharacter(string position)
     {
@@ -1889,6 +1889,9 @@ public class VNGameplayPanel : BasePanel
 
     private void ToggleUI()
     {
+        if (GameStateManager.GetInstance().CurrentState == GameState.System)
+            return;
+
         isUIHidden = !isUIHidden;
         ApplyHiddenUIState();
     }

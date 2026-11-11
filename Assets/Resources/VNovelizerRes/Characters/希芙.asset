@@ -17,6 +17,19 @@ MonoBehaviour:
   - Element: 0
     Sprite: {fileID: 21300000, guid: 142375bbfd7482b40913d65673a09170, type: 3}
     SpritePath: "VNovelizerRes/CharactersPic/\u5E0C\u8299"
+    Offset: {x: 0, y: 0}
+  - Element: "\u767DT"
+    Sprite: {fileID: 21300000, guid: fcbaf92fb0ad08b45a7fe32a702047bd, type: 3}
+    SpritePath: "VNovelizerRes/CharactersPic/\u5E0C\u8299_\u767DT"
+    Offset: {x: 0, y: 100}
+  - Element: "\u767DT\u5FAE\u5FAE\u60CA\u8BB6"
+    Sprite: {fileID: 21300000, guid: 89856ef7db2e1d54485708504f1d2dc9, type: 3}
+    SpritePath: "VNovelizerRes/CharactersPic/\u5E0C\u8299_\u767DT_\u5FAE\u5FAE\u60CA\u8BB6"
+    Offset: {x: 0, y: 100}
+  - Element: "\u767DT\u6127\u759A\u95ED\u773C"
+    Sprite: {fileID: 21300000, guid: 1bfdef113333aac4f814119ca7e39417, type: 3}
+    SpritePath: "VNovelizerRes/CharactersPic/\u5E0C\u8299_\u767DT_\u6127\u759A\u95ED\u773C"
+    Offset: {x: 0, y: 100}
   HeadSprites: []
   SpeakerBox: {fileID: 0}
   HeadFrame: {fileID: 0}

@@ -1,0 +1,46 @@
+{
+  "route": "built-in image_gen",
+  "reference": "user attached codex-clipboard-57f2cc22-5a97-4ea1-bf23-a7be15bc27ea.png",
+  "assets": [
+    {
+      "path": "Assets\\ArtResources\\UI\\SummerNightTransition\\ReferenceLake20261109.png",
+      "guid": "ccbf1b6ad7ea498d825d31d32b6b4bfc",
+      "sha256": "9d387051c1fb7f8763309dd76a6e5476c9480eb9181362bc67fcc7c784d3df23",
+      "generatedSource": "exec-3ffacf29-c623-4bdc-9ec5-4b2d5f8f6536.png"
+    },
+    {
+      "path": "Assets\\ArtResources\\UI\\SummerNightTransition\\ReferenceTitle20261109.png",
+      "guid": "11b7a28146f14cc8904bf81bf3217433",
+      "sha256": "91ae111008c61991eba4e238d2611875e8a4afcd3f1fbe3f02dbca039f563c5b",
+      "generatedSource": "exec-7bb1c32c-4384-4f09-b339-8446e4cba614.png"
+    },
+    {
+      "path": "Assets\\ArtResources\\UI\\SummerNightTransition\\ReferenceTitleClean20261109.png",
+      "guid": "342d6937769f4b4695339dae8681c395",
+      "sha256": "6bc18a3fef6581ee1db09c1e5e50b3c74521e033ce680a84d03f35c45a24f42b",
+      "generatedSource": "exec-893fe856-c7e7-4352-822d-50be765ecc19.png"
+    }
+  ],
+  "prefab": "Assets\\Resources\\VNovelizerRes\\VNPrefabs\\Transitions\\SummerNightTransition.prefab",
+  "prefabBeforeSha256": "b3cd9ba0a6d0b1cef8eb16616419cb4ce3dc5c2f2655eed85bec9568871a41af",
+  "prefabAfterSha256": "d448d4f6c573bdc6a91297bde9d3b016416e9f2da057705f8eb0624fe823e82e",
+  "prefabMetaSha256": "604161d34b74d93cbc1c9fc90745952e0b4cc7b98a692c43f1d84126d359f6f2",
+  "verification": {
+    "status": "complete",
+    "unityRequest": "39870b20-64e8-427d-bc68-41cf7487363d",
+    "images": 37,
+    "cabins": 12,
+    "particles": 18,
+    "checks": [
+      "Prefab reloaded and rendered in original Unity project",
+      "No missing scripts or sprite references",
+      "All 12 cabins stay upright at 0 and 3 seconds",
+      "Same object/component IDs and prefab GUID",
+      "User timing and Heartbeat sound preserved",
+      "Visual inspection: no exterior frame; final clean title and raised wheel visible"
+    ],
+    "preview0": "8a14ef8b3d593aa4ea9c7883ba40297bfa0e9afdfb11bcc9864ca616be81c283",
+    "preview3": "70451e9b514ffc92ed181f54a89d5ac8e219871e6a89f06f0826084bd91a3232"
+  },
+  "currentRevision": "wide2400/provenance.json"
+}

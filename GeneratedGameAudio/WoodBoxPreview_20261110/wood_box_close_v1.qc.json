@@ -1,0 +1,12 @@
+{
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_width_bytes": 2,
+  "frames": 31200,
+  "duration": 0.65,
+  "peak_dbfs": -6.35,
+  "rms_dbfs": -30.58,
+  "clipped_samples": 0,
+  "tail_peak_last_50ms": 0,
+  "listening_status": "Not auditioned; numeric QC only"
+}

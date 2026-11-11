@@ -111,6 +111,7 @@ namespace VNovelizer.Core.Commands
             RegisterCommand(new CharJumpCommand());
             RegisterCommand(new ChoiceCommand());
             RegisterCommand(new BgFadeCommand());
+            RegisterCommand(new BlackTransitionCommand());
             RegisterCommand(new PanoramaCommand());
             RegisterCommand(new PanoramaChoiceCommand());
             RegisterCommand(new SetTextSpeedCommand());
@@ -501,6 +502,8 @@ namespace VNovelizer.Core.Commands
         public void InterruptAll()
         {
             _interruptGeneration++;
+            // 图片已经退出的转场不再占用命令队列，但黑幕与输入锁仍需一并取消。
+            BlackTransitionCommand.InterruptActiveTransitions();
 
             if (_runningCommands.Count == 0 && _runningParallelGroups.Count == 0) return;
 

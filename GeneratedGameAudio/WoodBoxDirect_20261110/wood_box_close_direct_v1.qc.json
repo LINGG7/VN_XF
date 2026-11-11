@@ -1,0 +1,48 @@
+{
+  "output": "E:\\Unity Projects\\VN_XF\\GeneratedGameAudio\\WoodBoxDirect_20261110\\wood_box_close_direct_v1.wav",
+  "method": "Standalone Python: friction noise, noise-excited damped panel resonators and contact transients",
+  "seed": 20261110,
+  "sample_rate": 48000,
+  "channels": 1,
+  "bit_depth": 16,
+  "duration_seconds": 0.85,
+  "lid_contact_seconds": 0.245,
+  "peak_dbfs": -8.0,
+  "rms_dbfs": -29.55,
+  "clipped_samples": 0,
+  "last_100ms_silent": true,
+  "modes_frequency_weight_decay": [
+    [
+      185,
+      0.09,
+      0.018
+    ],
+    [
+      330,
+      0.28,
+      0.034
+    ],
+    [
+      550,
+      0.22,
+      0.024
+    ],
+    [
+      915,
+      0.12,
+      0.017
+    ],
+    [
+      1480,
+      0.07,
+      0.011
+    ],
+    [
+      2570,
+      0.025,
+      0.005
+    ]
+  ],
+  "sha256": "53de89122bebd897536ac14b8af81ede62abc91e9febac5cb6721bb460063df5",
+  "audition": "Numeric checks passed; listening has not been verified"
+}
