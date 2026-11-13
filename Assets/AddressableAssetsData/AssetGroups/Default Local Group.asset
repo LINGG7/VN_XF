@@ -224,13 +224,6 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Characters
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 1886accb5334c5c4a8c21b9f31f3e287
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u665A\u95F4\u9080\u7EA6\uFF08\u4E0A\uFF09"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 18d7e40fbc62e444f9e8b1b54a2f39dd
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0A\uFF09_43"
     m_ReadOnly: 0
@@ -293,6 +286,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Audio
     - VNovelizerRes/Audio/SFX
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1d3dc4279f1cfc247a343c57a145b3fa
+    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1d4ea9096c960cc41bfff134436352f3
     m_Address: "VNovelizerRes/ExcelVNScripts/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0B\uFF09"
@@ -413,12 +413,12 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2bfff8c56ebf9f547a5d5e9b116fca8d
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0A\uFF09"
+  - m_GUID: 2c3fad9902589b643999984c9b00c063
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_77"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2cd8fefdae456af4b82ad9f51e5fd334
     m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/GalleryPanel
@@ -470,13 +470,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 372ce54fda4f0ae44a2b779e3093b820
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3d4a04a38985e2f4d98203b3168d587f
     m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/Scene/SceneSlot
@@ -707,6 +700,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6023bceb4399b5144a4dcdfdc0353451
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_47"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 602a578e01720b14982453b8bc447fda
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_54"
     m_ReadOnly: 0
@@ -886,13 +886,6 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6f5bf7a318f059644a569400b450f881
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0B\uFF09"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6fdfc78d8ef3fd34daf3338f7b6acd65
     m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_54"
     m_ReadOnly: 0
@@ -1021,6 +1014,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/EndingChoice
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7dda256ff246e8043a0849280fa5a0e2
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_4"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7f54d4de23154d94fa61409e689f2320
     m_Address: "VNovelizerRes/CharactersPic/\u5F90\u5B50\u6021"
     m_ReadOnly: 0
@@ -1058,13 +1058,6 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 81e1f026464877a4eb1bba24c6b7b8b0
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u4E0A\u524D\u67E5\u770B"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 81fbdbf5a03c70043bbe86bf600047ca
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09_45"
@@ -1116,6 +1109,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Audio
     - VNovelizerRes/Audio/SFX
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 869345365fee50a4b910b9cb058f60b8
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_8"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8727e2cafbaf9544e81f7d4931bffe45
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09_6"
@@ -1317,6 +1317,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ed003642ec145440994637924892d58
+    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a0603f2b254b39a4584cc67aa26a77ba
     m_Address: VNovelizerRes/VFX/Partical/FogEffect
     m_ReadOnly: 0
@@ -1324,6 +1331,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/Partical
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a069e1fcb43731246b5983635c20da7f
+    m_Address: "VNovelizerRes/ExcelVNScripts/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a22b4c08440f9b841b3aa0504346c075
     m_Address: VNovelizerRes/VNPrefabs/UI/Settings/VolumePage
@@ -1390,6 +1404,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac3c47fcdf547b0448e4d7404fdfe01f
+    m_Address: "VNovelizerRes/VNScripts/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acd769e10142d4a44a410dd045c4c4fa
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09_4"
     m_ReadOnly: 0
@@ -1406,6 +1427,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ae5b65bfdd20e9c4bbd8376c72d90417
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0A\uFF09_35"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: af291283b13622e4f9e5c6f04012d70e
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_44"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1436,6 +1464,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b27ec03f15f27e7438704b2f333e2897
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_77"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2f188e7c4a3e6a41bca8a8581bc1654
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_16"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1478,6 +1513,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b60b431e1612b1142b8475a360e3f604
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0B\uFF09_2"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b648452cf81523946834517f9bc9990f
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_32"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1758,6 +1800,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d0413c7b5248353419a732ce58ee9036
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_66"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d138d47e5c8d6854cb983703b9075e28
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09_62"
     m_ReadOnly: 0
@@ -1820,13 +1869,6 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/Settings
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: dea24d520ddaf614cb0b8fab7a785505
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e0cc5ab22f4e4b6478b018db8c4033a7
     m_Address: "VNovelizerRes/VNScripts/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09"
     m_ReadOnly: 0
@@ -1857,6 +1899,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e3311dbdf3fa49d4b8ceba6b004856c4
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0B\uFF09_23"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4412afaf22661d4fb5f76016efa777e
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_1"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -2113,6 +2162,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/ExcelVNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe3f53cb7575e7c488a14a670a7028d1
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_42"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fe585ed090ea683488cd7fc08babac21
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09_37"
