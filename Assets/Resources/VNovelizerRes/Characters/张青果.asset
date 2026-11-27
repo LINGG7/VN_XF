@@ -15,12 +15,14 @@ MonoBehaviour:
   CharacterID: "\u5F20\u9752\u679C"
   ElementSprites:
   - Element: 0
-    Sprite: {fileID: 21300000, guid: 35f1a63415e46194482e5f6a50ced2db, type: 3}
-    SpritePath: "VNovelizerRes/CharactersPic/\u5F20\u9752\u679C"
+    Sprite: {fileID: 1501689479, guid: 35f1a63415e46194482e5f6a50ced2db, type: 3}
+    SpritePath: "VNovelizerRes/CharactersPic/\u5F20\u9752\u679C[\u5F20\u9752\u679C_body]"
+    Offset: {x: 0, y: 0}
   HeadSprites:
   - Element: 0
-    Sprite: {fileID: 21300000, guid: 35f1a63415e46194482e5f6a50ced2db, type: 3}
-    SpritePath: "VNovelizerRes/CharactersPic/\u5F20\u9752\u679C"
+    Sprite: {fileID: 2136729522, guid: 35f1a63415e46194482e5f6a50ced2db, type: 3}
+    SpritePath: "VNovelizerRes/CharactersPic/\u5F20\u9752\u679C[\u5F20\u9752\u679C_head]"
+    Offset: {x: 0, y: 0}
   SpeakerBox: {fileID: 0}
   HeadFrame: {fileID: 0}
   scale: 1

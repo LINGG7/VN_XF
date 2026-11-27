@@ -53,11 +53,28 @@ namespace VNovelizer.Core.Commands
 
         public override bool Execute(string args)
         {
-            Debug.LogWarning("blacktransition 需要异步执行，请放在剧本 Command 列中。");
+            Debug.LogWarning($"{CommandName} 需要异步执行，请放在剧本 Command 列中。");
             return false;
         }
 
         public override IEnumerator ExecuteAsync(string args)
+        {
+            PictureLayout layout = ParseArgs(args, out string pictureName, out string soundName, out BlackTimings timings);
+            return PlayTransition(layout, pictureName, soundName, timings);
+        }
+
+        protected IEnumerator PlayTextTransition(float fadeIn, float fadeOut, float textFade, float textHold)
+        {
+            contentFadeDuration = textFade;
+            contentHoldDuration = textHold;
+            return PlayTransition(default, "", "", new BlackTimings { FadeIn = fadeIn, FadeOut = fadeOut });
+        }
+
+        protected virtual CanvasGroup CreateCustomContent(Transform parent) => null;
+        protected virtual void UpdateCustomContent() { }
+        protected virtual void OnBlackFrame() { }
+
+        private IEnumerator PlayTransition(PictureLayout layout, string pictureName, string soundName, BlackTimings timings)
         {
             // 上一句仍在撤去黑幕时，不叠加第二个输入锁。
             interrupted = false;
@@ -68,9 +85,10 @@ namespace VNovelizer.Core.Commands
             activeTransitions.Add(this);
             try
             {
-                PictureLayout layout = ParseArgs(args, out string pictureName, out string soundName, out blackTimings);
+                blackTimings = timings;
                 LockInput();
                 CreateOverlay();
+                contentGroup = CreateCustomContent(overlay.transform);
 
                 // Resources 路径不带扩展名，也兼容填写完整图片文件名。
                 if (pictureName.StartsWith("prefab:", System.StringComparison.OrdinalIgnoreCase))
@@ -99,6 +117,7 @@ namespace VNovelizer.Core.Commands
                 yield return Fade(blackImage, 0f, 1f, blackTimings.FadeIn);
                 // 至少渲染一帧完全黑场，再交接纯黑保持或播放内容。
                 yield return null;
+                if (CanContinue) OnBlackFrame();
 
                 if (CanContinue && HasContent)
                 {
@@ -110,6 +129,7 @@ namespace VNovelizer.Core.Commands
                     float elapsed = 0f;
                     while (CanContinue && elapsed < contentHoldDuration)
                     {
+                        UpdateCustomContent();
                         yield return null;
                         elapsed += Time.unscaledDeltaTime;
                     }
@@ -129,7 +149,7 @@ namespace VNovelizer.Core.Commands
         }
 
         private bool CanContinue => running && overlay != null;
-        private bool HasContent => prefabContent != null || pictureImage.sprite != null;
+        private bool HasContent => contentGroup != null || pictureImage.sprite != null;
 
         private IEnumerator HoldBlack()
         {
@@ -221,7 +241,7 @@ namespace VNovelizer.Core.Commands
             };
         }
 
-        private static float ParseNumber(string[] parts, int index, string label, bool nonNegative, float defaultValue = 0f)
+        protected static float ParseNumber(string[] parts, int index, string label, bool nonNegative, float defaultValue = 0f)
         {
             if (index >= parts.Length || string.IsNullOrWhiteSpace(parts[index])) return defaultValue;
             if (float.TryParse(parts[index].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture,
@@ -345,6 +365,7 @@ namespace VNovelizer.Core.Commands
             float elapsed = 0f;
             while (CanContinue && contentGroup != null && elapsed < contentFadeDuration)
             {
+                UpdateCustomContent();
                 contentGroup.alpha = Mathf.Lerp(from, to, elapsed / contentFadeDuration);
                 yield return null;
                 elapsed += Time.unscaledDeltaTime;

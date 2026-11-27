@@ -463,7 +463,7 @@ public class CharacterEditorWindow : EditorWindow
         spriteField.RegisterValueChangedCallback(evt => {
             if (!(container.userData is SpriteListItemBinding binding)) return;
             binding.Data.Sprite = evt.newValue as Sprite;
-            binding.Data.SpritePath = BuildRemoteAssetKey(binding.Data.Sprite);
+            binding.Data.SpritePath = BuildRemoteAssetKey(binding.Data.Sprite, out _);
             pathField.SetValueWithoutNotify(binding.Data.SpritePath);
             EditorUtility.SetDirty(binding.Profile);
             if (binding.View.selectedItem == binding.Data) UpdatePreview(binding.Data.Sprite);
@@ -580,13 +580,14 @@ public class CharacterEditorWindow : EditorWindow
         bool changed = false;
         foreach (ElementSprite entry in entries)
         {
-            if (entry == null || !string.IsNullOrEmpty(entry.SpritePath))
+            if (entry == null || entry.Sprite == null)
             {
                 continue;
             }
 
-            string spritePath = BuildRemoteAssetKey(entry.Sprite);
-            if (!string.IsNullOrEmpty(spritePath))
+            string spritePath = BuildRemoteAssetKey(entry.Sprite, out string baseKey);
+            if (!string.IsNullOrEmpty(spritePath) && entry.SpritePath != spritePath &&
+                (string.IsNullOrEmpty(entry.SpritePath) || entry.SpritePath == baseKey))
             {
                 entry.SpritePath = spritePath;
                 changed = true;
@@ -596,14 +597,28 @@ public class CharacterEditorWindow : EditorWindow
         return changed;
     }
 
-    private static string BuildRemoteAssetKey(Object asset)
+    private static string BuildRemoteAssetKey(Sprite sprite, out string baseKey)
     {
-        if (asset == null)
+        if (sprite == null)
         {
-            return string.Empty;
+            baseKey = string.Empty;
+            return baseKey;
         }
 
-        string assetPath = AssetDatabase.GetAssetPath(asset);
+        string assetPath = AssetDatabase.GetAssetPath(sprite);
+        baseKey = GetBaseRemoteAssetKey(assetPath);
+        if (!string.IsNullOrEmpty(baseKey) && AssetDatabase.IsSubAsset(sprite) &&
+            AssetImporter.GetAtPath(assetPath) is TextureImporter importer &&
+            importer.spriteImportMode == SpriteImportMode.Multiple)
+        {
+            return $"{baseKey}[{sprite.name}]";
+        }
+
+        return baseKey;
+    }
+
+    private static string GetBaseRemoteAssetKey(string assetPath)
+    {
         if (string.IsNullOrEmpty(assetPath))
         {
             return string.Empty;

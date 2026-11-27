@@ -997,7 +997,7 @@ public partial class VNManager : BaseManager<VNManager>
         PrepareFadeInCharacters(currentLine.Command);
         bool backgroundChanged = UpdateVisualState(currentLine);
         UpdateAudioState(currentLine);
-        UpdateDialogue(currentLine);
+        UpdateDialogue(currentLine, playCommandOverlays: true);
 
         GlobalDataManager.GetInstance().AddReadLineID(currentLine.ID);
         AutoSaveCurrentLine(backgroundChanged);
@@ -1626,7 +1626,9 @@ public partial class VNManager : BaseManager<VNManager>
         }
     }
 
-    private void UpdateDialogue(StoryLine currentLine)
+    internal string OverlayDialogueText { get; private set; }
+
+    private void UpdateDialogue(StoryLine currentLine, bool playCommandOverlays = false)
     {
         // Select controls reference their preceding dialogue instead of replaying its typewriter.
         StoryLine dialogueLine = currentLine;
@@ -1661,10 +1663,14 @@ public partial class VNManager : BaseManager<VNManager>
                 finalText = fallbackToCsv ? dialogueLine.Text : "";
         }
 
+        bool useOverlay = playCommandOverlays && !string.IsNullOrWhiteSpace(finalText) &&
+                          CommandManager.ContainsCommand(currentLine.Command, BlackFloatTextCommand.Name);
+        OverlayDialogueText = useOverlay ? finalText : null;
         _dialogueEventScratch.Clear();
-        _dialogueEventScratch[VNGameEvents.KeySpeaker] = finalSpeaker;
-        _dialogueEventScratch[VNGameEvents.KeyText] = finalText;
-        if (preserveText) _dialogueEventScratch["preserveText"] = "true";
+        _dialogueEventScratch[VNGameEvents.KeySpeaker] = useOverlay ? "" : finalSpeaker;
+        _dialogueEventScratch[VNGameEvents.KeyText] = useOverlay ? "" : finalText;
+        if (useOverlay) _dialogueEventScratch[BlackFloatTextCommand.DialogueEventKey] = "true";
+        if (preserveText || useOverlay) _dialogueEventScratch["preserveText"] = "true";
         EventCenter.GetInstance().EventTrigger(VNGameEvents.UpdateDialogue, _dialogueEventScratch);
 
         _headProfileEventScratch.Clear();
@@ -1674,7 +1680,7 @@ public partial class VNManager : BaseManager<VNManager>
 
         // isTextDisplaying = true;
         // AddHistoryEntry(finalSpeaker, finalText, currentLine.Voice);
-        isTextDisplaying = !preserveText;
+        isTextDisplaying = !preserveText && !useOverlay;
 
         bool skipHistory = HasNoteFlag(currentLine.Note, "nohistory");
         if (!skipHistory && !string.IsNullOrWhiteSpace(currentLine.Text) && !string.IsNullOrWhiteSpace(finalText))
@@ -3213,11 +3219,14 @@ public partial class VNManager : BaseManager<VNManager>
         }
         LoadRecordedScriptTagsFromGlobalFlags();
 
-        // 恢复立绘数据
+        // 旧存档可能保存了带缩放幅度的 X 值，恢复时只保留朝向。
         currentCharactersScaleX.Clear();
         if (saveData.CharacterScaleX != null)
         {
-            this.currentCharactersScaleX = new Dictionary<string, float>(saveData.CharacterScaleX);
+            foreach (var entry in saveData.CharacterScaleX)
+            {
+                SetCharacterScaleX(entry.Key, entry.Value);
+            }
         }
 
         // 计算目标行索引
@@ -3514,11 +3523,11 @@ public partial class VNManager : BaseManager<VNManager>
         return 1f; // 默认朝右
     }
 
-    // 【新增】设置角色 ScaleX 的 API (供 Command 调用)
+    // 这里只记录朝向，显示立绘时再乘角色配置的缩放。
     public void SetCharacterScaleX(string posCode, float scaleX)
     {
         string normalized = NormalizePositionCode(posCode);
-        currentCharactersScaleX[normalized] = scaleX;
+        currentCharactersScaleX[normalized] = scaleX < 0f ? -1f : 1f;
     }
 
     // 获取角色数据 (方便 CharFlip.Simulate 内部获取当前 CharID_Emotion)

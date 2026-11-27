@@ -112,6 +112,7 @@ namespace VNovelizer.Core.Commands
             RegisterCommand(new ChoiceCommand());
             RegisterCommand(new BgFadeCommand());
             RegisterCommand(new BlackTransitionCommand());
+            RegisterCommand(new BlackFloatTextCommand());
             RegisterCommand(new PanoramaCommand());
             RegisterCommand(new PanoramaChoiceCommand());
             RegisterCommand(new SetTextSpeedCommand());
@@ -428,6 +429,19 @@ namespace VNovelizer.Core.Commands
             {
                 group.Remaining = Math.Max(0, group.Remaining - 1);
             }
+        }
+
+        internal static bool ContainsCommand(string commands, string commandName, char separator = '&')
+        {
+            if (!TrySplitTopLevel(commands, separator, out List<string> actions)) return false;
+            foreach (string action in actions)
+            {
+                if (!TryParseCommand(action, out string name, out string args)) continue;
+                if (string.Equals(name, commandName, StringComparison.OrdinalIgnoreCase)) return true;
+                if (string.Equals(name, "parallel", StringComparison.OrdinalIgnoreCase) &&
+                    ContainsCommand(args, commandName, ';')) return true;
+            }
+            return false;
         }
 
         private static bool TryParseCommand(string commandString, out string cmd, out string args)

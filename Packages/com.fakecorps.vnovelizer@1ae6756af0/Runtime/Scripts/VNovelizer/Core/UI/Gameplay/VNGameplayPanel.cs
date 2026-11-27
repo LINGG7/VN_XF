@@ -52,6 +52,7 @@ public class VNGameplayPanel : BasePanel
     private Color? defaultDialogueTextColor = null;
     private float? defaultDialogueTextSize = null;
     private bool isDialogueTextModified = false;
+    private GameObject dialogueBoxHiddenByOverlay;
 
     [Header("UI Components")]
     [SerializeField] private Image continueIcon;
@@ -1050,6 +1051,22 @@ public class VNGameplayPanel : BasePanel
     {
         string speaker = dialogueInfo["speaker"];
         string text = dialogueInfo["text"];
+
+        if (dialogueInfo.ContainsKey(BlackFloatTextCommand.DialogueEventKey))
+        {
+            Transform box = uiRoot != null ? uiRoot.Find("DialougeBox") : null;
+            if (box == null) box = GetDialogueBoxRect();
+            if (box != null && box.gameObject.activeSelf)
+            {
+                dialogueBoxHiddenByOverlay = box.gameObject;
+                dialogueBoxHiddenByOverlay.SetActive(false);
+            }
+        }
+        else if (dialogueBoxHiddenByOverlay != null)
+        {
+            dialogueBoxHiddenByOverlay.SetActive(true);
+            dialogueBoxHiddenByOverlay = null;
+        }
 
         // Keep completed dialogue visible at a choice; also restore it instantly after loading/returning.
         if (dialogueInfo.TryGetValue("preserveText", out string preserveText) && preserveText == "true")
