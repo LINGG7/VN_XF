@@ -40,7 +40,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 47,你,hide,,,,所以，学姐特意把我留下来。目的应该不只是和我这个“愤世嫉俗”的青年探讨社会分工问题这么简单吧？,,,,,源类型=type:txt_you; 层级=38
 51,旁白,hide,,,,你顺手拎起脚边飘着的一次性塑料包装袋，配合着她的动作把这些零散的垃圾聚在一起，又把可复用的餐具从桌上仔细分拣出来，统统放进那个盛放着小半桶牛肉汤的保温桶里。,,,,,源类型=type:txt_pb; 层级=39
 52,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=40
-53,苏晚晴,hide,,,,当然不是，江离同学。我只是来确保你没有忘记昨晚的约定，距离周六只剩今夜一晚，如果不打算把明天的约会变成一场寻人过程可能长达几小时的......漫长的偶遇的话。,,,,"loadScript(聚餐后续, 2)","源类型=type:txt_SWQ; 层级=41; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=聚餐后续_2"
+53,苏晚晴,hide,,,,当然不是，江离同学。我只是来确保你没有忘记昨晚的约定，距离周六只剩今夜一晚，如果不打算把明天的约会变成一场寻人过程可能长达几小时的......漫长的偶遇的话。,,,,"loadScript(聚餐后续2, 2)","源类型=type:txt_SWQ; 层级=41; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=聚餐后续_2"
 54,苏晚晴,hide,,,,当然不是，江离同学。我只是来通知你昨晚社团例会上的一些核心要点，你请假缺席，错过了不少关乎社团后续走向的重要讨论，其中就包括这个季度将要开展的......AI虚拟偶像计划。,,,,,"源类型=type:txt_SWQ; 层级=41; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 55,旁白,hide,,,,她在说到最后几个字时不自然地停顿了一下，像是被水噎到了嗓子。,,,,,源类型=type:txt_pb; 层级=42
 56,你,hide,,,,嗯，这个我在群里看到了，上学的路上。据说昨晚推出这个计划时面临了相当大的阻力。,,,,,源类型=type:txt_you; 层级=43
@@ -56,7 +56,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 66,苏晚晴,hide,苏晚晴_0,,,在大人们把因热爱而建立的桃园异化为内卷竞争的独木桥的那一刻，就注定要有人从桥上被挤到河里，就连修桥的人自己也不例外。,,,,,源类型=type:txt_SWQ; 层级=53
 68,旁白,hide,苏晚晴_0,,,她手上的动作忽地加快，泡沫在掌心翻飞间四溢，把那些没能宣之于口的情绪统统揉进了啸叫的水流里。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=54
 69,苏晚晴,hide,苏晚晴_0,,,看了吗，昨晚定下的分工安排？,,,,"charfadein(L,1)",源类型=type:txt_SWQ; 层级=55
-70,你,hide,苏晚晴_0,,,嗯，说是制作和收集关于“年轻人虚拟形象喜好”调查问卷。现在AI问卷调查在网络上卡的很严，大概是因为前端日子的那个智能手环事件，无论民众还是政府对个人隐私的保护都愈发谨慎了。,,,,"charfadeout(L,1)&loadScript(聚餐后续, 3)",源类型=type:txt_you; 层级=56; gotomainline=聚餐后续_3
+70,你,hide,苏晚晴_0,,,嗯，说是制作和收集关于“年轻人虚拟形象喜好”调查问卷。现在AI问卷调查在网络上卡的很严，大概是因为前端日子的那个智能手环事件，无论民众还是政府对个人隐私的保护都愈发谨慎了。,,,,"charfadeout(L,1)&loadScript(聚餐后续2, 3)",源类型=type:txt_you; 层级=56; gotomainline=聚餐后续_3
 35,旁白,hide,,,,,,,,jump(42),源类型=type:txt_pb; 层级=33
 42,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=34
 40,你,hide,,,,要说完全不介意的话当然是假的，毕竟学姐怎么知道我没有和张青果一样还忙碌于学业上的那些破事呢？,,,,,"源类型=type:txt_you; 层级=35; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
