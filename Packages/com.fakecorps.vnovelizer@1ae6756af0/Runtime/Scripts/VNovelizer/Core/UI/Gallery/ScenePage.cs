@@ -93,6 +93,7 @@ public class ScenePage : MonoBehaviour
     /// </summary>
     public void Hide()
     {
+        detailSpriteLoadVersion++;
         if (sceneSlotDetail != null)
         {
             sceneSlotDetail.Hide();
@@ -332,31 +333,25 @@ public class ScenePage : MonoBehaviour
     }
     
     /// <summary>
-    /// 场景上一页
+    /// 加载场景大图并打开详情
     /// </summary>
     private void ShowSceneSlotDetail(VNScene sceneData)
     {
-        EnsureSceneSlotDetail();
-        if (sceneSlotDetail != null)
+        int version = ++detailSpriteLoadVersion;
+        StartCoroutine(SceneImageLoader.LoadSpriteAsync(sceneData, true, sprite =>
         {
-            Sprite fallbackSprite = SceneImageLoader.GetFallbackSprite(sceneData, true);
-            sceneSlotDetail.Show(sceneData, fallbackSprite);
-
-            string spritePath = SceneImageLoader.GetSpritePath(sceneData, true);
-            int version = ++detailSpriteLoadVersion;
-            if (!string.IsNullOrEmpty(spritePath))
+            if (this == null || !isActiveAndEnabled || version != detailSpriteLoadVersion ||
+                (albumBook != null && albumBook.IsAnimating))
             {
-                StartCoroutine(SceneImageLoader.LoadSpriteAsync(sceneData, true, sprite =>
-                {
-                    if (this == null || version != detailSpriteLoadVersion || sceneSlotDetail == null)
-                    {
-                        return;
-                    }
-
-                    sceneSlotDetail.SetSprite(sprite);
-                }));
+                return;
             }
-        }
+
+            EnsureSceneSlotDetail();
+            if (sceneSlotDetail != null)
+            {
+                sceneSlotDetail.Show(sceneData, sprite);
+            }
+        }));
     }
 
     private void EnsureSceneSlotDetail()
@@ -418,6 +413,7 @@ public class ScenePage : MonoBehaviour
 
     private void ChangeAlbumPage(int target)
     {
+        detailSpriteLoadVersion++;
         if (albumBook != null && albumSlots != null && albumSlots.Length == 8)
         {
             if (albumBook.IsAnimating) return;

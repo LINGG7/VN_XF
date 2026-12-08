@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -20,6 +22,8 @@ public class GalleryEditor : EditorWindow
     private ListView leftList;
     private VisualElement rightPane;
     private object selectedItem;
+    // ListView moves its items before notifying us. Keep the asset order intact for Undo.
+    private readonly List<object> reorderableItems = new List<object>();
 
     [MenuItem("VNovelizer/画廊编辑器 (Gallery Editor)", false, 26)]
     public static void ShowWindow()
@@ -32,6 +36,12 @@ public class GalleryEditor : EditorWindow
     private void OnEnable()
     {
         LoadContainers();
+        Undo.undoRedoPerformed += RefreshReorderableList;
+    }
+
+    private void OnDisable()
+    {
+        Undo.undoRedoPerformed -= RefreshReorderableList;
     }
 
     private void LoadContainers()
@@ -91,6 +101,7 @@ public class GalleryEditor : EditorWindow
         leftList.makeItem = () => new Label { style = { paddingLeft = 10, paddingTop = 5, paddingBottom = 5 } };
         leftList.selectionType = SelectionType.Single;
         leftList.selectionChanged += OnSelectionChanged;
+        leftList.itemIndexChanged += SaveItemOrder;
         leftList.style.flexGrow = 1;
         leftPane.Add(leftList);
         splitView.Add(leftPane);
@@ -129,6 +140,8 @@ public class GalleryEditor : EditorWindow
         rightPane.Clear();
         selectedItem = null;
         leftList.ClearSelection();
+        leftList.reorderable = false;
+        leftList.tooltip = null;
         leftList.itemsSource = null;
 
         if (mode == EditorMode.CG)
@@ -141,38 +154,109 @@ public class GalleryEditor : EditorWindow
             leftList.bindItem = (e, i) => { (e as Label).text = string.IsNullOrEmpty(cgContainer.cgList[i].cgName) ? "[未命名]" : cgContainer.cgList[i].cgName; };
             leftList.itemsSource = cgContainer.cgList;
         }
-        else if (mode == EditorMode.Music)
-        {
-            if (musicContainer == null)
-            {
-                rightPane.Add(CreateMissingContainerUI("MusicDataContainer", EditorMode.Music));
-                return;
-            }
-            leftList.bindItem = (e, i) => { (e as Label).text = string.IsNullOrEmpty(musicContainer.musicList[i].name) ? "[未命名]" : musicContainer.musicList[i].name; };
-            leftList.itemsSource = musicContainer.musicList;
-        }
-        else if (mode == EditorMode.Scene)
-        {
-            if (sceneContainer == null)
-            {
-                rightPane.Add(CreateMissingContainerUI("SceneDataContainer", EditorMode.Scene));
-                return;
-            }
-            leftList.bindItem = (e, i) => { (e as Label).text = string.IsNullOrEmpty(sceneContainer.sceneList[i].VNscriptID) ? "[未命名]" : sceneContainer.sceneList[i].VNscriptID; };
-            leftList.itemsSource = sceneContainer.sceneList;
-        }
         else
         {
-            if (endingContainer == null)
+            var (container, items, _) = GetReorderableList();
+            if (container == null)
             {
-                rightPane.Add(CreateMissingContainerUI("EndingDataContainer", EditorMode.Ending));
+                rightPane.Add(CreateMissingContainerUI($"{mode}DataContainer", mode));
                 return;
             }
-            leftList.bindItem = (e, i) => { (e as Label).text = string.IsNullOrEmpty(endingContainer.endingList[i].EndingID) ? "[未命名]" : endingContainer.endingList[i].EndingID; };
-            leftList.itemsSource = endingContainer.endingList;
+
+            ReloadReorderableItems(items);
+            leftList.bindItem = (e, i) =>
+            {
+                string name = GetItemName(reorderableItems[i]);
+                ((Label)e).text = string.IsNullOrEmpty(name) ? "[未命名]" : name;
+            };
+            leftList.itemsSource = reorderableItems;
+            leftList.reorderMode = ListViewReorderMode.Animated;
+            leftList.reorderable = true;
+            leftList.tooltip = "拖动条目左侧的手柄调整画廊顺序";
         }
 
         leftList.Rebuild();
+    }
+
+    private (ScriptableObject container, IList items, string undoLabel) GetReorderableList()
+    {
+        return currentMode switch
+        {
+            EditorMode.Music => (musicContainer, musicContainer?.musicList, "调整音乐画廊顺序"),
+            EditorMode.Scene => (sceneContainer, sceneContainer?.sceneList, "调整场景画廊顺序"),
+            EditorMode.Ending => (endingContainer, endingContainer?.endingList, "调整结局画廊顺序"),
+            _ => default
+        };
+    }
+
+    private static string GetItemName(object item)
+    {
+        return item switch
+        {
+            VNMusic music => music.name,
+            VNScene scene => scene.VNscriptID,
+            VNEnding ending => ending.EndingID,
+            _ => null
+        };
+    }
+
+    private void ReloadReorderableItems(IList items)
+    {
+        reorderableItems.Clear();
+        if (items != null)
+            reorderableItems.AddRange(items.Cast<object>());
+    }
+
+    private void SaveItemOrder(int previousIndex, int newIndex)
+    {
+        var (container, items, undoLabel) = GetReorderableList();
+        if (container == null || previousIndex == newIndex)
+            return;
+
+        if (items == null || items.Count != reorderableItems.Count ||
+            previousIndex < 0 || previousIndex >= items.Count ||
+            newIndex < 0 || newIndex >= items.Count)
+        {
+            RefreshReorderableList();
+            return;
+        }
+
+        object movedItem = reorderableItems[newIndex];
+        var originalOrder = new List<object>(reorderableItems);
+        originalOrder.RemoveAt(newIndex);
+        originalOrder.Insert(previousIndex, movedItem);
+        if (!originalOrder.SequenceEqual(items.Cast<object>()))
+        {
+            RefreshReorderableList();
+            return;
+        }
+
+        Undo.RegisterCompleteObjectUndo(container, undoLabel);
+        items.RemoveAt(previousIndex);
+        items.Insert(newIndex, movedItem);
+        EditorUtility.SetDirty(container);
+        AssetDatabase.SaveAssetIfDirty(container);
+    }
+
+    private void RefreshReorderableList()
+    {
+        if (leftList == null || leftList.itemsSource != reorderableItems)
+            return;
+
+        var (_, items, _) = GetReorderableList();
+        object previousSelection = selectedItem;
+        string selectedName = GetItemName(previousSelection);
+        leftList.ClearSelection();
+        ReloadReorderableItems(items);
+        leftList.Rebuild();
+        if (previousSelection == null)
+            return;
+
+        int selectedIndex = reorderableItems.IndexOf(previousSelection);
+        if (selectedIndex < 0 && selectedName != null)
+            selectedIndex = reorderableItems.FindIndex(item => GetItemName(item) == selectedName);
+        if (selectedIndex >= 0)
+            leftList.SetSelection(selectedIndex);
     }
 
     private VisualElement CreateMissingContainerUI(string name, EditorMode mode)
@@ -239,28 +323,34 @@ public class GalleryEditor : EditorWindow
         else if (currentMode == EditorMode.Music)
         {
             if (musicContainer == null) return;
-            musicContainer.AddMusic(new VNMusic($"New_Music_{musicContainer.musicList.Count + 1}"));
+            musicContainer.AddMusic(new VNMusic($"New_Music_{(musicContainer.musicList?.Count ?? 0) + 1}"));
             EditorUtility.SetDirty(musicContainer);
         }
         else if (currentMode == EditorMode.Scene)
         {
             if (sceneContainer == null) return;
-            sceneContainer.AddScene(new VNScene($"New_Scene_{sceneContainer.sceneList.Count + 1}"));
+            sceneContainer.AddScene(new VNScene($"New_Scene_{(sceneContainer.sceneList?.Count ?? 0) + 1}"));
             EditorUtility.SetDirty(sceneContainer);
         }
         else
         {
             if (endingContainer == null) return;
-            endingContainer.AddEnding(new VNEnding($"New_Ending_{endingContainer.endingList.Count + 1}"));
+            endingContainer.AddEnding(new VNEnding($"New_Ending_{(endingContainer.endingList?.Count ?? 0) + 1}"));
             EditorUtility.SetDirty(endingContainer);
         }
 
+        if (leftList.itemsSource == reorderableItems)
+        {
+            var (_, items, _) = GetReorderableList();
+            ReloadReorderableItems(items);
+        }
         leftList.Rebuild();
         leftList.SetSelection(leftList.itemsSource.Count - 1);
     }
 
     private void OnSelectionChanged(IEnumerable<object> selection)
     {
+        selectedItem = null;
         rightPane.Clear();
         foreach (object item in selection)
         {
@@ -349,15 +439,15 @@ public class GalleryEditor : EditorWindow
         {
             music.name = val;
             EditorUtility.SetDirty(musicContainer);
-            leftList.RefreshItem(musicContainer.musicList.IndexOf(music));
+            leftList.RefreshItem(reorderableItems.IndexOf(music));
         }, () =>
         {
             if (EditorUtility.DisplayDialog("删除", $"确定删除 {music.name} 吗?", "是", "否"))
             {
                 musicContainer.RemoveMusic(music);
                 EditorUtility.SetDirty(musicContainer);
-                rightPane.Clear();
-                leftList.Rebuild();
+                leftList.ClearSelection();
+                RefreshReorderableList();
             }
         });
 
@@ -388,15 +478,15 @@ public class GalleryEditor : EditorWindow
         {
             scene.VNscriptID = val;
             EditorUtility.SetDirty(sceneContainer);
-            leftList.RefreshItem(sceneContainer.sceneList.IndexOf(scene));
+            leftList.RefreshItem(reorderableItems.IndexOf(scene));
         }, () =>
         {
             if (EditorUtility.DisplayDialog("删除", $"确定删除场景 '{scene.VNscriptID}' 吗?", "是", "否"))
             {
                 sceneContainer.RemoveScene(scene);
                 EditorUtility.SetDirty(sceneContainer);
-                rightPane.Clear();
-                leftList.Rebuild();
+                leftList.ClearSelection();
+                RefreshReorderableList();
             }
         });
 
@@ -444,15 +534,15 @@ public class GalleryEditor : EditorWindow
         {
             ending.EndingID = val;
             EditorUtility.SetDirty(endingContainer);
-            leftList.RefreshItem(endingContainer.endingList.IndexOf(ending));
+            leftList.RefreshItem(reorderableItems.IndexOf(ending));
         }, () =>
         {
             if (EditorUtility.DisplayDialog("删除", $"确定删除结局 '{ending.EndingID}' 吗?", "是", "否"))
             {
                 endingContainer.RemoveEnding(ending);
                 EditorUtility.SetDirty(endingContainer);
-                rightPane.Clear();
-                leftList.Rebuild();
+                leftList.ClearSelection();
+                RefreshReorderableList();
             }
         });
 

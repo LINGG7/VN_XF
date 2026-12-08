@@ -1,5 +1,5 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,,,,false,"bgfade(天台聚餐（上）_1,1)",源类型=type:exeBC; 层级=0
+1,旁白,hide,,,,,,N7~Cicadas,false,"unlockmusic(Music7)&bgfade(天台聚餐（上）_1,1)",源类型=type:exeBC; 层级=0
 2,你,hide,,,,所以，你来找我就是因为社长要你来报信？这算哪门子“被欺负”，总不能是克扣了你的维修经费吧？,,,,,"源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""关心伤势"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 4,芬德,hide,,,,当然不是，但那小子还欠我三顿token儿没结呢！,,,,,源类型=type:txt_FD; 层级=2
 5,旁白,hide,,,,趁你起身关电脑的工夫，它突然在桌前180度地转了一圈，尾羽翘起来对着你的脸。,,,,jump(9),源类型=type:txt_pb; 层级=3; gotomainline=9
@@ -42,8 +42,8 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 46,芬德,hide,,,,啊这......这是能说的吗？,,,,,源类型=type:txt_FD; 层级=33
 47,你,hide,,,,别玩烂梗了，我看你伤得也不轻。如果是被人故意搞成这样，身为你的模型训练者，我自然有理由为你讨回公道。,,,,,源类型=type:txt_you; 层级=34
 48,芬德,hide,,,,呵，这时候想起自己是我的生物爹了......刚刚还下手没轻没重的，毛都快被你摸秃皮了。哎......,,,,,源类型=type:txt_FD; 层级=35
-49,旁白,hide,,,,它的声音低了些，尾羽也耷拉下来，连那对总转得滴溜溜的深紫眸子都黯淡了些。,,,,"loadScript(机房谈话, 43)",源类型=type:txt_pb; 层级=36; gotomainline=机房谈话_43
-50,你,hide,,,,......,,,,"bgfade(天台聚餐（上）_50,1)",源类型=type:txt_you; 层级=37
+49,旁白,hide,,,,它的声音低了些，尾羽也耷拉下来，连那对总转得滴溜溜的深紫眸子都黯淡了些。,,,,"loadScript(机房谈话（下）, 43)",源类型=type:txt_pb; 层级=36; gotomainline=机房谈话_43
+50,你,hide,,,,......,,N7~Cicadas,,"unlockmusic(Music7)&bgfade(天台聚餐（上）_50,1)",源类型=type:txt_you; 层级=37
 64,你,hide,,,,嗯......会好起来的。以后要是有人再欺负你，你可以随时给我说，我帮你想办法收拾他们。,,,,,源类型=type:txt_you; 层级=38
 65,旁白,hide,,,,人类的手指在那身亮闪闪的羽毛上温柔地拍了拍，指尖从布满划痕的裂口处小心翼翼地划过，门窗射入的日光把伤口处的凝胶烘烤地温热而滑腻，像流出的鲜血般粘在你的心窝。,,,,,源类型=type:txt_pb; 层级=39
 66,旁白,hide,,,,芬德把头轻轻靠在你的耳廓上，两颗紫眸惬意地眯着——那是被挠到痒处时才会露出的、带着点傻气的满足的神态。,,,,,源类型=type:txt_pb; 层级=40

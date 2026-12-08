@@ -12,12 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b3da86e0a7e4d7399e37ca4995d0feb, type: 3}
   m_Name: EndingDataContainer
   m_EditorClassIdentifier: 
-  endingList:
-  - EndingID: New_Ending_1
-    LockedText: ???
-    UnlockedText: Test
-    LockedSprite: {fileID: 0}
-    LockedSpritePath: 
-    UnLockedSprite: {fileID: 21300000, guid: 1db97863ab7f9674fbe0f49298eda543, type: 3}
-    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u673A\u5668\u4EBA\u8BFE\u7A0B_46"
-    isUnLocked: 0
+  endingList: []

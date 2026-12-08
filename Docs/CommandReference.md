@@ -91,6 +91,7 @@ parallel(wait(0.5);parallel(charmove(L,-300,0,1);charmove(R,300,0,1)))
 | `memoryon` | 开启项目的回忆滤镜 | 立即 | ✓ |
 | `memoryoff` | 关闭项目的回忆滤镜 | 立即 | ✓ |
 | `playsfx` | 播放一次或多次音效 | 等待 | — |
+| `sfx` | 播放、循环或停止指定音效 | 立即 | — |
 | `playvideo` | 播放视频 | 等待 | — |
 | `showprompt` | 显示短提示 | 启动后返回 | — |
 | `t_color` | 设置当前行文本颜色 | 立即 | — |
@@ -505,6 +506,18 @@ parallel(playsfx(Clack,1,1);blacktransition())
 ```
 
 并行组会等各成员完成后再继续，因此音效长度也会影响下一句的推进时机。
+
+### `sfx`
+
+```text
+sfx(play,ClothRustle)
+sfx(loop,Shower)
+sfx(stop,Shower)
+```
+
+`play` 播放一次，`loop` 持续循环，`stop` 按素材名停止由 `sfx` 启动的那一路。指令立即返回，播放期间可以继续推进台词。同名音效再次启动时从头播放，其他音效和背景音乐可同时播放。
+
+例如《家中谈话（下）》可以在 ID 24 用 `sfx(loop,Shower)` 开始淋浴声，在 ID 27 用 `sfx(stop,Shower)` 关停。
 
 ### `playvideo`
 

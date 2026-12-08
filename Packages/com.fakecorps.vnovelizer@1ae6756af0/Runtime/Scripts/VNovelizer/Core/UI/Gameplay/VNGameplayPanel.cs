@@ -13,6 +13,7 @@ using VNovelizer.Core.Commands;
 using PrimeTween;
 using VNovelizer.Core;
 using VNovelizer.Core.Diagnostics;
+using VNovelizer.Core.UI;
 
 public class VNGameplayPanel : BasePanel
 {
@@ -53,11 +54,21 @@ public class VNGameplayPanel : BasePanel
     private float? defaultDialogueTextSize = null;
     private bool isDialogueTextModified = false;
     private GameObject dialogueBoxHiddenByOverlay;
+    private const string WhiteSystemLogPrefabPath = "VNovelizerRes/VNPrefabs/UI/VNGamePlay/WhiteSystemLog";
+    private WhiteSystemLogOverlay whiteSystemLog;
 
     [Header("UI Components")]
     [SerializeField] private Image continueIcon;
     private TMP_Text staminaText;
     private TMP_Text staminaTimerText;
+    private Image staminaHudBacking;
+    private Texture2D staminaBackgroundSample;
+    private Material staminaTextOutlineMaterial;
+    private Material staminaTimerOutlineMaterial;
+    private Tween staminaContrastTween;
+    private Action<float> staminaContrastFadeTransition;
+    private bool staminaContrastFadeActive;
+    private bool staminaContrastDirty;
     private Button staminaAddButton;
     private Coroutine staminaTimerCoroutine;
     private const string StaminaHudPrefabPath = "VNovelizerRes/VNPrefabs/UI/Monetization/StaminaHUD";
@@ -84,6 +95,9 @@ public class VNGameplayPanel : BasePanel
     private readonly Dictionary<string, int> characterSpriteLoadVersions = new Dictionary<string, int>();
     private int headSpriteLoadVersion;
     private string currentAppliedBackgroundPath = "";
+    private const string RedFloatLightsPrefabPath = "VNovelizerRes/VNPrefabs/UI/VNGamePlay/RedFloatLights";
+    private const string MemoryBlurPrefabPath = "VNovelizerRes/VNPrefabs/UI/VNGamePlay/MemoryBlur";
+    private RedFloatLights redFloatLights;
     private CanvasGroup uiRootCanvasGroup;
     private bool isPanoramaUiSuppressed;
     private float uiRootAlphaBeforePanorama = 1f;
@@ -211,6 +225,7 @@ public class VNGameplayPanel : BasePanel
         if (StaminaManager.IsEnabled)
         {
             CreateStaminaHud();
+            staminaContrastDirty = true;
             StaminaManager.GetInstance().Init();
             StaminaManager.GetInstance().OnStaminaChanged += OnStaminaChanged;
             StaminaManager.GetInstance().OnRecoveryTimerChanged += RefreshStaminaTimer;
@@ -293,8 +308,8 @@ public class VNGameplayPanel : BasePanel
         rootRect.anchoredPosition = new Vector2(24f, -24f);
         rootRect.sizeDelta = new Vector2(250f, 44f);
 
-        Image rootImage = root.GetComponent<Image>();
-        rootImage.color = new Color(0.08f, 0.08f, 0.1f, 0.72f);
+        staminaHudBacking = root.GetComponent<Image>();
+        staminaHudBacking.color = new Color(0.08f, 0.08f, 0.1f, 0.72f);
 
         GameObject labelObj = new GameObject("StaminaText", typeof(RectTransform), typeof(TextMeshProUGUI));
         labelObj.transform.SetParent(root.transform, false);
@@ -323,7 +338,7 @@ public class VNGameplayPanel : BasePanel
         staminaTimerText.fontSize = 18f;
         staminaTimerText.fontStyle = FontStyles.Bold;
         staminaTimerText.alignment = TextAlignmentOptions.MidlineLeft;
-        staminaTimerText.color = new Color(1f, 0.82f, 0.42f, 1f);
+        staminaTimerText.color = Color.white;
         ApplyDefaultTMPFont(staminaTimerText);
 
         GameObject addObj = new GameObject("StaminaAddButton", typeof(RectTransform), typeof(Image), typeof(Button));
@@ -370,6 +385,7 @@ public class VNGameplayPanel : BasePanel
 
     private void BindStaminaHud(Transform hud)
     {
+        staminaHudBacking = hud.GetComponent<Image>();
         staminaText = hud.Find("StaminaText")?.GetComponent<TMP_Text>();
         staminaTimerText = hud.Find("StaminaTimerText")?.GetComponent<TMP_Text>();
         staminaAddButton = hud.Find("StaminaAddButton")?.GetComponent<Button>();
@@ -379,6 +395,170 @@ public class VNGameplayPanel : BasePanel
             staminaAddButton.onClick.RemoveListener(OnStaminaAddClicked);
             staminaAddButton.onClick.AddListener(OnStaminaAddClicked);
         }
+    }
+
+    private void LateUpdate()
+    {
+        if (!staminaContrastDirty || staminaContrastFadeActive) return;
+        staminaContrastDirty = false;
+        Action<float> transition = PrepareStaminaTextContrast(bgImage_F);
+        if (transition != null)
+        {
+            staminaContrastTween = Tween.Custom(this, 0f, 1f, 0.2f, (_, progress) => transition(progress),
+                ease: Ease.InOutSine, useUnscaledTime: true);
+        }
+    }
+
+    private Action<float> PrepareStaminaTextContrast(Image background)
+    {
+        if (staminaContrastTween.isAlive) staminaContrastTween.Stop();
+        if (background == null || (staminaText == null && staminaTimerText == null)) return null;
+
+        Sprite sprite = background.overrideSprite;
+        Texture2D sample = null;
+        Rect backgroundRect = background.GetPixelAdjustedRect();
+        if (sprite != null && SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+        {
+            sample = ReadStaminaBackgroundSample(sprite);
+            // Match the simple UI Image's aspect correction and sprite padding.
+            Vector2 size = sprite.rect.size;
+            if (background.preserveAspect && backgroundRect.width > 0f && backgroundRect.height > 0f)
+            {
+                Vector2 fitted = size * Mathf.Min(backgroundRect.width / size.x, backgroundRect.height / size.y);
+                backgroundRect.position += Vector2.Scale(backgroundRect.size - fitted, background.rectTransform.pivot);
+                backgroundRect.size = fitted;
+            }
+            Vector4 padding = UnityEngine.Sprites.DataUtility.GetPadding(sprite);
+            backgroundRect = Rect.MinMaxRect(
+                backgroundRect.xMin + backgroundRect.width * padding.x / size.x,
+                backgroundRect.yMin + backgroundRect.height * padding.y / size.y,
+                backgroundRect.xMax - backgroundRect.width * padding.z / size.x,
+                backgroundRect.yMax - backgroundRect.height * padding.w / size.y);
+        }
+
+        return PrepareStaminaLabelContrast(staminaText, background, backgroundRect, sample, ref staminaTextOutlineMaterial)
+            + PrepareStaminaLabelContrast(staminaTimerText, background, backgroundRect, sample, ref staminaTimerOutlineMaterial);
+    }
+
+    private Texture2D ReadStaminaBackgroundSample(Sprite sprite)
+    {
+        const int width = 160;
+        const int height = 80;
+        if (staminaBackgroundSample == null)
+            staminaBackgroundSample = new Texture2D(width, height, TextureFormat.RGBA32, false);
+
+        // A small GPU copy allows sampling imported sprites with Read/Write disabled.
+        Vector4 uv = UnityEngine.Sprites.DataUtility.GetOuterUV(sprite);
+        RenderTexture previous = RenderTexture.active;
+        bool previousSrgbWrite = GL.sRGBWrite;
+        RenderTexture target = RenderTexture.GetTemporary(width, height, 0,
+            RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        try
+        {
+            GL.sRGBWrite = QualitySettings.activeColorSpace == ColorSpace.Linear;
+            Graphics.Blit(sprite.texture, target, new Vector2(uv.z - uv.x, uv.w - uv.y), new Vector2(uv.x, uv.y));
+            RenderTexture.active = target;
+            staminaBackgroundSample.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            GL.sRGBWrite = previousSrgbWrite;
+            RenderTexture.ReleaseTemporary(target);
+        }
+        return staminaBackgroundSample;
+    }
+
+    private Action<float> PrepareStaminaLabelContrast(TMP_Text label, Image background, Rect backgroundRect,
+        Texture2D sample, ref Material outlineMaterial)
+    {
+        if (label == null) return null;
+
+        Rect labelRect = label.rectTransform.rect;
+        Transform backgroundTransform = background.rectTransform;
+        Image backing = staminaHudBacking;
+        bool hasBacking = backing != null && backing.enabled && backing.color.a > 0f;
+        bool linearRendering = QualitySettings.activeColorSpace == ColorSpace.Linear;
+        Color tint = background.color;
+        Color backgroundTint = linearRendering ? tint.linear : tint;
+        Color backingTint = hasBacking ? backing.color : Color.clear;
+        if (linearRendering) backingTint = backingTint.linear;
+
+        float darkest = 1f;
+        float brightest = 0f;
+        for (int row = 1; row <= 3; row++)
+        {
+            for (int column = 1; column <= 3; column++)
+            {
+                Vector2 point = Rect.NormalizedToPoint(labelRect, new Vector2(column * 0.25f, row * 0.25f));
+                Vector3 world = label.rectTransform.TransformPoint(point);
+                Vector2 local = backgroundTransform.InverseTransformPoint(world);
+                Color pixel = sample == null ? Color.white : Color.clear;
+                if (sample != null && backgroundRect.Contains(local))
+                {
+                    Vector2 uv = Rect.PointToNormalized(backgroundRect, local);
+                    pixel = sample.GetPixelBilinear(uv.x, uv.y);
+                    if (linearRendering) pixel = pixel.linear;
+                }
+                Color color = pixel * backgroundTint;
+                color = Color.Lerp(Color.black, color, color.a);
+                if (hasBacking && backing.rectTransform.rect.Contains(backing.rectTransform.InverseTransformPoint(world)))
+                    color = Color.Lerp(color, backingTint, backingTint.a);
+                if (!linearRendering) color = color.linear;
+
+                float luminance = 0.2126f * color.r + 0.7152f * color.g + 0.0722f * color.b;
+                darkest = Mathf.Min(darkest, luminance);
+                brightest = Mathf.Max(brightest, luminance);
+            }
+        }
+
+        float blackContrast = (darkest + 0.05f) / 0.05f;
+        float whiteContrast = 1.05f / (brightest + 0.05f);
+        bool useBlack = blackContrast >= whiteContrast;
+
+        // Add a thin contrasting edge only when the sampled background is too mixed.
+        float outlineWidth = Mathf.Max(blackContrast, whiteContrast) < 4.5f ? 0.18f : 0f;
+        if (outlineWidth > 0f && outlineMaterial == null)
+        {
+            Material shared = label.fontSharedMaterial;
+            if (shared != null && shared.HasProperty(ShaderUtilities.ID_OutlineWidth) &&
+                shared.HasProperty(ShaderUtilities.ID_OutlineColor))
+            {
+                outlineMaterial = new Material(shared);
+                label.fontSharedMaterial = outlineMaterial;
+            }
+        }
+
+        return CreateStaminaContrastTransition(label, useBlack ? Color.black : Color.white,
+            outlineMaterial, useBlack ? Color.white : Color.black, outlineWidth);
+    }
+
+    private static Action<float> CreateStaminaContrastTransition(TMP_Text label, Color textColor,
+        Material outlineMaterial, Color outlineColor, float outlineWidth)
+    {
+        Color startColor = label.color;
+        float startWidth = outlineMaterial != null ? outlineMaterial.GetFloat(ShaderUtilities.ID_OutlineWidth) : 0f;
+        bool animateOutline = outlineMaterial != null && (startWidth > 0f || outlineWidth > 0f);
+        Color startOutline = animateOutline && startWidth > 0f
+            ? outlineMaterial.GetColor(ShaderUtilities.ID_OutlineColor)
+            : outlineColor;
+        if (outlineWidth == 0f) outlineColor = startOutline;
+
+        if (startColor == textColor && (!animateOutline || (startOutline == outlineColor && startWidth == outlineWidth)))
+            return null;
+
+        return progress =>
+        {
+            if (label == null) return;
+            label.color = Color.Lerp(startColor, textColor, progress);
+            if (!animateOutline || outlineMaterial == null) return;
+
+            outlineMaterial.SetColor(ShaderUtilities.ID_OutlineColor, Color.Lerp(startOutline, outlineColor, progress));
+            outlineMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, Mathf.Lerp(startWidth, outlineWidth, progress));
+            label.UpdateMeshPadding();
+            label.SetVerticesDirty();
+            label.SetMaterialDirty();
+        };
     }
 
     private void OnStaminaChanged(int current, int max)
@@ -1052,7 +1232,12 @@ public class VNGameplayPanel : BasePanel
         string speaker = dialogueInfo["speaker"];
         string text = dialogueInfo["text"];
 
-        if (dialogueInfo.ContainsKey(BlackFloatTextCommand.DialogueEventKey))
+        dialogueInfo.TryGetValue(WhiteSystemLogCommand.DialogueArgumentsKey, out string logArguments);
+        bool showSystemLog = dialogueInfo.TryGetValue(WhiteSystemLogCommand.DialogueEventKey, out string logMode)
+                             && PrepareWhiteSystemLog(text, logArguments);
+        if (!showSystemLog && whiteSystemLog != null) whiteSystemLog.gameObject.SetActive(false);
+
+        if (showSystemLog || dialogueInfo.ContainsKey(BlackFloatTextCommand.DialogueEventKey))
         {
             Transform box = uiRoot != null ? uiRoot.Find("DialougeBox") : null;
             if (box == null) box = GetDialogueBoxRect();
@@ -1066,6 +1251,33 @@ public class VNGameplayPanel : BasePanel
         {
             dialogueBoxHiddenByOverlay.SetActive(true);
             dialogueBoxHiddenByOverlay = null;
+        }
+
+        if (showSystemLog)
+        {
+            if (_typewriterTween.isAlive) _typewriterTween.Stop();
+            if (autoPlayCoroutine != null)
+            {
+                StopCoroutine(autoPlayCoroutine);
+                autoPlayCoroutine = null;
+            }
+
+            UpdateSpeakerDisplay("");
+            if (dialogueText != null) dialogueText.text = "";
+            HideContinueIcon();
+            isTextTyping = logMode == WhiteSystemLogCommand.Animate;
+            if (isTextTyping)
+            {
+                float secondsPerCharacter = Mathf.Max(0.001f, textSpeed);
+                currentBaseSpeed = secondsPerCharacter;
+                float logDuration = whiteSystemLog.GetTypingDuration(secondsPerCharacter);
+                _typewriterTween = Tween.Custom(0f, logDuration, logDuration,
+                    onValueChange: elapsed => whiteSystemLog.RevealAtTime(elapsed, secondsPerCharacter),
+                    ease: Ease.Linear)
+                    .OnComplete(FinishTypewriterDisplay);
+            }
+            else whiteSystemLog.RevealLines(whiteSystemLog.LineCount);
+            return;
         }
 
         // Keep completed dialogue visible at a choice; also restore it instantly after loading/returning.
@@ -1119,6 +1331,26 @@ public class VNGameplayPanel : BasePanel
         .OnComplete(OnTypewriterComplete);
     }
 
+    private bool PrepareWhiteSystemLog(string text, string arguments)
+    {
+        if (whiteSystemLog == null)
+        {
+            GameObject prefab = Resources.Load<GameObject>(WhiteSystemLogPrefabPath);
+            if (prefab == null || !prefab.TryGetComponent(out WhiteSystemLogOverlay template))
+            {
+                Debug.LogWarning($"[WhiteSystemLog] 未找到系统日志预制体: {WhiteSystemLogPrefabPath}");
+                return false;
+            }
+
+            whiteSystemLog = Instantiate(template, transform, false);
+            if (uiRoot != null) whiteSystemLog.transform.SetSiblingIndex(uiRoot.GetSiblingIndex());
+        }
+
+        whiteSystemLog.gameObject.SetActive(true);
+        WhiteSystemLogCommand.ParsePause(arguments, out string pauseAfter, out float pauseSeconds);
+        return whiteSystemLog.Prepare(text, dialogueText != null ? dialogueText.font : null, pauseAfter, pauseSeconds);
+    }
+
     private void OnTypewriterComplete()
     {
         VNDebug.LogVerbose("[TypingTrace][OnTypewriterComplete] invoked");
@@ -1156,6 +1388,8 @@ public class VNGameplayPanel : BasePanel
     private void FinishTypewriterDisplay()
     {
         if (dialogueText != null) dialogueText.maxVisibleCharacters = 99999;
+        if (whiteSystemLog != null && whiteSystemLog.gameObject.activeSelf)
+            whiteSystemLog.RevealLines(whiteSystemLog.LineCount);
 
         bool wasTyping = isTextTyping;
         isTextTyping = false;
@@ -1181,12 +1415,13 @@ public class VNGameplayPanel : BasePanel
             if (bgImage_F == null) return;
         }
 
-        if (backgroundPath == currentAppliedBackgroundPath && bgImage_F.sprite != null)
+        if (backgroundPath == currentAppliedBackgroundPath && bgImage_F.sprite != null &&
+            !IsSolidBackground(backgroundPath))
         {
             return;
         }
 
-        if (backgroundPath == "black")
+        if (IsSolidBackground(backgroundPath))
         {
             if (_backgroundLoadCoroutine != null)
             {
@@ -1194,10 +1429,7 @@ public class VNGameplayPanel : BasePanel
                 _backgroundLoadCoroutine = null;
             }
 
-            bgImage_F.color = Color.black;
-            bgImage_F.sprite = null;
-            StretchBackgroundImage(bgImage_F);
-            currentAppliedBackgroundPath = backgroundPath;
+            ApplySolidBackground(backgroundPath);
         }
         else
         {
@@ -1212,13 +1444,19 @@ public class VNGameplayPanel : BasePanel
 
     public IEnumerator PreloadAndApplyBackgroundAsync(string backgroundPath)
     {
+        return PreloadAndApplyBackgroundAsync(backgroundPath, null);
+    }
+
+    internal IEnumerator PreloadAndApplyBackgroundAsync(string backgroundPath, Action<bool> completed)
+    {
         if (bgImage_F == null)
         {
             bgImage_F = GetControl<Image>("BackgroundLayer");
             if (bgImage_F == null) yield break;
         }
 
-        if (backgroundPath == currentAppliedBackgroundPath && bgImage_F.sprite != null)
+        if (completed == null && backgroundPath == currentAppliedBackgroundPath && bgImage_F.sprite != null &&
+            !IsSolidBackground(backgroundPath))
         {
             yield break;
         }
@@ -1229,21 +1467,66 @@ public class VNGameplayPanel : BasePanel
             _backgroundLoadCoroutine = null;
         }
 
-        if (backgroundPath == "black")
+        if (IsSolidBackground(backgroundPath))
         {
-            bgImage_F.color = Color.black;
-            bgImage_F.sprite = null;
-            StretchBackgroundImage(bgImage_F);
-            currentAppliedBackgroundPath = backgroundPath;
+            ApplySolidBackground(backgroundPath);
+            completed?.Invoke(true);
             yield break;
         }
 
-        yield return LoadAndApplyBackground(backgroundPath);
+        yield return LoadAndApplyBackground(backgroundPath, completed);
     }
 
-    private IEnumerator LoadAndApplyBackground(string backgroundPath)
+    private static bool IsSolidBackground(string backgroundPath)
     {
-        List<string> candidatePaths = GetBackgroundCandidatePaths(backgroundPath);
+        return backgroundPath == "black" || backgroundPath == BlackFloatLightsCommand.BackgroundName ||
+               backgroundPath == WhiteSystemLogCommand.Name;
+    }
+
+    private void ApplySolidBackground(string backgroundPath)
+    {
+        SetMemoryBlur(bgImage_F, 0f);
+        bool white = backgroundPath == WhiteSystemLogCommand.Name;
+        bgImage_F.color = white ? Color.white : Color.black;
+        bgImage_F.sprite = null;
+        StretchBackgroundImage(bgImage_F);
+        currentAppliedBackgroundPath = backgroundPath;
+        staminaContrastDirty = true;
+        if (backgroundPath != BlackFloatLightsCommand.BackgroundName)
+        {
+            if (white) bgImage_F.gameObject.SetActive(true);
+            ClearRedFloatLights();
+            return;
+        }
+
+        bgImage_F.gameObject.SetActive(true);
+        if (redFloatLights == null)
+        {
+            GameObject prefab = Resources.Load<GameObject>(RedFloatLightsPrefabPath);
+            if (prefab == null || !prefab.TryGetComponent(out RedFloatLights template))
+            {
+                Debug.LogWarning($"[BlackFloatLights] 红色浮光预制体缺失: {RedFloatLightsPrefabPath}");
+                return;
+            }
+            redFloatLights = Instantiate(template, bgImage_F.rectTransform, false);
+            redFloatLights.Begin(bgImage_F);
+        }
+        else if (!redFloatLights.gameObject.activeSelf)
+        {
+            redFloatLights.gameObject.SetActive(true);
+            redFloatLights.Begin(bgImage_F);
+        }
+    }
+
+    internal void ClearRedFloatLights()
+    {
+        if (redFloatLights != null) redFloatLights.gameObject.SetActive(false);
+    }
+
+    private IEnumerator LoadAndApplyBackground(string backgroundPath, Action<bool> completed = null)
+    {
+        string assetPath = MemoryBlurCommand.DecodeBackground(backgroundPath, out float blurRadius);
+        List<string> candidatePaths = GetBackgroundCandidatePaths(assetPath);
 
         foreach (string path in candidatePaths)
         {
@@ -1252,9 +1535,11 @@ public class VNGameplayPanel : BasePanel
             {
                 if (sprite != null)
                 {
+                    ClearRedFloatLights();
                     bgImage_F.sprite = sprite;
                     bgImage_F.color = Color.white;
                     FitBackgroundImageToCover(bgImage_F);
+                    SetMemoryBlur(bgImage_F, blurRadius);
                     applied = true;
                 }
             });
@@ -1262,13 +1547,69 @@ public class VNGameplayPanel : BasePanel
             if (applied)
             {
                 currentAppliedBackgroundPath = backgroundPath;
+                staminaContrastDirty = true;
                 _backgroundLoadCoroutine = null;
+                completed?.Invoke(true);
                 yield break;
             }
         }
 
         Debug.LogError($"[VNGameplayPanel] 背景图片加载失败: {backgroundPath}");
         _backgroundLoadCoroutine = null;
+        completed?.Invoke(false);
+    }
+
+    internal bool BeginBackgroundFade(Image destination)
+    {
+        staminaContrastFadeActive = true;
+        staminaContrastDirty = false;
+        staminaContrastFadeTransition = PrepareStaminaTextContrast(destination);
+        return staminaContrastFadeTransition != null;
+    }
+
+    internal void UpdateBackgroundFadeProgress(float progress)
+    {
+        staminaContrastFadeTransition?.Invoke(progress);
+    }
+
+    internal void CompleteBackgroundFade(Image background, string backgroundPath, float blurRadius)
+    {
+        ClearRedFloatLights();
+        SetMemoryBlur(background, blurRadius);
+        currentAppliedBackgroundPath = backgroundPath;
+        if (staminaContrastFadeActive)
+        {
+            UpdateBackgroundFadeProgress(1f);
+            staminaContrastFadeTransition = null;
+            staminaContrastFadeActive = false;
+        }
+        else
+        {
+            staminaContrastDirty = true;
+        }
+    }
+
+    internal void SetMemoryBlur(Image background, float radius)
+    {
+        MemoryBlurOverlay overlay = background.GetComponentInChildren<MemoryBlurOverlay>(true);
+        if (radius <= 0f)
+        {
+            if (overlay != null) overlay.Hide();
+            return;
+        }
+
+        if (overlay == null)
+        {
+            GameObject prefab = Resources.Load<GameObject>(MemoryBlurPrefabPath);
+            if (prefab == null || !prefab.TryGetComponent(out MemoryBlurOverlay template))
+            {
+                Debug.LogWarning($"[MemoryBlur] 未找到模糊滤镜预制体: {MemoryBlurPrefabPath}");
+                return;
+            }
+            overlay = Instantiate(template, background.rectTransform, false);
+        }
+
+        if (!overlay.Show(background, radius)) overlay.Hide();
     }
 
     private List<string> GetBackgroundCandidatePaths(string backgroundPath)
@@ -1353,6 +1694,7 @@ public class VNGameplayPanel : BasePanel
     {
         FitBackgroundImageToCover(bgImage_F);
         FitBackgroundImageToCover(bgImage_B);
+        staminaContrastDirty = true;
     }
 
     private void StretchBackgroundImage(Image image)
@@ -2114,6 +2456,10 @@ public class VNGameplayPanel : BasePanel
     {
         IsInitialized = false;
         OnInitialized = null;
+        if (staminaContrastTween.isAlive) staminaContrastTween.Stop();
+        if (staminaBackgroundSample != null) Destroy(staminaBackgroundSample);
+        if (staminaTextOutlineMaterial != null) Destroy(staminaTextOutlineMaterial);
+        if (staminaTimerOutlineMaterial != null) Destroy(staminaTimerOutlineMaterial);
         EventCenter.GetInstance().RemoveEventListener<Dictionary<string, string>>(VNGameEvents.UpdateDialogue, OnUpdateDialogue);
         EventCenter.GetInstance().RemoveEventListener<string>(VNGameEvents.ChangeBackground, OnChangeBackground);
         EventCenter.GetInstance().RemoveEventListener<Dictionary<string, string>>(VNGameEvents.ShowCharacter, OnShowCharacter);

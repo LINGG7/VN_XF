@@ -13,13 +13,135 @@ MonoBehaviour:
   m_Name: SceneDataContainer
   m_EditorClassIdentifier: 
   sceneList:
-  - VNscriptID: New_Scene_1
-    ScriptName: 
-    StartLineID: 
-    EndLineID: 
-    DetailText: Test
+  - VNscriptID: xf_scene_alley_encounter
+    ScriptName: "\u4E0A\u524D\u67E5\u770B"
+    StartLineID: 23
+    EndLineID: 33
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u591C\u5DF7\u521D\u9047"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 21300000, guid: 94ce10b9cbad2a54da6764f00c30ab83, type: 3}
-    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u673A\u5668\u4EBA\u8BFE\u7A0B_2"
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u4E0A\u524D\u67E5\u770B_31"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_my_name
+    ScriptName: "\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09"
+    StartLineID: 40
+    EndLineID: 62
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u53EB\u6211\u6C5F\u79BB"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09_57"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_night_invitation
+    ScriptName: "\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09"
+    StartLineID: 65
+    EndLineID: 67
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u591C\u98CE\u91CC\u7684\u9080\u7EA6"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_67"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_picasso_in_his_hands
+    ScriptName: "\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09"
+    StartLineID: 5
+    EndLineID: 18
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u6367\u5728\u624B\u5FC3\u7684\u7B11\u8138"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_15"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_pinky_promise
+    ScriptName: "\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09"
+    StartLineID: 1
+    EndLineID: 8
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u4E00\u767E\u5E74\uFF0C\u4E0D\u8BB8\u53D8"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_4"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_goodnight_picasso
+    ScriptName: "\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09"
+    StartLineID: 66
+    EndLineID: 69
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u665A\u5B89\uFF0C\u6BD5\u52A0\u7D22"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_66"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_rooftop_lunch
+    ScriptName: "\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09"
+    StartLineID: 52
+    EndLineID: 77
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u5929\u53F0\u5348\u9910"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_6"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_a_free_bird
+    ScriptName: "\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09"
+    StartLineID: 57
+    EndLineID: 65
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u60F3\u505A\u4E00\u53EA\u81EA\u7531\u7684\u9E1F"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_61"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_after_lights_out
+    ScriptName: "\u805A\u9910\u540E\u7EED3"
+    StartLineID: 20
+    EndLineID: 37
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u706F\u706D\u4EE5\u540E"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED3_74"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_standing_up_to_guo
+    ScriptName: "\u81EA\u767D\uFF08\u4E0A\uFF09"
+    StartLineID: 3
+    EndLineID: 23
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u6211\u7684\u56DE\u7B54\u4E5F\u662F\u4E00\u6837\uFF0C\u8001\u5E08"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_10"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_warm_spark
+    ScriptName: "\u81EA\u767D\uFF08\u4E0A\uFF09"
+    StartLineID: 56
+    EndLineID: 66
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u4E00\u9897\u6E29\u70ED\u7684\u706B\u79CD"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_56"
+    isUnLocked: 0
+  - VNscriptID: xf_scene_welcome_home
+    ScriptName: "\u81EA\u767D\uFF08\u4E0B\uFF09"
+    StartLineID: 47
+    EndLineID: 51
+    UnlockWhenEndLineRead: 1
+    DetailText: "\u6B22\u8FCE\u56DE\u6765\uFF0C\u6C5F\u79BB"
+    LockedSprite: {fileID: 0}
+    LockedSpritePath: 
+    UnLockedSprite: {fileID: 0}
+    UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_48"
     isUnLocked: 0

@@ -21,7 +21,7 @@ public class SceneSlot : MonoBehaviour
         this.sceneData = sceneData;
         this.isUnlocked = isUnlocked;
         this.onClickCallback = onClickCallback;
-        albumFallbackSprite = albumThumbnail;
+        albumFallbackSprite = sceneData?.UnlockWhenEndLineRead == true ? null : albumThumbnail;
 
         // 初始化控件
         button = GetComponent<Button>();
@@ -51,6 +51,7 @@ public class SceneSlot : MonoBehaviour
         {
             // 确保Image不会阻挡Button的点击
             image.raycastTarget = false;
+            SceneImageCenterCrop.TryApplyTo(image);
         }
         albumNumber = transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();
         lockedVeil = transform.Find("LockedVeil")?.gameObject;
@@ -90,11 +91,11 @@ public class SceneSlot : MonoBehaviour
             return;
         }
 
-        bool showPhoto = albumLockedMaterial != null || isUnlocked;
+        bool showPhoto = isUnlocked || (albumLockedMaterial != null && sceneData?.UnlockWhenEndLineRead != true);
         int version = ++spriteLoadVersion;
         if (albumLockedMaterial != null) image.material = !isUnlocked ? albumLockedMaterial : null;
         // The authored album has small local thumbnails. Full paintings are loaded by the detail view.
-        if (albumLockedMaterial != null && albumFallbackSprite != null)
+        if (showPhoto && albumLockedMaterial != null && albumFallbackSprite != null)
         {
             ApplySprite(albumFallbackSprite);
             image.enabled = true;
@@ -142,6 +143,7 @@ public class SceneSlot : MonoBehaviour
             targetImage.sprite = sourceImage.sprite;
             targetImage.color = sourceImage.color;
             targetImage.material = sourceImage.material;
+            SceneImageCenterCrop.TryApplyTo(targetImage);
         }
         var number = transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();
         var targetNumber = destination.transform.Find("PhotoNumber/Text")?.GetComponent<TMP_Text>();

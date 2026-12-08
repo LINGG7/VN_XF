@@ -11,7 +11,7 @@ public class MusicManager : BaseManager<MusicManager>
     private string currentPlayingBGM = null; // 【新增】记录当前正在播放的 BGM 名称
     private string pendingBGM = null;
     private bool mainMenuBgmActive;
-    private const string MainMenuBgmName = "11 enhanced the_mountain-hope-background";
+    private const string MainMenuBgmName = "N1~IceCream";
     private Coroutine fadeCoroutine = null;
     private int bgmRequestVersion = 0;
     private bool bgmPaused = false;
@@ -33,9 +33,11 @@ public class MusicManager : BaseManager<MusicManager>
         public bool HasStarted { get; internal set; }
         public float ExpectedDuration { get; internal set; }
         internal AudioSource Source;
+        internal string ScriptName;
     }
     private readonly Dictionary<AudioSource, SFXPlayback> sfxPlaybacks = new Dictionary<AudioSource, SFXPlayback>();
     private readonly HashSet<SFXPlayback> pendingPlaybacks = new HashSet<SFXPlayback>();
+    private readonly Dictionary<string, SFXPlayback> scriptSfx = new Dictionary<string, SFXPlayback>();
     private int sfxGeneration;
     private bool warmingSfxPool;
 
@@ -413,14 +415,33 @@ public class MusicManager : BaseManager<MusicManager>
 
     public SFXPlayback PlaySFXTracked(string name, bool isLoop, UnityAction<AudioSource> callBack = null)
     {
-        var playback = new SFXPlayback();
+        return PlaySFXTracked(name, isLoop, callBack, null);
+    }
+
+    internal void PlayScriptSFX(string name, bool isLoop)
+    {
+        StopScriptSFX(name);
+        PlaySFXTracked(name, isLoop, null, name);
+    }
+
+    internal void StopScriptSFX(string name)
+    {
+        if (scriptSfx.TryGetValue(name, out SFXPlayback playback))
+            CancelSFX(playback);
+    }
+
+    private SFXPlayback PlaySFXTracked(string name, bool isLoop, UnityAction<AudioSource> callBack,
+        string scriptName)
+    {
+        var playback = new SFXPlayback { ScriptName = scriptName };
+        if (scriptName != null) scriptSfx.Add(scriptName, playback);
         pendingPlaybacks.Add(playback);
         int generation = sfxGeneration;
         LoadSFXClip(name, clip =>
         {
             if (playback.IsDone || clip == null || generation != sfxGeneration)
             {
-                playback.IsDone = true;
+                CompleteSFXPlayback(playback, false);
                 pendingPlaybacks.Remove(playback);
                 callBack?.Invoke(null);
                 return;
@@ -430,7 +451,7 @@ public class MusicManager : BaseManager<MusicManager>
                 pendingPlaybacks.Remove(playback);
                 if (playback.IsDone || obj == null || generation != sfxGeneration)
                 {
-                    playback.IsDone = true;
+                    CompleteSFXPlayback(playback, false);
                     if (obj != null) PoolManager.GetInstance().PushObj(SoundPoolKey, obj);
                     callBack?.Invoke(null);
                     return;
@@ -461,7 +482,7 @@ public class MusicManager : BaseManager<MusicManager>
     public void CancelSFX(SFXPlayback playback)
     {
         if (playback == null || playback.IsDone) return;
-        playback.IsDone = true;
+        CompleteSFXPlayback(playback, false);
         pendingPlaybacks.Remove(playback);
         AudioSource source = playback.Source;
         // Match the request, not just the pooled source: it may already have been reused.
@@ -474,10 +495,19 @@ public class MusicManager : BaseManager<MusicManager>
     {
         if (ReferenceEquals(source, null)) return;
         if (!sfxPlaybacks.TryGetValue(source, out SFXPlayback playback)) return;
-        if (!playback.IsDone) playback.Succeeded = succeeded;
-        playback.IsDone = true;
+        CompleteSFXPlayback(playback, succeeded);
         playback.Source = null;
         sfxPlaybacks.Remove(source);
+    }
+
+    private void CompleteSFXPlayback(SFXPlayback playback, bool succeeded)
+    {
+        if (playback.IsDone) return;
+        playback.Succeeded = succeeded;
+        playback.IsDone = true;
+        if (playback.ScriptName != null &&
+            scriptSfx.TryGetValue(playback.ScriptName, out SFXPlayback current) && current == playback)
+            scriptSfx.Remove(playback.ScriptName);
     }
     // 停止并回收音效
     public void StopSFX(AudioSource source)
@@ -628,7 +658,7 @@ public class MusicManager : BaseManager<MusicManager>
     public void ClearAllSFX()
     {
         ++sfxGeneration;
-        foreach (SFXPlayback playback in pendingPlaybacks) playback.IsDone = true;
+        foreach (SFXPlayback playback in pendingPlaybacks) CompleteSFXPlayback(playback, false);
         pendingPlaybacks.Clear();
         foreach (AudioSource source in SFXList) FinishSFXPlayback(source, false);
         startedSfx.Clear();

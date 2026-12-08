@@ -43,7 +43,7 @@ MonoBehaviour:
   DefaultHeadFrameSprite: {fileID: 0}
   SoundObjPath: VNovelizerRes/VNPrefabs/Gameplay/SoundObj
   VideoObjPath: VNovelizerRes/VNPrefabs/Gameplay/VideoObj
-  DefaultScriptName: sntzm_intro
+  DefaultScriptName: "\u673A\u5668\u4EBA\u8BFE\u7A0B"
   DefaultLineID: 
   EnableLocalization: 0
   LocalizationCollectionName: VN_Scripts

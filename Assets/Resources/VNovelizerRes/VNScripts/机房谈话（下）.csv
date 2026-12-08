@@ -1,15 +1,15 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,叮叮，叮铃铃铃铃~,,,false,,源类型=type:txt_pb; 层级=0; 选项/备注=此处可以插入一段合适的下课铃音乐片段
+1,旁白,hide,,,,叮叮，叮铃铃铃铃~,,N13~sb_sanctuary,false,unlockmusic(Music13)&playsfx(SchoolBell),源类型=type:txt_pb; 层级=0; 选项/备注=此处可以插入一段合适的下课铃音乐片段
 3,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=1
-4,旁白,hide,,,,象征解放下课铃终于划破了机房里略显沉闷的空气，把那些纷繁凌乱的思绪全部揉进了四周桌椅挪动的嘈杂之中。,,,,,"源类型=type:txt_pb; 层级=2; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""接受现实"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-6,旁白,hide,,,,肃穆死寂的课堂转眼间便被讨论午餐的谈笑声和收拾书包的窸窣声淹没，就连中年妇女气急败坏的呵斥也被磨碎成背景里模糊的高音。,,,,,源类型=type:txt_pb; 层级=3
+4,旁白,hide,,,,象征解放下课铃终于划破了机房里略显沉闷的空气，把那些纷繁凌乱的思绪全部揉进了四周桌椅挪动的嘈杂之中。,,,,"bgfade(机房谈话（下）_4,1)","源类型=type:txt_pb; 层级=2; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""接受现实"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+6,旁白,hide,,,,肃穆死寂的课堂转眼间便被讨论午餐的谈笑声和收拾书包的窸窣声淹没，就连中年妇女气急败坏的呵斥也被磨碎成背景里模糊的高音。,,,,"bgfade(机房谈话（下）_5,1)",源类型=type:txt_pb; 层级=3
 9,旁白,hide,,,,学生们三五成群地涌向食堂方向，在宽阔的楼梯口形成一片汹涌流动的人潮。,,,,,源类型=type:txt_pb; 层级=4
 10,旁白,hide,,,,你的指尖刚触到书包拉链，肩侧便落下一片轻盈的重量，尖锐飘忽的触感既不似毕加索的踏实厚重，也不同于希芙手指的柔软温热，但你认得这双爪子的主人。,,,,jump(11),源类型=type:txt_pb; 层级=5; gotomainline=11
 5,旁白,hide,,,,象征解放的下课铃终于划破了机房里略显沉闷的空气，却没能令你的目光同面前列满复杂公式的屏幕产生片刻的分离。,,,,,"源类型=type:txt_pb; 层级=2; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""绝不接受"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 7,旁白,hide,,,,你就像一个坐在癌细胞培养皿前熬更守夜的研究员，妄图挑战那生老病死的自然规律，只为从死神的手中抢回那个每日守候在玄关的像素笑脸。,,,,,源类型=type:txt_pb; 层级=3
 8,旁白,hide,,,,直到翅膀扑腾的轻响与肩侧传来的重量同时压入你高度紧绷的神经，你方才回过魂似得，从一行行流动的代码中抽回了一丝神识。,,,,,源类型=type:txt_pb; 层级=4
 11,你,hide,,,,芬德？,,,,,源类型=type:txt_you; 层级=5
-12,旁白,hide,,,,只见一头通体锃亮的机械鹦鹉正稳稳立于你的左肩，紫水晶似的眸子一眨不眨地盯着你屏幕上滚动的代码。,,,,,源类型=type:txt_pb; 层级=6
+12,旁白,hide,,,,只见一头通体锃亮的机械鹦鹉正稳稳立于你的左肩，紫水晶似的眸子一眨不眨地盯着你屏幕上滚动的代码。,,,,"bgfade(机房谈话（下）_12,1)",源类型=type:txt_pb; 层级=6
 13,旁白,hide,,,,它偏过颅侧的短喙，用带着金属质感的尖啄轻轻戳了戳你的耳廓，然后压低声音，模仿着人类窃窃私语的调调故作高深地说道：,,,,,源类型=type:txt_pb; 层级=7
 14,芬德,hide,,,,你，已经被人盯上了......,,,,,源类型=type:txt_FD; 层级=8
 15,你,hide,,,,？！,,,,,源类型=type:txt_you; 层级=9
@@ -17,10 +17,10 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 17,旁白,hide,,,,无论被前者发现自己试图拷贝公司的模型数据，还是被后者追踪到希芙的位置，其背后牵涉的巨大后果，都绝不是你这个无权无势的普通学生能承受的住的。,,,,,源类型=type:txt_pb; 层级=11
 18,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=12
 19,芬德,hide,,,,噗哈哈哈，瞧你抖的那怂样。是不是以为上课干别的事儿被教导处的老师发现了？,,,,,"源类型=type:txt_FD; 层级=13; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""绝不接受"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-21,旁白,hide,,,,它似乎对自己制造的惊吓效果颇为满意，翅膀扑腾着在你肩头转了半圈。肩侧的空间显然不足以支撑它完成这个高难度动作，于是转到60度便顺势跳到了电脑桌的边缘。,,,,,源类型=type:txt_pb; 层级=14
+21,旁白,hide,,,,它似乎对自己制造的惊吓效果颇为满意，翅膀扑腾着在你肩头转了半圈。肩侧的空间显然不足以支撑它完成这个高难度动作，于是转到60度便顺势跳到了电脑桌的边缘。,,N6~signaltonoise,,unlockmusic(Music6),源类型=type:txt_pb; 层级=14
 22,旁白,hide,,,,你低头瞥了眼这只没点正形的机械鹦鹉，这才看清它翅羽边缘沾着的一点机油的痕迹。,,,,,源类型=type:txt_pb; 层级=15
 23,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=16
-24,旁白,hide,,,,不只是翅膀，背部、关节处甚至是靠近内存芯片的头部都分部着大大小小的刮痕和缺口，损坏严重的部分甚至能看到裸露的电路元件与飞散的金属线头，让你不禁怀疑起它昨晚缺席的真正理由。,,,,jump(26),"源类型=type:txt_pb; 层级=17; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=26"
+24,旁白,hide,,,,不只是翅膀，背部、关节处甚至是靠近内存芯片的头部都分部着大大小小的刮痕和缺口，损坏严重的部分甚至能看到裸露的电路元件与飞散的金属线头，让你不禁怀疑起它昨晚缺席的真正理由。,,,,"bgfade(机房谈话（下）_24,1)&jump(26)","源类型=type:txt_pb; 层级=17; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=26"
 25,旁白,hide,,,,不只是翅膀，背部、关节处甚至是靠近内存芯片的头部都分部着大大小小的刮痕和缺口，损坏严重的部分甚至能看到裸露的电路元件与飞散的金属线头，让你不禁怀疑起它此前究竟遭到了怎样的折腾。,,,,,"源类型=type:txt_pb; 层级=17; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 26,旁白,hide,,,,,,,,choice(先关心它伤势的来源|jump(27))&choice(直接问它找你的原因|jump(28)),源类型=type:selectBC; 层级=18; keeptext=25
 27,旁白,hide,,,,,,,,jump(30),源类型=type:txt_pb; 层级=19; tag=关心伤势
@@ -37,7 +37,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 40,旁白,hide,,,,你俯身凑近了些，指尖轻轻拨开它翅膀下那块沾着机油的合金羽毛，露出大片挂着修复凝胶的灰黑色骨架。,,,,,源类型=type:txt_pb; 层级=30
 41,旁白,hide,,,,修理的水平介于你和赵英杰之间，而且略显仓促，看起来应该是唐云峰的手笔。,,,,,源类型=type:txt_pb; 层级=31
 42,你,hide,,,,谁啊，下手真狠。连锐器都用上了，多大的仇啊。,,,,,源类型=type:txt_you; 层级=32
-43,芬德,hide,,,,这个也没有办法嘛，毕竟是我抢走了人家的工作。原本前段时间社团里是有几个学弟在搞大创项目的。但云峰兄看了他们的方案后，觉得实在上不了台面，又不好明说，就转头把活儿塞给了我。,,,,,源类型=type:txt_FD; 层级=33
+43,芬德,hide,,,,这个也没有办法嘛，毕竟是我抢走了人家的工作。原本前段时间社团里是有几个学弟在搞大创项目的。但云峰兄看了他们的方案后，觉得实在上不了台面，又不好明说，就转头把活儿塞给了我。,,N6~signaltonoise,,unlockmusic(Music6),源类型=type:txt_FD; 层级=33
 44,芬德,hide,,,,我这儿也算赶鸭子上架，想着帮咱们社团多赚了笔竞赛经费。谁知那几位做方案的小伙子觉得自己的心血被辜负，想去找云峰理论。,,,,,源类型=type:txt_FD; 层级=34
 45,芬德,hide,,,,当时他人不在，只留了我一个看门。他们在实验室里等了快一上午，一问方案是我写的，心里那股火便顺理成章地撒到我身上了。,,,,,源类型=type:txt_FD; 层级=35
 46,你,hide,,,,没有飞起来躲一下吗？,,,,,源类型=type:txt_you; 层级=36
@@ -50,10 +50,10 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 54,芬德,hide,,,,害，你也别太担心，也不是什么严重的伤势。,,,,,源类型=type:txt_FD; 层级=43
 55,旁白,hide,,,,它咧开那对布满划痕的喙子，像是在模仿人类的笑容似得将它弯成一个好看的弧度。既像是在鼓励你，又像是在给它自己打气。,,,,,源类型=type:txt_pb; 层级=44
 80,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=45
-56,芬德,hide,,,,我......我想我会好起来的，先把伤势治好，再慢慢找到自己在社团中的位置，大伙一路上不都是这么过来的吗？,,,,,源类型=type:txt_FD; 层级=46; 选项/备注=立绘图改为芬德强颜欢笑的表情，眨着眼张开嘴
+56,芬德,hide,,,,我......我想我会好起来的，先把伤势治好，再慢慢找到自己在社团中的位置，大伙一路上不都是这么过来的吗？,,,,"bgfade(机房谈话（下）_56,1)",源类型=type:txt_FD; 层级=46; 选项/备注=立绘图改为芬德强颜欢笑的表情，眨着眼张开嘴
 57,你,hide,,,,嗯......会好起来的。以后要是有人再欺负你，你可以随时给我说，我帮你想办法收拾他们。,,,,,源类型=type:txt_you; 层级=47
 65,芬德,hide,,,,诶？那我可有话说了，事实上我刚被人欺负过，就因为你小子不回消息。,,,,jump(79),源类型=type:txt_FD; 层级=48; gotomainline=79
-81,芬德,hide,,,,我......我想我会好起来的，先把伤势治好，再慢慢找到自己在社团中的位置，大伙一路上不都是这么过来的吗？,,,,"loadScript(天台聚餐（上）, 50)",源类型=type:txt_FD; 层级=46; 选项/备注=立绘图改为芬德强颜欢笑的表情，眨着眼张开嘴。只是背景改为楼顶天台的门口。一束阳光从门缝渗了进来。增加画面的氛围感; gotomainline=天台聚餐（上）)_50
+81,芬德,hide,,,,我......我想我会好起来的，先把伤势治好，再慢慢找到自己在社团中的位置，大伙一路上不都是这么过来的吗？,,,,"loadScript(天台聚餐（上）, 50)","源类型=type:txt_FD; 层级=46; 选项/备注=立绘图改为芬德强颜欢笑的表情，眨着眼张开嘴。只是背景改为楼顶天台的门口。一束阳光从门缝渗了进来。增加画面的氛围感; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""直问原因"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=天台聚餐（上）)_50"
 28,旁白,hide,,,,,,,,jump(29),源类型=type:txt_pb; 层级=19; tag=直问原因
 29,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=20
 48,你,hide,,,,所以，有何贵干？昨晚的社团例会怎么没见你这么积极？,,,,,"源类型=type:txt_you; 层级=21; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
@@ -61,7 +61,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 60,旁白,hide,,,,它偏了偏身子，露出藏在翅膀下面的一块黑色电路板。上面还残留着未干透的修理凝胶颗粒，显然是仓促修理的。,,,,,源类型=type:txt_pb; 层级=23
 61,芬德,hide,,,,而且，要不是你小子一直不回消息，本大爷我现在还搁鸟窝里养伤呢，根本犯不着出来给你通风报信。,,,,,源类型=type:txt_FD; 层级=24
 79,你,hide,,,,哈？,,,,,源类型=type:txt_you; 层级=25
-68,旁白,hide,,,,你赶忙从裤包里摸出那台被你调成振动模式的智能手机，只见屏幕上静静躺着十几条标红的未读消息，全是你的小伙伴们发来的聚餐邀请。,,,,,源类型=type:txt_pb; 层级=26
+68,旁白,hide,,,,你赶忙从裤包里摸出那台被你调成振动模式的智能手机，只见屏幕上静静躺着十几条标红的未读消息，全是你的小伙伴们发来的聚餐邀请。,,,,"bgfade(机房谈话（下）_68,1)",源类型=type:txt_pb; 层级=26
 69,旁白,hide,,,,首当其冲的便是赵英杰那带着一长串感叹号的语音转文字：,,,,,源类型=type:txt_pb; 层级=27
 70,旁白,hide,,,,【兄弟你人呢！！！今天社长约了大伙在树德楼天台吃午饭，就咱们熟悉的那几个，给个面子别不来嗷。】,,,,,源类型=type:txt_pb; 层级=28
 71,你,hide,,,,偏偏是今天......,,,,,源类型=type:txt_you; 层级=29

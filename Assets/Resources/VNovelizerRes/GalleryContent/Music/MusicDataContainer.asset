@@ -14,116 +14,122 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   musicList:
   - name: Music1
-    picture: {fileID: 21300000, guid: b7f694d7a3fd0c14fa7dd4b3943efd4a, type: 3}
-    picturePath: 
-    music: {fileID: 8300000, guid: 45b522f3688d13947ac44d9b48fe9e3f, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/1 enhanced alex-morgan-dark-suspense-thriller
-    isUnlocked: 1
+    picture: {fileID: 0}
+    picturePath: ""
+    music: {fileID: 8300000, guid: 8c4326e5ca48dc94db62c0edb5eb4d43, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N1~IceCream"
+    isUnlocked: 0
   - name: Music2
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 30452c7bdd3afd944a060a885b467e69, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/leberch-horror-dark-375194
+    picturePath: ""
+    music: {fileID: 8300000, guid: f036bf8667988cb42a2eebcf47c37fa8, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N2~sb_castlesinthesky"
     isUnlocked: 0
   - name: Music3
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 691d09451133b75469b5a94965e652ad, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/3 enhanced leberch-horror-night
-    isUnlocked: 1
+    picturePath: ""
+    music: {fileID: 8300000, guid: 2aff291275a51954d98645fb8a36a9f2, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N3~Moonlight"
+    isUnlocked: 0
   - name: Music4
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: ba6be47ebb24d7547a01d59d12ebf40b, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/4 enhanced leberch-spooky-piano
+    picturePath: ""
+    music: {fileID: 8300000, guid: 4f274e50f9418fc4a810ef35dc052355, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N4~AtTheEndOfAllThings"
     isUnlocked: 0
   - name: Music5
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: bc20fc06b41c7af46931a211e9ed779d, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/5 enhanced leberch-suspense
+    picturePath: ""
+    music: {fileID: 8300000, guid: b9a0b741a22b09e428979b1067e65499, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N5~Undertow"
     isUnlocked: 0
   - name: Music6
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: b428f3dfd1792d6458c28fbfcfd3e41f, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/6 enhanced oceanframemusic-horror-background-music
+    picturePath: ""
+    music: {fileID: 8300000, guid: accc402c00886ea4eb1b0532dd83890c, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N6~signaltonoise"
     isUnlocked: 0
   - name: Music7
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: a50dba6b49dfb0d428baffe6ca4d2d61, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/7 enhanced litesaturation-horror
+    picturePath: ""
+    music: {fileID: 8300000, guid: e47a8a32b7750ac408764ee50be2daa1, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N7~Cicadas"
     isUnlocked: 0
   - name: Music8
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 596d2f7fcc896e9459e60a8763947f3d, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/8 enhanced suspence-horror
-    isUnlocked: 1
+    picturePath: ""
+    music: {fileID: 8300000, guid: 8def2d4ad026758478d47595aa387388, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N8~ivan_velkov-adventure-150bpm_guitar-298325"
+    isUnlocked: 0
   - name: Music9
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 780014a3dc2bfcf498919ce4311dbdfd, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/9 enhanced suspense tensions
+    picturePath: ""
+    music: {fileID: 8300000, guid: 5bed1fc7afcfa7b4c9f7c8fbb10fa61c, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N9~Meanwhile"
     isUnlocked: 0
   - name: Music10
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 1dc1791b22aff584a940c88753edd7f7, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/10 enhanced suspense
+    picturePath: ""
+    music: {fileID: 8300000, guid: 5d46d61fdcffd114e841e8cbd3ff40c5, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N10~InThisMoment"
     isUnlocked: 0
   - name: Music11
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: ba06a348987c3f448aaadedc921ea5c5, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/11 enhanced the_mountain-hope-background
+    picturePath: ""
+    music: {fileID: 8300000, guid: 0049fd1ea7c9f9b4fa82a6f186075eb3, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N11~sb_lifeinsilico"
     isUnlocked: 0
   - name: Music13
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 4c09dab3bcd8fe746a6b7feeb2f873ed, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/13 enhanced_audioatlant-total-war-epic-action-cinematic-trailer-main
+    picturePath: ""
+    music: {fileID: 8300000, guid: 70f9ddfe1b5329246bc8318443e8f708, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N13~sb_sanctuary"
     isUnlocked: 0
   - name: Music14
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 0b8b91cad8715ab4f8ffb3392dba8a89, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/14 enhanced_horror-free
+    picturePath: ""
+    music: {fileID: 8300000, guid: 73c366acd58bbe64196965a6581afa50, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N14~TheLongDark"
+    isUnlocked: 0
+  - name: Music15
+    picture: {fileID: 0}
+    picturePath: ""
+    music: {fileID: 8300000, guid: 3448aef64bc3ff64cae6e181811a84c2, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N15~DragonsLullaby2023"
     isUnlocked: 0
   - name: Music16
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 1ecbd5382758f4b4d8019da64a171e85, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/16 enhanced_suspence
+    picturePath: ""
+    music: {fileID: 8300000, guid: 887428b40f5b5b44992ad822f6868c8f, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N16~月蝕"
     isUnlocked: 0
   - name: Music17
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: c268dd4671126c548a171723bb0a95b8, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/17 enhanced_suspense-tense-background-music
+    picturePath: ""
+    music: {fileID: 8300000, guid: 5b486874a92c924479e8a52b4bdcce07, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N17~Echoes"
     isUnlocked: 0
   - name: Music18
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: ed05fe1cce54f76429dfb1871b397c70, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/18 enhanced_APPLE
+    picturePath: ""
+    music: {fileID: 8300000, guid: b685273ec89b9284fbcc95d56afd55b2, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N18~sb_adriftamonginfinitestars"
     isUnlocked: 0
   - name: Music19
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 08a58ea281f0ddf4986ecfe9809cd4e8, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/19 enhanced_suspense-tension-background-music
+    picturePath: ""
+    music: {fileID: 8300000, guid: 31bad57a5bb48b24282aedaafe2d34c9, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N19~gregorquendel-bach-air-on-the-g-string-bwv-1068-arr-for-music-box-version-2-229179"
     isUnlocked: 0
   - name: Music20
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: ea7622a6942ab414eb137a82e7bf2cf8, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/20 leberch-suspense
+    picturePath: ""
+    music: {fileID: 8300000, guid: a6e5ce2bea3c7f443aa5bf4cc172e8de, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N20~_resolutions"
     isUnlocked: 0
-  - name: Music22
+  - name: Music21
     picture: {fileID: 0}
-    picturePath: 
-    music: {fileID: 8300000, guid: 5eeb522c12d5fb644b2b145022b303bd, type: 3}
-    musicPath: VNovelizerRes/Audio/Music/BGM/22 the_mountain-horror
+    picturePath: ""
+    music: {fileID: 8300000, guid: 52028150fe1f29e4da88efe6c4ad8276, type: 3}
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N21~starfield_romance1"
     isUnlocked: 0

@@ -65,6 +65,7 @@ public partial class VNManager : BaseManager<VNManager>
     private bool isReplayMode = false;
     private string replayEndLineID = "";
     private bool wasMainMenuVisibleBeforeReplay = false; // 记录回放前主菜单是否可见
+    private SceneDataContainer sceneGalleryData;
 
     // 跨场景数据
     private string pendingScriptName;
@@ -469,8 +470,42 @@ public partial class VNManager : BaseManager<VNManager>
     {
         VNDebug.LogVerbose($"[TypingTrace][OnTypingFinished] currentLineIndex={CurrentLineIndex}, flowRunning={_flowCoroutine != null}, cmdRunning={CommandManager.GetInstance().IsRunning}, isTextDisplaying(before)={isTextDisplaying}");
         isTextDisplaying = false;
+        UnlockScenesForCompletedDialogue();
         CheckAndTriggerAutoPlay();
         RefreshContinueIconState();
+    }
+
+    private void UnlockScenesForCompletedDialogue()
+    {
+        if (isReplayMode || lastLine == null || string.IsNullOrWhiteSpace(lastLine.Text) ||
+            string.IsNullOrEmpty(currentScriptName) || CurrentLineIndex < 0 ||
+            CurrentLineIndex >= StoryLines.Count || StoryLines[CurrentLineIndex] != lastLine)
+        {
+            return;
+        }
+
+        if (sceneGalleryData == null)
+        {
+            string path = VNProjectConfig.Instance?.Scene_DataPath;
+            if (!string.IsNullOrEmpty(path))
+            {
+                sceneGalleryData = ResourcesManager.GetInstance().Load<SceneDataContainer>(path + "/SceneDataContainer");
+            }
+        }
+
+        if (sceneGalleryData == null || sceneGalleryData.sceneList == null)
+        {
+            return;
+        }
+
+        foreach (VNScene scene in sceneGalleryData.sceneList)
+        {
+            if (scene != null && scene.UnlockWhenEndLineRead && !string.IsNullOrEmpty(scene.VNscriptID) &&
+                scene.ScriptName == currentScriptName && scene.EndLineID == lastLine.ID)
+            {
+                GlobalDataManager.GetInstance().UnlockScene(scene.VNscriptID);
+            }
+        }
     }
 
     private void ResetState()
@@ -1665,11 +1700,22 @@ public partial class VNManager : BaseManager<VNManager>
 
         bool useOverlay = playCommandOverlays && !string.IsNullOrWhiteSpace(finalText) &&
                           CommandManager.ContainsCommand(currentLine.Command, BlackFloatTextCommand.Name);
+        string systemLogArguments = null;
+        bool useWhiteSystemLog = !useOverlay && !string.IsNullOrWhiteSpace(finalText) &&
+                                 CommandManager.TryGetCommandArguments(currentLine.Command, WhiteSystemLogCommand.Name,
+                                     out systemLogArguments);
         OverlayDialogueText = useOverlay ? finalText : null;
         _dialogueEventScratch.Clear();
         _dialogueEventScratch[VNGameEvents.KeySpeaker] = useOverlay ? "" : finalSpeaker;
         _dialogueEventScratch[VNGameEvents.KeyText] = useOverlay ? "" : finalText;
         if (useOverlay) _dialogueEventScratch[BlackFloatTextCommand.DialogueEventKey] = "true";
+        if (useWhiteSystemLog)
+        {
+            _dialogueEventScratch[WhiteSystemLogCommand.DialogueEventKey] =
+                playCommandOverlays ? WhiteSystemLogCommand.Animate : "instant";
+            if (playCommandOverlays && !string.IsNullOrWhiteSpace(systemLogArguments))
+                _dialogueEventScratch[WhiteSystemLogCommand.DialogueArgumentsKey] = systemLogArguments;
+        }
         if (preserveText || useOverlay) _dialogueEventScratch["preserveText"] = "true";
         EventCenter.GetInstance().EventTrigger(VNGameEvents.UpdateDialogue, _dialogueEventScratch);
 
@@ -1680,7 +1726,7 @@ public partial class VNManager : BaseManager<VNManager>
 
         // isTextDisplaying = true;
         // AddHistoryEntry(finalSpeaker, finalText, currentLine.Voice);
-        isTextDisplaying = !preserveText && !useOverlay;
+        isTextDisplaying = !preserveText && !useOverlay && (!useWhiteSystemLog || playCommandOverlays);
 
         bool skipHistory = HasNoteFlag(currentLine.Note, "nohistory");
         if (!skipHistory && !string.IsNullOrWhiteSpace(currentLine.Text) && !string.IsNullOrWhiteSpace(finalText))
@@ -2659,6 +2705,7 @@ public partial class VNManager : BaseManager<VNManager>
 
     private List<string> GetBackgroundCandidatePaths(string backgroundPath)
     {
+        backgroundPath = MemoryBlurCommand.DecodeBackground(backgroundPath, out _);
         List<string> paths = new List<string>();
 
         if (backgroundPath.Contains("/"))

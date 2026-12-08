@@ -25,6 +25,16 @@ MonoBehaviour:
     - VNovelizerRes/Audio
     - VNovelizerRes/Audio/SFX
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0049fd1ea7c9f9b4fa82a6f186075eb3
+    m_Address: VNovelizerRes/Audio/Music/BGM/N11~sb_lifeinsilico
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0085d87573e781b44884fc2b646ba31f
     m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_1"
     m_ReadOnly: 0
@@ -34,6 +44,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 00c1e10899c1e134f9521143192ba086
     m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED3_115"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 012a3c92a93c4aa4b8b9be6a684b3668
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_4"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -86,12 +103,26 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/SaveLoad
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0612f2f1d66dc9f498095db8a89a0fd6
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09_87"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 066211fa5d284d90bd7b8f96613b9cc3
     m_Address: VNovelizerRes/Materials/MainMenuBurnBoundary
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Materials
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0834065eafbf03744bb4634cc9fd8f68
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_4"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 08951723c081b4a45878e32116c79c39
     m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED3_74"
@@ -125,6 +156,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0993e79aeeefd474f89e8874dd09078c
     m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_61"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0a3d083bf1bbcdd48b0635b7dff6fb3f
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_62"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -188,6 +226,21 @@ MonoBehaviour:
     - VNovelizerRes/GalleryContent
     - VNovelizerRes/GalleryContent/Music
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 10ffa24904c850d47b45c466441ed81a
+    m_Address: VNovelizerRes/Audio/SFX/PowerOn
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/SFX
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 110fcc17ae5354f4f96163c7d5a2a1cb
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_18"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 11a555643e44aa142b4b0a4a50aa8979
     m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_29"
     m_ReadOnly: 0
@@ -216,13 +269,6 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/Gameplay
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 13ea70001eb40464581e7bb278619bac
-    m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED2_42"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1410a1fa0c2e38c4dba03f06fea0bba4
     m_Address: VNovelizerRes/Audio/SFX/Shower
@@ -338,6 +384,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1bc87b0e3b050bc46a7fae4caa6ab415
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_13"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1bfdef113333aac4f814119ca7e39417
     m_Address: "VNovelizerRes/CharactersPic/\u5E0C\u8299_\u767DT_\u6127\u759A\u95ED\u773C"
     m_ReadOnly: 0
@@ -443,6 +496,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 26027775f689a564cbb40cb7e94d14d6
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_40"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 26adb4c929ce75f469447be696365b50
     m_Address: VNovelizerRes/GalleryContent/CG/CGDataContainer
     m_ReadOnly: 0
@@ -474,6 +534,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/MainMenuBurn
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 28f1eae950e43ce459a7fd3a0430b439
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_20"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2998e343f6620d340abd46b162e66757
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0B\uFF09_15"
@@ -510,6 +577,16 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2aff291275a51954d98645fb8a36a9f2
+    m_Address: VNovelizerRes/Audio/Music/BGM/N3~Moonlight
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2c3fad9902589b643999984c9b00c063
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_77"
@@ -576,6 +653,16 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Materials
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31bad57a5bb48b24282aedaafe2d34c9
+    m_Address: VNovelizerRes/Audio/Music/BGM/N19~gregorquendel-bach-air-on-the-g-string-bwv-1068-arr-for-music-box-version-2-229179
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3226711497b629f419469e3bde5482ea
     m_Address: "VNovelizerRes/Backgrounds/\u673A\u5668\u4EBA\u8BFE\u7A0B_28"
     m_ReadOnly: 0
@@ -590,12 +677,38 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 32b8cd3a85d8be342a2281440a425f15
+    m_Address: "VNovelizerRes/VNScripts/\u81EA\u767D\uFF08\u4E0A\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3448aef64bc3ff64cae6e181811a84c2
+    m_Address: VNovelizerRes/Audio/Music/BGM/N15~DragonsLullaby2023
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 34c7f5ec6e61bc148b86c053d8e2e6bb
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0A\uFF09_47"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 34e929961f47fcc4196d6e2fbceb2277
+    m_Address: VNovelizerRes/VNPrefabs/UI/VNGamePlay/BlinkFocus
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNPrefabs
+    - VNovelizerRes/VNPrefabs/UI
+    - VNovelizerRes/VNPrefabs/UI/VNGamePlay
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35263511b7c6b6d40887a47c16f0a97c
     m_Address: "VNovelizerRes/ExcelVNScripts/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09"
@@ -604,12 +717,26 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3588077b93a54384e82db24e9bfb9eb0
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_33"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35a54b3453c687e48b801386e6b7a277
     m_Address: "VNovelizerRes/ExcelVNScripts/\u805A\u9910\u540E\u7EED2"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/ExcelVNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 35e29c0308d3b63408e7ba68fb291842
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09_43"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35f1a63415e46194482e5f6a50ced2db
     m_Address: "VNovelizerRes/CharactersPic/\u5F20\u9752\u679C"
@@ -639,6 +766,20 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b4ed1c07dc4cb84d8c9ddb5cb8951b6
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_40"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3b9dc1d605d67d646a00a6654b2dd1ea
+    m_Address: "VNovelizerRes/ExcelVNScripts/\u81EA\u767D\uFF08\u4E0B\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3d4a04a38985e2f4d98203b3168d587f
     m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/Scene/SceneSlot
     m_ReadOnly: 0
@@ -648,6 +789,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/Gallery
     - VNovelizerRes/VNPrefabs/UI/Gallery/Scene
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3f4a26b14233c2a488a364f0503f7492
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_54"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 409e1c0cf23045d8a65e29e1ad64ca15
     m_Address: VNovelizerRes/Materials/S_UI_TVSnow
@@ -677,13 +825,6 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 4453a78663139564ea3f2fc00f0b2455
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u805A\u9910\u540E\u7EED2"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 453050476ff75584c987e8177fd5e119
     m_Address: VNovelizerRes/VNPrefabs/UI/History/H_DialogueBox
     m_ReadOnly: 0
@@ -692,6 +833,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/History
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4751285c2e01987409e39dfb1ff951fa
+    m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0A\uFF09_12"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 49172aacde5b4bddac89101bacdd2bee
     m_Address: VNovelizerRes/Materials/S_MainMenuBurnFlameRibbon
@@ -749,6 +897,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e729353ff98bf149b325c9488c2a42e
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_47"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4f1d3e07836e4d528a7f4f9a261a26e6
     m_Address: VNovelizerRes/VFX/PostProcess/MemoryOldFilmOverlay
     m_ReadOnly: 0
@@ -756,6 +911,16 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/PostProcess
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f274e50f9418fc4a810ef35dc052355
+    m_Address: VNovelizerRes/Audio/Music/BGM/N4~AtTheEndOfAllThings
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4fc9a3f3ab5e50748a9fc4f602ba2be6
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09_33"
@@ -780,6 +945,16 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 52028150fe1f29e4da88efe6c4ad8276
+    m_Address: VNovelizerRes/Audio/Music/BGM/N21~starfield_romance1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 52c0b0d9208dddc4b8d3c60f3ec13ef1
     m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED3_68"
     m_ReadOnly: 0
@@ -801,6 +976,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55807eb0bf7d84e48aea69a7df48583e
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_1"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5593a2415734dcf43aa04bc8b852eccd
     m_Address: VNovelizerRes/VNPrefabs/UI/SaveLoad/CloseButton
     m_ReadOnly: 0
@@ -809,6 +991,16 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/SaveLoad
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 55d72cf5c5bcaab4a93551ca0320791c
+    m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/Scene/AlbumPhotos
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNPrefabs
+    - VNovelizerRes/VNPrefabs/UI
+    - VNovelizerRes/VNPrefabs/UI/Gallery
+    - VNovelizerRes/VNPrefabs/UI/Gallery/Scene
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5713e438692e0ac42b3e7beb771b18eb
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09_13"
@@ -861,8 +1053,35 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5b486874a92c924479e8a52b4bdcce07
+    m_Address: VNovelizerRes/Audio/Music/BGM/N17~Echoes
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5bebb77712b63714ba9aa9cc919c8ae8
     m_Address: "VNovelizerRes/Backgrounds/\u81F4\u6C38\u4E0D\u91CD\u542F\u7684\u590F\u591C"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5bed1fc7afcfa7b4c9f7c8fbb10fa61c
+    m_Address: VNovelizerRes/Audio/Music/BGM/N9~Meanwhile
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5c313dd525c5b744083b1d760d4934e3
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_65"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -881,6 +1100,16 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Materials
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5d46d61fdcffd114e841e8cbd3ff40c5
+    m_Address: VNovelizerRes/Audio/Music/BGM/N10~InThisMoment
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5d50fe4bb9aaadf448daeb7d9da2c691
     m_Address: "VNovelizerRes/Characters/\u82CF\u665A\u6674"
@@ -924,6 +1153,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 600b178a284d5e14ea62bfa141ad960b
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_22"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6023bceb4399b5144a4dcdfdc0353451
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_47"
     m_ReadOnly: 0
@@ -959,6 +1195,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 618de552698796b409d617f7a4e8d2d7
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0A\uFF09_43"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 61f274843a595ea4f8c05b1a347f3592
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_50"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1015,13 +1258,6 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 644f43836d2b0b44a89306897568e076
-    m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0A\uFF09_12"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/Backgrounds
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6574357b4bb44083a668dd9fc131b51d
     m_Address: VNovelizerRes/VNPrefabs/UI/ToBeContinued/ToBeContinuedPanel
     m_ReadOnly: 0
@@ -1030,6 +1266,15 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/ToBeContinued
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 66213f573da170c40a1aaae1709c40c6
+    m_Address: VNovelizerRes/VNPrefabs/UI/VNGamePlay/MemoryBlur
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNPrefabs
+    - VNovelizerRes/VNPrefabs/UI
+    - VNovelizerRes/VNPrefabs/UI/VNGamePlay
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6673d451c25f483439c7a4b980046c11
     m_Address: VNovelizerRes/VNPrefabs/Gameplay/SoundObj
@@ -1048,6 +1293,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 68bf6ba1e42819e448b0ce9aff1ab8e7
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_5"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 693df9df957f29b41b47641dbd5c6ed1
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_2"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1124,8 +1376,8 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6fdfc78d8ef3fd34daf3338f7b6acd65
-    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_54"
+  - m_GUID: 6f78b5b5311777b43b5beb7d603a9713
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_2"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1153,8 +1405,18 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 714ed9db1c022f84fb78cd5b5a86ed9c
-    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_47"
+  - m_GUID: 70f9ddfe1b5329246bc8318443e8f708
+    m_Address: VNovelizerRes/Audio/Music/BGM/N13~sb_sanctuary
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 710e450e01491514092ec6107487af6c
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_71"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1176,6 +1438,16 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/MainMenuBurn
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 73c366acd58bbe64196965a6581afa50
+    m_Address: VNovelizerRes/Audio/Music/BGM/N14~TheLongDark
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7476f17ae5f1a3f43ae462eb0742437d
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0B\uFF09_20"
@@ -1220,13 +1492,6 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 77d5c3f29c3d97f42a875e2fb4ed095d
-    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09_6"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/Backgrounds
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7840d2fc0eae3884db7f6645ed5b1995
     m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09_40"
     m_ReadOnly: 0
@@ -1263,6 +1528,15 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 796855cea07a2d34e97b4b1bb20ae8d2
+    m_Address: VNovelizerRes/VNPrefabs/UI/VNGamePlay/RedFloatLights
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNPrefabs
+    - VNovelizerRes/VNPrefabs/UI
+    - VNovelizerRes/VNPrefabs/UI/VNGamePlay
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 797eb640c0509de4abb8d63dcdf58ecb
     m_Address: VNovelizerRes/VNPrefabs/UI/SaveLoad/SaveSlot
     m_ReadOnly: 0
@@ -1272,12 +1546,28 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/SaveLoad
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 79d354ec8bcb8d147a9ff1855046aea6
-    m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0B\uFF09_59"
+  - m_GUID: 7a2e74d3b8f65944988d8ccb6346669d
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_22"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b045697124ad424aa3b41065ede2984
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_56"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b237da97459ffc42b5c7bbdff20feb0
+    m_Address: VNovelizerRes/Audio/Music/BGM/N12~Decoherence
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7b58bd5cbf1164240a413dcadc8deb44
     m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED2_9"
@@ -1302,8 +1592,8 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/EndingChoice
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 7dda256ff246e8043a0849280fa5a0e2
-    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_4"
+  - m_GUID: 7d8dc429299977446b2853da68290df9
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_65"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1315,6 +1605,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7f51650c2e1a6114885453096e5fa5c6
+    m_Address: "VNovelizerRes/ExcelVNScripts/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7f54d4de23154d94fa61409e689f2320
     m_Address: "VNovelizerRes/CharactersPic/\u5F90\u5B50\u6021"
@@ -1354,12 +1651,26 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80910e04ca2520a4c9dbff6b5b76b158
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_18"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 80cec9a2336b90347822301c4f36970e
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0A\uFF09_33"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 80ed5afc70935454a8487e93d4afe8b6
+    m_Address: "VNovelizerRes/ExcelVNScripts/\u5BF9\u5CD9"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 81fbdbf5a03c70043bbe86bf600047ca
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09_45"
@@ -1426,12 +1737,29 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 869623b171aa8b842b8a80d681735d5f
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_48"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8727e2cafbaf9544e81f7d4931bffe45
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0B\uFF09_6"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 887428b40f5b5b44992ad822f6868c8f
+    m_Address: "VNovelizerRes/Audio/Music/BGM/N16~\u6708\u8755"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 89856ef7db2e1d54485708504f1d2dc9
     m_Address: "VNovelizerRes/CharactersPic/\u5E0C\u8299_\u767DT_\u5FAE\u5FAE\u60CA\u8BB6"
@@ -1463,12 +1791,15 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8bd17a51262c7cb44a02323f3818ae27
-    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0A\uFF09_14"
+  - m_GUID: 8c4326e5ca48dc94db62c0edb5eb4d43
+    m_Address: VNovelizerRes/Audio/Music/BGM/N1~IceCream
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
-    - VNovelizerRes/Backgrounds
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8cafd85cceaad9044a4c253499288760
     m_Address: "VNovelizerRes/ExcelVNScripts/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09"
@@ -1498,6 +1829,23 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8da22e8b7f5f3864c9159e5ecbfa33c7
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_7"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8def2d4ad026758478d47595aa387388
+    m_Address: VNovelizerRes/Audio/Music/BGM/N8~ivan_velkov-adventure-150bpm_guitar-298325
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8e1e5b1b11754c76b1a02e57b4c2f001
     m_Address: VNovelizerRes/Materials/S_UI_TapePlayback
     m_ReadOnly: 0
@@ -1520,12 +1868,19 @@ MonoBehaviour:
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/PostProcess
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 8f81d7620a2436046877a52850773828
-    m_Address: "VNovelizerRes/ExcelVNScripts/~$\u805A\u9910\u540E\u7EED3"
+  - m_GUID: 8f9715bce3746004fbd815857e918fec
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09_4"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
-    - VNovelizerRes/ExcelVNScripts
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9379965fa68863c4ab5ea84271a50103
+    m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED2_42"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 939ec1788b1dd324382e796ef543b2b2
     m_Address: "VNovelizerRes/VNScripts/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09"
@@ -1533,6 +1888,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 93cfc1f84d5c15a4b8702117791652ed
+    m_Address: "VNovelizerRes/ExcelVNScripts/\u81EA\u767D\uFF08\u4E0A\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 94856c0ff92a41f4aa27f836edabefa4
     m_Address: VNovelizerRes/VFX/Partical/SnowEffect
@@ -1542,8 +1904,22 @@ MonoBehaviour:
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/Partical
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94b23a305ca43084aaccaeb562d7e8db
+    m_Address: "VNovelizerRes/VNScripts/\u81EA\u767D\uFF08\u4E0B\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 94ce10b9cbad2a54da6764f00c30ab83
     m_Address: "VNovelizerRes/Backgrounds/\u673A\u5668\u4EBA\u8BFE\u7A0B_2"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9595ee9a6de27014183ff876a65fc7cc
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_44"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1555,6 +1931,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/CharactersPic
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 97967ea58e91b3d45a2e2e337f268b13
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_62"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9829718386fc81c46bc9035fda7a64e2
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_44"
@@ -1589,6 +1972,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9a2cd7cba160327468feea42d4c7a861
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0B\uFF09_1"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9ae70b23a88e38142980a152e81a9c9d
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_5"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1647,8 +2037,22 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI/VNGamePlay
     - VNovelizerRes/VNPrefabs/UI/VNGamePlay/Prompt
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9cba13d359f68ff4baf9a4794000f62c
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_3"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9d7db5f6cb5ced4459a2771c8ac58584
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0A\uFF09_26"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9de73f6c7defdad40b09b9b220070d80
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_47"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -1708,12 +2112,36 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/History
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a5f00d93e2450ec4991dd1ea3a5237e8
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09_6"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a5fe1614a2c52f244a7580df9cc7ecf1
     m_Address: "VNovelizerRes/Characters/\u8463\u6559\u6388"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Characters
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6e156f601beaae418acdba2d678ea58
+    m_Address: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED_27"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6e5ce2bea3c7f443aa5bf4cc172e8de
+    m_Address: VNovelizerRes/Audio/Music/BGM/N20~_resolutions
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a6ea8b42ca5c550499d74ddfbf3a0fc3
     m_Address: VNovelizerRes/Audio/SFX/Skip
@@ -1738,6 +2166,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a864daad6a9467b489a4548092cffc17
+    m_Address: "VNovelizerRes/VNScripts/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a8fd8c40f71848b2ac75bbf9d5ef6a36
     m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/Ending/EndingSlot
     m_ReadOnly: 0
@@ -1761,6 +2196,23 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac6a95976bc01eb4c9f88b5b87c3d3ec
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_4"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: accc402c00886ea4eb1b0532dd83890c
+    m_Address: VNovelizerRes/Audio/Music/BGM/N6~signaltonoise
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: acd769e10142d4a44a410dd045c4c4fa
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09_4"
@@ -1834,6 +2286,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2d7f9271b0b2de438b9028b86860252
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_1"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b2f188e7c4a3e6a41bca8a8581bc1654
     m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_16"
     m_ReadOnly: 0
@@ -1883,6 +2342,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b5c84c336597b4e4f8be56261d67d57b
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_10"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b5ecf70a2943b234e9e4ee77d6dde5d7
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_30"
     m_ReadOnly: 0
@@ -1904,13 +2370,15 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b69fa5f3187551048b4b56ec324378da
-    m_Address: "VNovelizerRes/VNScripts/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09
-      (1)"
+  - m_GUID: b685273ec89b9284fbcc95d56afd55b2
+    m_Address: VNovelizerRes/Audio/Music/BGM/N18~sb_adriftamonginfinitestars
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
-    - VNovelizerRes/VNScripts
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b6a22f39989b47149a2877e15d613a53
     m_Address: VNovelizerRes/VFX/PostProcess/MemoryFilterOverlay
@@ -1950,13 +2418,6 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/History
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b82d52aed3fb04849a1908e73aec2de3
-    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_65"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/Backgrounds
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b833715a205483c4fa2768d3d01dd325
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0A\uFF09_9"
     m_ReadOnly: 0
@@ -1990,6 +2451,16 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VFX
     - VNovelizerRes/VFX/PostProcess
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b9a0b741a22b09e428979b1067e65499
+    m_Address: VNovelizerRes/Audio/Music/BGM/N5~Undertow
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bbb9597493cbcfc4784da86ae4348111
     m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_1"
@@ -2050,6 +2521,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/Loading
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c01b05ad0aa678d48b2843bb71639fd3
+    m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0B\uFF09_59"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c0c205b8385b6cf49a7c028f6ca4c8f9
     m_Address: VNovelizerRes/Audio/SFX/Clack
     m_ReadOnly: 0
@@ -2082,6 +2560,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI/Gallery
     - VNovelizerRes/VNPrefabs/UI/Gallery/Ending
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c24008471ff5967429e73db3af19b1a1
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_12"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c26fe25a8d535cd4ba25fa0a4c912ff4
     m_Address: VNovelizerRes/VNPrefabs/UI/Choice/ChoiceItem
     m_ReadOnly: 0
@@ -2090,6 +2575,20 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/Choice
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c273e9e541c0d0e43ae04604fff68b72
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0B\uFF09_58"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c35064af9d136204db8dde7ccffe3bbb
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_35"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c5441c9c3d834b24683591fae1e4731d
     m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/Music/MusicList
@@ -2109,13 +2608,6 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/History
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c697f7a42fd3d174c87ee1c4c135972d
-    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09_4"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - VNovelizerRes
-    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6a032ccd51fb8341a9afeb7aa32cde6
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09_7"
@@ -2137,6 +2629,13 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Materials
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c77e440e05bbbd94f8a1eadee5aa00fd
+    m_Address: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09_7"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c79bf4d05a3828147ac0cee0cc7343d6
     m_Address: "VNovelizerRes/VNScripts/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u4E0A\uFF09"
@@ -2182,8 +2681,22 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c9e6e2b04468b6041807040b439484fc
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_33"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cad3002f6f5f92d429055066dc76836a
     m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_65"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cbb755b26aaabb04ea5ae24dd2a19d51
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_15"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -2212,12 +2725,26 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Characters
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc734b6f107bbe14d919afc4a5e6eb2a
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0A\uFF09_14"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cd82ad938c499964387c19e9a57261fd
     m_Address: "VNovelizerRes/VNScripts/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cd89cf83c02e14644a5f09dd7fc89f53
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_9"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cdc24612a334f8144bc8beccd3cdf561
     m_Address: "VNovelizerRes/Backgrounds/\u673A\u623F\u8C08\u8BDD\uFF08\u4E0A\uFF09_31"
@@ -2305,6 +2832,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d93b2ef784f9f334688f87a554478f5f
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_17"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d959fb53075a03c448d2fe8531592422
     m_Address: VNovelizerRes/VNPrefabs/UI/Gallery/CG/CGSlot
     m_ReadOnly: 0
@@ -2353,12 +2887,28 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/Settings
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de66b2c4e8ec66243a8fc66fa4d96fb9
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_52"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: df0d457ccddc05648942f8038b6ba105
     m_Address: "VNovelizerRes/VNScripts/\u805A\u9910\u540E\u7EED"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e030d23fb54e67244b807f1a2912e487
+    m_Address: VNovelizerRes/VNPrefabs/UI/VNGamePlay/WhiteSystemLog
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNPrefabs
+    - VNovelizerRes/VNPrefabs/UI
+    - VNovelizerRes/VNPrefabs/UI/VNGamePlay
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e0a28f7722a1dca47b37446722b6a680
     m_Address: "VNovelizerRes/VNScripts/\u673A\u623F\u8C08\u8BDD\uFF08\u4E0B\uFF09"
@@ -2381,6 +2931,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/ExcelVNScripts
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e18331f065ef39f429980ee3689d584a
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_58"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e18da0b0665e48d448aef79d8d0f78be
     m_Address: "VNovelizerRes/Backgrounds/\u673A\u623F\u8C08\u8BDD\uFF08\u4E0B\uFF09_5"
     m_ReadOnly: 0
@@ -2395,6 +2952,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VNScripts
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e2404f20c2bec5c47a5d5bb25f0d9de5
+    m_Address: "VNovelizerRes/Backgrounds/\u5BF9\u5CD9_48"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e2c21ad17b116d746926ad170fda8666
     m_Address: "VNovelizerRes/Backgrounds/\u5FFD\u89C6\u5F02\u5E38\uFF08\u4E0A\uFF09_38"
     m_ReadOnly: 0
@@ -2404,6 +2968,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e3311dbdf3fa49d4b8ceba6b004856c4
     m_Address: "VNovelizerRes/Backgrounds/\u793E\u56E2\u6D3B\u52A8\uFF08\u4E0B\uFF09_23"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e380753a5bf5274499229b5fa0ebae84
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_90"
     m_ReadOnly: 0
     m_SerializedLabels:
     - VNovelizerRes
@@ -2429,6 +3000,16 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e47a8a32b7750ac408764ee50be2daa1
+    m_Address: VNovelizerRes/Audio/Music/BGM/N7~Cicadas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e503558ea2fcd9b41a8debff561947f5
     m_Address: "VNovelizerRes/Backgrounds/\u4E0A\u524D\u67E5\u770B_75"
@@ -2463,6 +3044,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/SaveLoad
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e6b6d4000e4cbfb43a7640c1f3025702
+    m_Address: "VNovelizerRes/VNScripts/\u5BF9\u5CD9"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/VNScripts
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e7d71018e7c49824683180c149ae790a
     m_Address: VNovelizerRes/VNPrefabs/UI/VNGamePlay/DialougeBox
     m_ReadOnly: 0
@@ -2471,6 +3059,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/VNGamePlay
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e95528305003627419cf08417a9d21af
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_29"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ea6253cacbfb76a40b94699876ab28cc
     m_Address: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0A\uFF09_55"
@@ -2493,6 +3088,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/VNPrefabs
     - VNovelizerRes/VNPrefabs/Transitions
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: edb340772e466ae43bfd234443f97af5
+    m_Address: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_25"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ee3139c01b189fe43b5105571965061e
     m_Address: "VNovelizerRes/VNScripts/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09"
@@ -2523,6 +3125,16 @@ MonoBehaviour:
     m_SerializedLabels:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f036bf8667988cb42a2eebcf47c37fa8
+    m_Address: VNovelizerRes/Audio/Music/BGM/N2~sb_castlesinthesky
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Audio
+    - VNovelizerRes/Audio/Music
+    - VNovelizerRes/Audio/Music/BGM
+    - res_required
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f11909e4d84c12943b2c3acbaeeb5d4b
     m_Address: VNovelizerRes/GalleryContent/Scene/SceneDataContainer
@@ -2630,6 +3242,13 @@ MonoBehaviour:
     - VNovelizerRes/VNPrefabs/UI
     - VNovelizerRes/VNPrefabs/UI/MainMenu
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f67c0602f3cb95b40a53104a4bb8f134
+    m_Address: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_15"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f6b2de3fa8c8e0c49b3b14081fdd1c6a
     m_Address: "VNovelizerRes/Backgrounds/\u673A\u623F\u8C08\u8BDD\uFF08\u4E0B\uFF09_4"
     m_ReadOnly: 0
@@ -2695,6 +3314,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f99db33d2996e74479a3903379799a04
+    m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_13"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fa9d5d40bc948224bbd86f2b8f132a8b
     m_Address: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_19"
     m_ReadOnly: 0
@@ -2723,6 +3349,13 @@ MonoBehaviour:
     - VNovelizerRes
     - VNovelizerRes/Audio
     - VNovelizerRes/Audio/SFX
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fbc32c987bc91c04bbcb4bf89dff57d3
+    m_Address: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_40"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - VNovelizerRes
+    - VNovelizerRes/Backgrounds
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fbfcaf19026f01f49b8332a4dd17cbe2
     m_Address: VNovelizerRes/Audio/SFX/CrowdTalking

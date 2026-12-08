@@ -33,7 +33,6 @@ public class SceneSlotDetail : MonoBehaviour
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
         EnsureOverlayVisual();
-        PlayFadeIn();
 
         SetSprite(sprite);
 
@@ -42,6 +41,8 @@ public class SceneSlotDetail : MonoBehaviour
             detailText.text = BuildDetailText(sceneData);
             LayoutDetailLabel();
         }
+
+        PlayFadeIn();
     }
 
     private void LayoutDetailLabel()
@@ -74,7 +75,21 @@ public class SceneSlotDetail : MonoBehaviour
 
         sceneImage.sprite = sprite;
         sceneImage.color = sprite != null ? Color.white : new Color(0.24f, 0.24f, 0.24f, 1f);
-        sceneImage.preserveAspect = true;
+        if (!SceneImageCenterCrop.TryApplyTo(sceneImage))
+        {
+            sceneImage.preserveAspect = true;
+            return;
+        }
+
+        Transform panel = transform.Find("Panel");
+        if (panel != null && sceneImage.transform.parent == panel && panel.TryGetComponent<Image>(out Image frame))
+        {
+            if (!frame.TryGetComponent<ScenePhotoFrameOpening>(out var opening))
+            {
+                opening = frame.gameObject.AddComponent<ScenePhotoFrameOpening>();
+            }
+            opening.SetPhoto(sceneImage);
+        }
     }
 
     public void Hide()

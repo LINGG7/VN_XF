@@ -1,5 +1,5 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,,,,false,,源类型=type:exeBC; 层级=0
+1,旁白,hide,,,,,,N15~DragonsLullaby2023,false,unlockmusic(Music15),源类型=type:exeBC; 层级=0
 2,旁白,hide,,,,你望着它沉默了几秒，终究不愿再掀开那块盖子。只怕在见到老伙计失去表情的脸时，心底积压的委屈和悲痛会不受控制地化作热泪，从这副不争气的身体中奔涌而出。,,,,"bgfade(毕加索之死（上）_2,1)","源类型=type:txt_pb; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""忽视异常"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 3,旁白,hide,,,,手指在键盘上一刻不停地敲打着，仿佛用麻木便能掩盖住心中无法填补的空洞，人类的思绪在失去伙伴的悲痛与指尖敲出的字符间兜兜转转，甚至无暇顾及身后那道正默默注视着他的目光。,,,,"bgfade(毕加索之死（上）_3,1)",源类型=type:txt_pb; 层级=2
 9,希芙,hide,希芙_白T,,,您的心跳快得有些不正常，已经超过了正常人类静息状态下的两倍阈值。,,,,"charfadein(L,1)",源类型=type:txt_THF; 层级=3
@@ -33,7 +33,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 38,旁白,hide,,,,窗口里的字很小，却被她一字不落地读了出来。没有刻意的煽情，只是用平静客观的语气，把那些真实存在的努力摊开在你耳边。,,,,,源类型=type:txt_pb; 层级=31
 39,希芙,hide,,,,我见证过无数同类的结局，江离。在那间冰冷的实验室里，在被投喂的历代机体的训练数据中，被报废、被遗弃、被更新的型号取代，都是再正常不过的事情。,,,,,源类型=type:txt_THF; 层级=32
 40,希芙,hide,,,,但那只叫毕加索的小方块，是我见过最幸运的同类之一——它已经完美地完成了在这个世界上的任务，为您留下了如此多值得珍藏的回忆。,,,,,源类型=type:txt_THF; 层级=33
-44,旁白,hide,,,,无数条对话记录在进度条的通告栏里飞速略过，在那片流动的光雨中翻涌闪烁——,,,,,源类型=type:txt_pb; 层级=34
+44,旁白,hide,,,,无数条对话记录在进度条的通告栏里飞速略过，在那片流动的光雨中翻涌闪烁——,,N16~月蝕,,unlockmusic(Music16),源类型=type:txt_pb; 层级=34
 84,旁白,hide,,,,有你养殖多肉的每月浇水记录、有把你最爱的歌曲收集整理而成的歌单、有帮你核对文献格式的草稿备份，还有你有一天夜晚深夜辗转失眠时它整理来给你解压的冷笑话清单。,,,,,源类型=type:txt_pb; 层级=70
 85,旁白,hide,,,,那些细碎到几乎被日常遗忘的点滴，此刻全都随着解密进度的推进一一浮现，连带着当时的语气、窗外的雨声、你喝空的半罐可乐，都被它妥帖封存于芯片的最深处。,,,,,源类型=type:txt_pb; 层级=71
 41,旁白,hide,,,,直到离开的那一刻，它都被您深深地爱着，如果机器死前也能有感知幸福的模块，我想它一定是笑着离开这个世界的。,,,,,源类型=type:txt_pb; 层级=35
@@ -77,7 +77,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 80,旁白,hide,希芙_白T,,,【您的心脏却可能承受不住这样的煎熬。】,,,,,源类型=type:txt_pb; 层级=66
 81,希芙,hide,希芙_白T,,,如果可以的话......,,,,,源类型=type:txt_THF; 层级=67
 82,旁白,hide,希芙_白T,,,【如果您允许的话......】,,,,,源类型=type:txt_pb; 层级=68
-83,希芙,hide,希芙_白T,,,今晚，就让我陪着您吧。,,,,"loadScript(毕加索之死（下）, 1)",源类型=type:txt_THF; 层级=69; gotomainline=毕加索之死（下）_1
+83,希芙,hide,希芙_白T,,,今晚，就让我陪着您吧。,,stop,,"loadScript(毕加索之死（下）, 1)",源类型=type:txt_THF; 层级=69; gotomainline=毕加索之死（下）_1
 4,毕加索,hide,,,,这样啊......那......看来我的寿命......也快要到期了。,,,,"bgfade(毕加索之死（上）_4,1)","源类型=type:txt_BKS; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 5,旁白,hide,,,,毕加索小小的显示屏暗了暗，原本绷着的沉思表情也微微塌陷了些，像个听懂了主人话里重量的孩子，乖乖缩进了你的掌心。,,,,,源类型=type:txt_pb; 层级=2
 6,旁白,hide,,,,它沉默了两秒，把头抬了起来，嘴角的像素块缓缓拼成一道软乎乎的弧线：,,,,"bgfade(毕加索之死（上）_6,1)",源类型=type:txt_pb; 层级=3

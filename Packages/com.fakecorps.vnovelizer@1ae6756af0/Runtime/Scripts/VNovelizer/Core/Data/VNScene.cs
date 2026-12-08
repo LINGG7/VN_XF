@@ -18,6 +18,9 @@ public class VNScene
     [Tooltip("结束行ID")]
     public string EndLineID = "";
 
+    [Tooltip("读完此剧本的结束行后解锁，锁定时隐藏原图")]
+    public bool UnlockWhenEndLineRead;
+
     [Tooltip("Scene detail text")]
     [TextArea(2, 5)]
     public string DetailText = "";

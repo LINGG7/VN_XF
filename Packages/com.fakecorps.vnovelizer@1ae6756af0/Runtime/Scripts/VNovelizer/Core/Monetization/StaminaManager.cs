@@ -5,7 +5,7 @@ using VNovelizer.Core;
 
 public class StaminaManager : BaseManager<StaminaManager>
 {
-    public static readonly bool IsEnabled = true;
+    public static readonly bool IsEnabled = false;
 
     private const string CurrentStaminaKey = "vn_stamina_current";
     private const string MaxStaminaKey = "vn_stamina_max";

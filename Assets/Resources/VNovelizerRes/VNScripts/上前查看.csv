@@ -1,5 +1,5 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,来到校外，咸湿的迎岸风卷着海水的腥气扑面而来，冲淡了你体内郁结已久的困意。迟暮的夕阳迅速没入高耸的楼宇之间，像是刻意对那些离校过晚的学子们避而不见。,,,false,"bgfade(上前查看_1,1)",源类型=type:txt_pb; 层级=0
+1,旁白,hide,,,,来到校外，咸湿的迎岸风卷着海水的腥气扑面而来，冲淡了你体内郁结已久的困意。迟暮的夕阳迅速没入高耸的楼宇之间，像是刻意对那些离校过晚的学子们避而不见。,,N2~sb_castlesinthesky,false,"unlockmusic(Music2)&bgfade(上前查看_1,1)",源类型=type:txt_pb; 层级=0
 2,旁白,hide,,,,摩天楼的玻璃幕墙此刻通通变成了映着落日的镜子，证明它还默默存在于这座城市的夹缝之间，正如那些在人工智能浪潮的席卷下失业下岗的劳动人群，只能靠张贴于街头巷尾的简历维系着最后一点存在的痕迹。,,,,,源类型=type:txt_pb; 层级=1
 3,旁白,hide,,,,你曾经听爷爷奶奶讲起过他们那个时代的社会环境，说当年滨海造船厂还能挤满上万名产业工人，造出能在远洋里劈波斩浪的万吨巨轮，招工的传单同样遍布城市大大小小的角落。,,,,,源类型=type:txt_pb; 层级=2
 4,旁白,hide,,,,和今日失业者主动张贴简历，乞求能得到一份工作不同，那时候还是厂商抢人用人的时代，满大街都是等着工人们挑选的招工启事，有能力的人才走到哪里都能被奉为座上宾。,,,,,源类型=type:txt_pb; 层级=3
@@ -16,7 +16,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 15,旁白,hide,,,,他们没有上楼，只似在附近搜寻着什么，逗留了一阵后便像一群幽灵般消失在了巷子尽头的拐角处。皮鞋踩在青石板路上的声音很快被商业街更喧闹的车流掩盖。,,,,,源类型=type:txt_pb; 层级=14
 16,旁白,hide,,,,你皱了皱眉，但没往心里去——兴许是哪个房产中介来这边看房源，或者准备把这一片老破小拆了翻新成所谓的“养老公寓”，比起城市里为学业和生计而疲于奔命的年轻一代，还是退休后有稳定收入的老年人更能榨出些油水。,,,,,源类型=type:txt_pb; 层级=15
 17,旁白,hide,,,,毕竟这里的确是块相对清静的地段，就连垃圾桶被风擦刮出的细微响动也弹指可闻。,,,,,源类型=type:txt_pb; 层级=16
-18,旁白,hide,,,,你正打算拿出门禁卡解锁单元楼的门禁，手指刚接触到磁卡的边缘，身旁的那只垃圾桶便再度传出一阵骚动，这次的幅度更大，不像是风。,,,,playsfx(Shaking),源类型=type:txt_pb; 层级=17
+18,旁白,hide,,,,你正打算拿出门禁卡解锁单元楼的门禁，手指刚接触到磁卡的边缘，身旁的那只垃圾桶便再度传出一阵骚动，这次的幅度更大，不像是风。,,N13~sb_sanctuary,,unlockmusic(Music13)&playsfx(Shaking),源类型=type:txt_pb; 层级=17
 19,旁白,hide,,,,你打算？,,,,,源类型=type:txt_pb; 层级=18
 20,旁白,hide,,,,,,,,choice(忽视异常|jump(21))&choice(上前查看|jump(22)),源类型=type:selectBC; 层级=19; keeptext=19
 21,旁白,hide,,,,,,,,"loadScript(忽视异常（上）, 1)",源类型=type:txt_pb; 层级=20; tag=忽视异常; gotomainline=忽视异常（上）_1
@@ -42,7 +42,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 46,旁白,hide,,,,而你——一个刚读完研一不久的普通学生，正因为自己的一时好奇而深陷于到这场始料未及的风暴中心。,,,,,源类型=type:txt_pb; 层级=39
 47,旁白,hide,,,,墙外，西装男们在一番搜索后并无斩获，领头的那人对着耳麦低声说了些什么，挥挥手便带着人往巷子另一头追了过去。,,,,,源类型=type:txt_pb; 层级=40
 48,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=41
-49,旁白,hide,,,,皮鞋踩在青石板上的脆响渐渐远去，但你的心脏却依旧在胸腔内狂跳不止。直到整条巷子重归寂静，女人这才松开了捂在你嘴唇上的手，一脸歉意地朝你小鞠一躬。,,,,"bgfade(上前查看_31,1)","源类型=type:txt_pb; 层级=42; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""静止不动"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+49,旁白,hide,,,,皮鞋踩在青石板上的脆响渐渐远去，但你的心脏却依旧在胸腔内狂跳不止。直到整条巷子重归寂静，女人这才松开了捂在你嘴唇上的手，一脸歉意地朝你小鞠一躬。,,N4~AtTheEndOfAllThings,,"unlockmusic(Music4)&bgfade(上前查看_31,1)","源类型=type:txt_pb; 层级=42; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""静止不动"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 51,??,hide,希芙_0,,,谢谢你，刚才没有暴露我。,,,,"charfadein(L,1)",源类型=type:txt_QQ; 层级=43
 52,你,hide,希芙_0,,,毕竟我也不知道他们会不会把我一起抓走。,,,,"charfadeout(L,1)",源类型=type:txt_you; 层级=44
 53,旁白,hide,,,,你朝后退开一小步，让两人重新回到安全的社交距离。,,,,,源类型=type:txt_pb; 层级=45

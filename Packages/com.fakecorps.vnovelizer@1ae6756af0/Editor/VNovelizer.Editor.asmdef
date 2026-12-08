@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "VNovelizer.Runtime",
+        "Unity.TextMeshPro",
         "ExcelDataReader",
         "Unity.Localization.Editor",
         "Unity.Localization",

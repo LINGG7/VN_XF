@@ -20,6 +20,8 @@ namespace VNovelizer.Core.Commands
         private Image _front;
         private Image _back;
         private Sprite _newSprite;
+        private string _backgroundState;
+        private float _blurRadius;
         private bool isRunning = false; 
         private Tween _fadeTween; 
         private static readonly Dictionary<string, Sprite> textureSpriteCache = new Dictionary<string, Sprite>();
@@ -35,13 +37,19 @@ namespace VNovelizer.Core.Commands
         {
             if (string.IsNullOrEmpty(args)) yield break;
 
-            isRunning = true; 
-
             //解析参数
             string[] parts = args.Split(',');
             string bgName = parts[0].Trim();
             float duration = defaultDuration;
             if (parts.Length > 1) float.TryParse(parts[1].Trim(), out duration);
+            yield return FadeToBackground(bgName, bgName, duration, 0f);
+        }
+
+        protected IEnumerator FadeToBackground(string bgName, string backgroundState, float duration, float blurRadius)
+        {
+            isRunning = true;
+            _backgroundState = backgroundState;
+            _blurRadius = blurRadius;
 
             // 等待UI面板准备好
             float waitTime = 0f;
@@ -65,7 +73,8 @@ namespace VNovelizer.Core.Commands
             }
 
             
-            VNManager.GetInstance().UpdateCurrentBG_OnlyData(bgName);
+            if (blurRadius <= 0f)
+                VNManager.GetInstance().UpdateCurrentBG_OnlyData(backgroundState);
 
             //异步加载新图片
             string fullPath = VNProjectConfig.Instance.BackgroundResPath + "/" + bgName;
@@ -83,10 +92,14 @@ namespace VNovelizer.Core.Commands
                 isRunning = false;
                 yield break;
             }
+            if (blurRadius > 0f)
+                VNManager.GetInstance().UpdateCurrentBG_OnlyData(backgroundState);
    
             _back.sprite = _newSprite;
             _back.color = Color.white;
             VNAPI.FitBackgroundImageToCover(_back);
+            if (VNAPI.TryGetGameplayPanel(out VNGameplayPanel panel) && panel.GetBG_B() == _back)
+                panel.SetMemoryBlur(_back, blurRadius);
             _back.gameObject.SetActive(true);
 
             //使用 PrimeTween 执行淡出动画
@@ -101,11 +114,18 @@ namespace VNovelizer.Core.Commands
             bool animationCompleted = false;
             if (_front != null)
             {
+                bool updateStaminaContrast = panel != null && panel.GetBG_F() == _front &&
+                    panel.GetBG_B() == _back && panel.BeginBackgroundFade(_back);
                 _fadeTween = Tween.Alpha(_front, startValue: 1f, endValue: 0f, duration: duration)
                     .OnComplete(() =>
                     {
                         animationCompleted = true;
                     });
+                if (updateStaminaContrast && _fadeTween.isAlive)
+                {
+                    _fadeTween.OnUpdate(panel,
+                        (gameplayPanel, tween) => gameplayPanel.UpdateBackgroundFadeProgress(tween.interpolationFactor));
+                }
             }
             else
             {
@@ -202,17 +222,21 @@ namespace VNovelizer.Core.Commands
             }
 
             // 将 Front 变成新图，且不透明
+            VNAPI.TryGetGameplayPanel(out VNGameplayPanel panel);
             if (_front != null && _newSprite != null)
             {
                 _front.sprite = _newSprite;
                 _front.color = Color.white;
                 VNAPI.FitBackgroundImageToCover(_front);
+                if (panel != null && panel.GetBG_F() == _front)
+                    panel.CompleteBackgroundFade(_front, _backgroundState, _blurRadius);
                 _front.gameObject.SetActive(true);
             }
 
             // 隐藏 Back
             if (_back != null)
             {
+                if (panel != null && panel.GetBG_B() == _back) panel.SetMemoryBlur(_back, 0f);
                 _back.gameObject.SetActive(false);
             }
 
@@ -220,6 +244,8 @@ namespace VNovelizer.Core.Commands
             _front = null;
             _back = null;
             _newSprite = null;
+            _backgroundState = null;
+            _blurRadius = 0f;
             _fadeTween = default;
         }
 

@@ -111,8 +111,12 @@ namespace VNovelizer.Core.Commands
             RegisterCommand(new CharJumpCommand());
             RegisterCommand(new ChoiceCommand());
             RegisterCommand(new BgFadeCommand());
+            RegisterCommand(new MemoryBlurCommand());
             RegisterCommand(new BlackTransitionCommand());
             RegisterCommand(new BlackFloatTextCommand());
+            RegisterCommand(new WhiteSystemLogCommand());
+            RegisterCommand(new BlackFloatLightsCommand());
+            RegisterCommand(new BlinkFocusCommand());
             RegisterCommand(new PanoramaCommand());
             RegisterCommand(new PanoramaChoiceCommand());
             RegisterCommand(new SetTextSpeedCommand());
@@ -126,6 +130,7 @@ namespace VNovelizer.Core.Commands
             RegisterCommand(new CharScaleCommand());
             RegisterCommand(new SetCharTransCommand());
             RegisterCommand(new PlaySFXCommand());
+            RegisterCommand(new SFXCommand());
             RegisterCommand(new PlayVideoCommand());
             RegisterCommand(new PlayParticleCommand());
             RegisterCommand(new StopParticleCommand());
@@ -433,13 +438,24 @@ namespace VNovelizer.Core.Commands
 
         internal static bool ContainsCommand(string commands, string commandName, char separator = '&')
         {
+            return TryGetCommandArguments(commands, commandName, out _, separator);
+        }
+
+        internal static bool TryGetCommandArguments(string commands, string commandName, out string arguments,
+            char separator = '&')
+        {
+            arguments = null;
             if (!TrySplitTopLevel(commands, separator, out List<string> actions)) return false;
             foreach (string action in actions)
             {
                 if (!TryParseCommand(action, out string name, out string args)) continue;
-                if (string.Equals(name, commandName, StringComparison.OrdinalIgnoreCase)) return true;
+                if (string.Equals(name, commandName, StringComparison.OrdinalIgnoreCase))
+                {
+                    arguments = args;
+                    return true;
+                }
                 if (string.Equals(name, "parallel", StringComparison.OrdinalIgnoreCase) &&
-                    ContainsCommand(args, commandName, ';')) return true;
+                    TryGetCommandArguments(args, commandName, out arguments, ';')) return true;
             }
             return false;
         }

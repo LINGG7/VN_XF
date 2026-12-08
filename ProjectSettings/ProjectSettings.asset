@@ -12,8 +12,8 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: hz_sntzm2
-  productName: "\u5723\u8BFA\u6C40\u4E4B\u68A6\uFF1A\u76D6\u4E9A\u4E4B\u5FC3"
+  companyName: hz_zybcqdxy
+  productName: "\u81F4\u6C38\u4E0D\u91CD\u542F\u7684\u590F\u591C"
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
@@ -141,7 +141,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1.0.1
+  bundleVersion: 1.0.0
   preloadedAssets:
   - {fileID: 11400000, guid: 48f560ddac896654293b434858bf5038, type: 2}
   metroInputSource: 0
@@ -164,14 +164,14 @@ PlayerSettings:
   androidSupportedAspectRatio: 1
   androidMaxAspectRatio: 2.1
   applicationIdentifier:
-    Android: com.hz.sntzm2
+    Android: com.hz.zybcqdxy
   buildNumber:
     Standalone: 0
     VisionOS: 0
     iPhone: 0
     tvOS: 0
   overrideDefaultApplicationIdentifier: 1
-  AndroidBundleVersionCode: 6
+  AndroidBundleVersionCode: 1
   AndroidMinSdkVersion: 24
   AndroidTargetSdkVersion: 35
   AndroidPreferredInstallLocation: 1
@@ -292,7 +292,7 @@ PlayerSettings:
   - m_BuildTarget: 
     m_Icons:
     - serializedVersion: 2
-      m_Icon: {fileID: 2800000, guid: c6ccb09ffee7f7c47a04e405b45ddb60, type: 3}
+      m_Icon: {fileID: 2800000, guid: 15edc685aa8f08b46b53343e9c274e9c, type: 3}
       m_Width: 128
       m_Height: 128
       m_Kind: 0
