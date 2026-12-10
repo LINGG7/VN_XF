@@ -11,6 +11,28 @@ public class GlobalDataManager : BaseManager<GlobalDataManager>
     private GlobalData globalData;
     private const string GLOBAL_DATA_PATH = "global_data.json";
     private bool isInitialized = false;
+    private bool isPreviewSession;
+    private bool initializedBeforePreview;
+    private GlobalData dataBeforePreview;
+
+    public void BeginPreviewSession()
+    {
+        if (isPreviewSession) return;
+        dataBeforePreview = globalData;
+        initializedBeforePreview = isInitialized;
+        globalData = new GlobalData();
+        isInitialized = true;
+        isPreviewSession = true;
+    }
+
+    public void EndPreviewSession()
+    {
+        if (!isPreviewSession) return;
+        globalData = dataBeforePreview;
+        dataBeforePreview = null;
+        isInitialized = initializedBeforePreview;
+        isPreviewSession = false;
+    }
 
     private static bool CanApplyDisplaySettings
     {
@@ -123,6 +145,7 @@ public class GlobalDataManager : BaseManager<GlobalDataManager>
     /// </summary>
     private void SaveGlobalData()
     {
+        if (isPreviewSession) return;
         string path = Application.persistentDataPath + "/" + GLOBAL_DATA_PATH;
         string json = LitJson.JsonMapper.ToJson(globalData);
         File.WriteAllText(path, json);

@@ -10,8 +10,8 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 9,徐子怡,hide,赵英杰_0,,徐子怡_0,现在已经是了，傻子。你们这些埋头搞技术的，连上网刷十分钟短视频都能被算法套得牢牢的，哪用等未来。,,,,"charfadein(R,1)",源类型=type:txt_xzy; 层级=8
 10,赵英杰,hide,赵英杰_0,,徐子怡_0,诶？那我心心念念的磁悬浮车呢？还有义体芯片......那我要整个强尼银手同款的机械臂，最好再送一个斯安威斯坦。我脑壳灵光得很，不可能变成什么赛博疯子。,,,,,源类型=type:txt_ZYJ; 层级=9
 11,旁白,hide,赵英杰_0,,徐子怡_0,从小泡在机械堆里长大的赵英杰大概半辈子都没搞清楚“High Tech Low Life”这组词背后暗示了怎样荒诞和无奈的现实图景，他自顾自地掰着手指畅想未来的模样，大概也只能逗得社长一笑罢了。,,,,"parallel(charfadeout(L,1);charfadeout(R,1))",源类型=type:txt_pb; 层级=10
-12,唐云峰,hide,唐云峰_drunk,,,好了好了，再唱下去...耳朵都快被你们磨出茧子了。,,,,"charfadein(L,1)",源类型=type:txt_TYF; 层级=11
-13,旁白,hide,唐云峰_drunk,,,学长摆了摆手，从折叠椅上晃晃悠悠地上站起身。迎面而来的凉风把他醉醺醺的颓态吹散了些许，却丝毫带不走眼底那掩盖不住的释然笑意。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=12
+12,唐云峰,hide,唐云峰_0,,,好了好了，再唱下去...耳朵都快被你们磨出茧子了。,,,,"charfadein(L,1)",源类型=type:txt_TYF; 层级=11
+13,旁白,hide,唐云峰_0,,,学长摆了摆手，从折叠椅上晃晃悠悠地上站起身。迎面而来的凉风把他醉醺醺的颓态吹散了些许，却丝毫带不走眼底那掩盖不住的释然笑意。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=12
 14,旁白,hide,,,,他抬手胡乱抹了把湿润的泪眼，将乱了的发型重新压得整整齐齐，仿佛从那段飞逝的岁月里再度打捞出了那个曾意气风发的自己。,,,,,源类型=type:txt_pb; 层级=13
 15,唐云峰,hide,唐云峰_drunk,,,我现在...嗝儿，要先立刻回趟寝室，好好他妈的...睡一觉。,,,,"charfadein(L,1)",源类型=type:txt_TYF; 层级=14
 16,唐云峰,hide,唐云峰_drunk,,,等脑子清醒了，也就是时候思考一下...咱的那个AI偶像策划，到底该怎么折腾。怎么把眼前的事儿...先办好。,,,,,源类型=type:txt_TYF; 层级=15
@@ -26,10 +26,10 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 25,你,hide,苏晚晴_0,,,嗯......确实呢。,,,,"charfadeout(L,1)",源类型=type:txt_you; 层级=24
 26,旁白,hide,,,,被敏锐地抓住了一直在低头看时间的小动作，忙于学业的张青果也只好顺水推舟。,,,,,源类型=type:txt_pb; 层级=25
 27,旁白,hide,,,,他略显迟疑地点了点头，抱着手中的平板赶紧追到了门口。仿佛跟丢一步就彻底失去了对这个团队的归属似得，把唐云峰“左拥右抱”的影子挡在了身后。,,,,"bgfade(聚餐后续_27,1)",源类型=type:txt_pb; 层级=26
-28,徐子怡,hide,徐子怡_0,,,那就，麻烦你们俩了。那个装着牛肉汤的保温盒是社长家里的，到时候一起放到社团活动室就好......天，这家伙可真沉......,,,,"bgfade(聚餐后续_2,1)&charfadein(L,1)",源类型=type:txt_xzy; 层级=27
+28,徐子怡,hide,徐子怡_0,,,那就，麻烦你们俩了。那个装着牛肉汤的保温盒是社长家里的，到时候一起放到社团活动室就好......天，这家伙可真沉......,,,,"bgfade(聚餐后续_27,1)&charfadein(L,1)",源类型=type:txt_xzy; 层级=27
 29,赵英杰,hide,徐子怡_0,,赵英杰_0,害，你就别替他俩操心了。这主线任务归咱们，这俩人明显还有“支线任务”要私下完成呢。,,,,"parallel(charfadeout(L,1);charfadein(R,1))",源类型=type:txt_ZYJ; 层级=28
 30,旁白,hide,,,赵英杰_0,研三学长意味深长的揶揄从天台门口幽幽地传出，紧接着便随着金属门的扣合被扬起的闷响重重吞没。,,,,"charfadeout(R,1)",源类型=type:txt_pb; 层级=29
-31,旁白,hide,,,,苏晚晴指尖捏着半罐没喝完的清酒，站在原地看着几人推推搡搡的背影消失在楼梯转角，这才像只偷腥的野猫似得，把目光缓缓转回到今日的口粮身上。,,N5~Undertow,,"unlockmusic(Music5)&bgfade(聚餐后续_31,1)",源类型=type:txt_pb; 层级=30
+31,旁白,hide,,,,苏晚晴指尖捏着半罐没喝完的清酒，站在原地看着几人推推搡搡的背影消失在楼梯转角，这才像只偷腥的野猫似得，把目光缓缓转回到今日的口粮身上。,,N21~starfield_romance1,,"unlockmusic(Music21)&bgfade(聚餐后续_31,1)",源类型=type:txt_pb; 层级=30
 32,苏晚晴,hide,,,,刚才自作主张地把你留下来，没有让你生气吧？,,,,,源类型=type:txt_SWQ; 层级=31
 33,旁白,hide,,,,,,,,choice(表示完全不介意这种事|jump(34))&choice(承认自己是有点不爽|jump(35)),源类型=type:selectBC; 层级=32; keeptext=32
 34,旁白,hide,,,,,,,,jump(36),源类型=type:txt_pb; 层级=33
@@ -41,7 +41,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 51,旁白,hide,,,,你顺手拎起脚边飘着的一次性塑料包装袋，配合着她的动作把这些零散的垃圾聚在一起，又把可复用的餐具从桌上仔细分拣出来，统统放进那个盛放着小半桶牛肉汤的保温桶里。,,,,,源类型=type:txt_pb; 层级=39
 52,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=40
 53,苏晚晴,hide,,,,当然不是，江离同学。我只是来确保你没有忘记昨晚的约定，距离周六只剩今夜一晚，如果不打算把明天的约会变成一场寻人过程可能长达几小时的......漫长的偶遇的话。,,,,"loadScript(聚餐后续2, 2)","源类型=type:txt_SWQ; 层级=41; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=聚餐后续_2"
-54,苏晚晴,hide,,,,当然不是，江离同学。我只是来通知你昨晚社团例会上的一些核心要点，你请假缺席，错过了不少关乎社团后续走向的重要讨论，其中就包括这个季度将要开展的......AI虚拟偶像计划。,,,,,"源类型=type:txt_SWQ; 层级=41; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+54,苏晚晴,hide,,,,当然不是，江离同学。我只是来通知你昨晚社团例会上的一些核心要点，你请假缺席，错过了不少关乎社团后续走向的重要讨论，其中就包括这个季度将要开展的......AI虚拟偶像计划。,,N14~TheLongDark,,unlockmusic(Music14),"源类型=type:txt_SWQ; 层级=41; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 55,旁白,hide,,,,她在说到最后几个字时不自然地停顿了一下，像是被水噎到了嗓子。,,,,,源类型=type:txt_pb; 层级=42
 56,你,hide,,,,嗯，这个我在群里看到了，上学的路上。据说昨晚推出这个计划时面临了相当大的阻力。,,,,,源类型=type:txt_you; 层级=43
 57,苏晚晴,hide,,,,对，昨晚你不在的时候唐云峰险些被人怼得下不来台。马上就是毕业季了，很多快要升学或进入大三的学弟都不想把仅剩的一点时间用于这种烂大街的项目，觉得它既没技术含量也不能给简历增光添彩。,,,,,源类型=type:txt_SWQ; 层级=44

@@ -1,7 +1,8 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,,,N4~AtTheEndOfAllThings,false,"unlockmusic(Music4)&bgfade(忽视异常（上）_7,1)",源类型=type:exeBC; 层级=0
-2,你,hide,,,,等一下，我记得市面上像你这样的陪伴型仿生人都是与用户绑定了用户协议才能提供一系列服务的。毕竟是高价买来的商品，谁都希望自己能独享他们的所有权。那我是不是也需要签署什么协议，可......,,,,,"源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-4,旁白,hide,,,,可天下哪有平白无故掉下来的馅饼，你本想这么说。那些一眼望不到头的协议中可动的手脚实在是太多了——层层嵌套的隐私授权、藏在小字里的算法分成条款，这都是你在人工智能专业的课题研究中司空见惯的行业惯例。,,,,,源类型=type:txt_pb; 层级=2
+1,旁白,hide,,,,,,,false,"bgfade(忽视异常（上）_7,1)",源类型=type:exeBC; 层级=0
+2,你,hide,,,,等一下，我记得市面上像你这样的陪伴型仿生人都是与用户绑定了用户协议才能提供一系列服务的。毕竟是高价买来的商品，谁都希望自己能独享他们的所有权。那我是不是也需要签署什么协议，可......,,N6~signaltonoise,,unlockmusic(Music6),"源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+4,旁白,hide,,,,可天下哪有平白无故掉下来的馅饼，你本想这么说。那些一眼望不到头的协议中可动的手脚实在是太多了——,,,,,源类型=type:txt_pb; 层级=2
+94,旁白,hide,,,,层层嵌套的隐私授权、藏在小字里的算法分成条款，这都是你在人工智能专业的课题研究中司空见惯的行业惯例。,,,,,源类型=type:txt_pb
 5,希芙,hide,希芙_0,,,您说得没错，每一台商用型人工智能都会配套制式化的用户协议绑定软件。但我作为实验室中尚未投入生产的的原型机，并未被安装这类功能，也不受云端的远程网络控制。,,,,"charfadein(L,1)",源类型=type:txt_THF; 层级=3
 6,希芙,hide,希芙_0,,,选择您作为主人，是我自己做出的决定，如果这个决定让您感到困扰，我也愿意根据您的主观意愿做出调整，还请您放宽心。,,,,,源类型=type:txt_THF; 层级=4
 7,旁白,hide,希芙_0,,,她的声音平静而克制，没有用任何讨好的语调来消解这份突兀。可“私自占用公司原型机”的罪名仍像一把悬在头顶的达摩克利斯之剑般让人坐立难安。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=5
@@ -13,9 +14,9 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 13,旁白,hide,,,,当看到那张精致的小脸因你而绽开的温暖笑靥时，人类心中的柔软被精准地戳中了。,,,,"bgfade(家中谈话（上）_87,1)",源类型=type:txt_pb; 层级=11
 14,希芙,hide,希芙_0,,,谢谢您。,,,,"bgfade(忽视异常（上）_7,1)&charfadein(L,1)",源类型=type:txt_THF; 层级=12
 15,旁白,hide,希芙_0,,,她提起布满脏污的长裙，向你行了一个优雅的贵族礼。那动作自然得无可挑剔，连裙摆扬起的弧度都带着恰到好处的分寸感，活似一个受过良好教养的大家闺秀。,,,,"charfadeout(L,1)&bgfade(家中谈话（上）_89,1)",源类型=type:txt_pb; 层级=13
-16,你,hide,,,,要说谢谢的话，建议先把这套脏衣服换下来，去浴室里好好洗个热水澡再说吧。,,,,"bgfade(忽视异常（上）_7,1)&jump(17)",源类型=type:txt_you; 层级=14; gotomainline=17
-3,你,hide,,,,照料什么的，建议先把这套脏衣服换下来，去浴室里好好洗个热水澡再说吧。,,,,,"源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""忽视异常"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-17,你,hide,,,,沐浴露和毛巾都搁在架子上，衣服稍后会帮你找一件合适的，其他的你自便就好。,,N21~starfield_romance1,,unlockmusic(Music21),源类型=type:txt_you; 层级=2
+16,你,hide,,,,要说谢谢的话，建议先把这套脏衣服换下来，去浴室里好好洗个热水澡再说吧。,,N4~AtTheEndOfAllThings,,"unlockmusic(Music4)&bgfade(忽视异常（上）_7,1)&jump(17)",源类型=type:txt_you; 层级=14; gotomainline=17
+3,你,hide,,,,照料什么的，建议先把这套脏衣服换下来，去浴室里好好洗个热水澡再说吧。,,N4~AtTheEndOfAllThings,,unlockmusic(Music4),"源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""忽视异常"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+17,你,hide,,,,沐浴露和毛巾都搁在架子上，衣服稍后会帮你找一件合适的，其他的你自便就好。,,,,,源类型=type:txt_you; 层级=2
 18,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=3
 19,旁白,hide,,,,银发的少女轻点下颚，自检了一下机体的防水性能便步态轻盈地走向了浴室。,,,,,"源类型=type:txt_pb; 层级=4; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 22,旁白,hide,,,,半透明的推拉门在她身后缓缓合上，布料的窜脱声紧随其后，从那道并不算厚重的隔层中悉悉索索地传入你的耳中，让人浮想联翩。,,,,"bgfade(家中谈话（下）_22,1)&playsfx(ClothRustle)&playsfx(DoorCloseORLock)",源类型=type:txt_pb; 层级=5
@@ -38,20 +39,19 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 40,希芙,hide,,,,还在忙工作？,,,,,源类型=type:txt_THF; 层级=23
 41,旁白,hide,,,,她捋了捋湿润的发梢，试探着向你露出半个身子，视线在你紧绷的侧脸与电脑屏幕上那串毫无意义的字符间来回游移。,,,,"bgfade(家中谈话（下）_41,1)",源类型=type:txt_pb; 层级=24
 42,你,hide,,,,嗯......导师布置的论文，这周之内必须有个初步的成果。,,,,,源类型=type:txt_you; 层级=25
-43,旁白,hide,,,,一个回车键下去，那几行凌乱的字符便连同尴尬一并沉入文档深处，只剩下密密麻麻的公式与图表把屏幕挤得水泄不通。,,,,,源类型=type:txt_pb; 层级=26
+43,旁白,hide,,,,一个回车键下去，那几行凌乱的字符便连同尴尬一并沉入文档深处，只剩下密密麻麻的公式与图表把屏幕挤得水泄不通。,,N14~TheLongDark,,unlockmusic(Music14),源类型=type:txt_pb; 层级=26
 44,旁白,hide,,,,空白的背景映出一张写满疲惫的研究生面孔，眼下的乌青浓如黑夜，根治的良药似乎唯有永恒的长眠。,,,,,源类型=type:txt_pb; 层级=27
 78,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=28
 74,旁白,hide,,,,屏幕右下角的时间已是晚上9点44，自社团例会开始已过去了近半个小时。,,,,,"源类型=type:txt_pb; 层级=29; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 75,旁白,hide,,,,通明的霓虹灯把窗玻璃染成流动的粉蓝，迪斯科舞厅的重低音隔着几条街隐隐传来，混杂着商场楼循环播放的电子乐，顺着没关严的窗缝回荡于耳边。,,,,"bgfade(家中谈话（下）_75,1)",源类型=type:txt_pb; 层级=30
 76,旁白,hide,,,,那些只存在于儿时记忆中的夜晚早已寻不到踪迹——不再有小吃摊的叫卖声，不再有夜间市场的烟火气，连夏夜里此起彼伏的虫鸣都被街头巨型广告牌播放的电子合成音效碾得粉碎，只剩光怪陆离的灯光和金属昼夜不停地盘旋。,,,,,源类型=type:txt_pb; 层级=31
 77,旁白,hide,,,,绚丽的流光赠予不羁的绅士，无休的黑夜则由你们来承担。,,,,,源类型=type:txt_pb; 层级=32
-45,旁白,hide,,,,,,N15~DragonsLullaby2023,,unlockmusic(Music15),源类型=type:exeBC; 层级=33
+45,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=33
 46,旁白,hide,,,,你如往常一样朝着桌角伸出手，想拍醒书桌旁的智能助手给你调一个凌晨2点的闹钟。指尖在空荡荡的桌面上悬了半秒，这才恍然想起那只陪了你六年的白色小方块早已不在原处。,,,,"bgfade(家中谈话（下）_46,1)","源类型=type:txt_pb; 层级=34; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""忽视异常"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 48,希芙,hide,,,,在找什么东西吗？,,,,,源类型=type:txt_THF; 层级=35
 73,旁白,hide,,,,身后传来拖鞋蹭过地板的轻响，希芙的声音裹着草莓沐浴露的甜香飘过鼻尖。,,,,,源类型=type:txt_pb; 层级=36
 93,你,hide,,,,没什么，之前留下的习惯罢了。,,,,,源类型=type:txt_you; 层级=37
-49,旁白,hide,,,,存放着毕加索的木盒正静静躺在床边触手可及的位置，像一只小小的棺材，埋葬着那段朝夕相处的旧日时光。,,stop,,"bgfade(家中谈话（下）_49,1)",源类型=type:txt_pb; 层级=38
-50,旁白,hide,,,,你望着它沉默了几秒，终究不愿再掀开那块盖子。只怕在见到老伙计失去表情的脸时，心底积压的委屈和悲痛会不受控制地化作热泪，从这副不争气的身体中奔涌而出。,,,,"loadScript(毕加索之死（上）, 1)",源类型=type:txt_pb; 层级=39; gotomainline=毕加索之死_1
+49,旁白,hide,,,,存放着毕加索的木盒正静静躺在床边触手可及的位置，像一只小小的棺材，埋葬着那段朝夕相处的旧日时光。,,,,"bgfade(家中谈话（下）_49,1)&loadScript(毕加索之死（上）, 1)",源类型=type:txt_pb; 层级=38; gotomainline=毕加索之死_1
 47,旁白,hide,,,,你如往常一样朝着桌角伸出手，想拍醒书桌旁的智能助手给你调一个凌晨2点的闹钟。指尖在它老化的金属外壳上轻叩两下，却没有等来任何形式的振动或回应。,,,,"bgfade(家中谈话（下）_47,1)","源类型=type:txt_pb; 层级=34; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 51,你,hide,,,,毕加索？,,,,,源类型=type:txt_you; 层级=35
 52,旁白,hide,,,,无人应答的呼唤如同幽灵般盘旋于书桌的上空。,,,,,源类型=type:txt_pb; 层级=36

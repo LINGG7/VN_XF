@@ -182,6 +182,7 @@ public class UIManager : BaseManager<UIManager>
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         string sceneName = scene.name;
+        if (sceneName == "VNStoryEditor") return;
         
         // 如果是主菜单场景，先销毁动态创建的Canvas和EventSystem
         if (sceneName == "VNMainMenu" || sceneName == "VNMainMenuScene")

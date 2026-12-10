@@ -12,8 +12,14 @@ public static class ScriptParser
         public Dictionary<string, int> IDMap = new Dictionary<string, int>();
     }
 
+    public static Func<string, ScriptData> PreviewSource { get; set; }
+
     public static ScriptData Parse(string fileName)
     {
+        ScriptData preview = PreviewSource?.Invoke(fileName);
+        if (preview != null)
+            return preview;
+
         string loadPath = GetLoadPath(fileName);
         Debug.Log($"[ScriptParser] Loading script: {loadPath}");
 
@@ -28,6 +34,13 @@ public static class ScriptParser
 
     public static IEnumerator ParseAsync(string fileName, Action<ScriptData> callback)
     {
+        ScriptData preview = PreviewSource?.Invoke(fileName);
+        if (preview != null)
+        {
+            callback?.Invoke(preview);
+            yield break;
+        }
+
         string loadPath = GetLoadPath(fileName);
         Debug.Log($"[ScriptParser] Loading script async: {loadPath}");
 

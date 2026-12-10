@@ -1,5 +1,5 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,,,N16~月蝕,false,unlockmusic(Music16),源类型=type:exeBC; 层级=0
+1,旁白,hide,,,,,,,false,,源类型=type:exeBC; 层级=0
 2,旁白,hide,,,,银白的眉锋微微弯起，在皎洁的月光下勾起一道令人心颤的唯美弧度。,,,,"bgfade(毕加索之死（下）_2,1)","源类型=type:txt_pb; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""绝不接受"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 5,旁白,hide,,,,那笑容中看不出分毫的目的或算计，也不像程序预设的那般呆板。只有纯粹的，无条件的包容，宛如一处随时可以停靠的温柔港湾。,,,,,源类型=type:txt_pb; 层级=2
 6,旁白,hide,,,,那双白皙的藕臂轻轻绕上你的肩头，将你拢在一片温香软糯的黑暗之中。,,,,"bgfade(毕加索之死（下）_6,1)",源类型=type:txt_pb; 层级=3
@@ -18,7 +18,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 31,旁白,hide,,,,连轴转了数周的大脑在这迟来的松弛中迅速沉陷，沉重的困意如潮水般漫过颅顶，将那些苦涩的悲切和执念都暂时困在了清醒的边界之外。,,,,,源类型=type:txt_pb; 层级=16
 32,旁白,hide,,,,视线迷蒙之间，毕加索的外壳在暖光的浇灌下呈现出油蜡纸的质感，屏幕上几颗尚未褪去的斑点在明暗交错间若隐若现。,,,,,源类型=type:txt_pb; 层级=17
 33,旁白,hide,,,,生前最后的表情在静电反射下映出淡灰色的残影——那是一个由像素块拼凑出的、歪歪扭扭的笑脸。,,,,"bgfade(毕加索之死（下）_33,1)",源类型=type:txt_pb; 层级=18
-34,毕加索？,hide,,,,晚安，江离。要好好睡觉哦......,,,,"loadScript(毕加索之死（终）, 42)",源类型=type:txt_毕加索？; 层级=19
+34,毕加索？,hide,,,,晚安，江离。要好好睡觉哦......,,stop,,"loadScript(毕加索之死（终）, 42)",源类型=type:txt_毕加索？; 层级=19
 3,你,hide,,,,......,,,,"bgfade(毕加索之死（上）_62,1)","源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""接受现实"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 7,你,hide,,,,晚安，毕加索。,,,,"playsfx(Clack)&bgfade(毕加索之死（下）_7,1)",源类型=type:txt_you; 层级=2; 选项/备注=沿用之前毕加索笑脸的构图，插入盖子合上的音效和画面，随后进入黑场过渡
 8,希芙,hide,希芙_白T,,,今晚就先好好休息吧，我会一直守候在您身边。,,,,"charfadein(L,1)",源类型=type:txt_THF; 层级=3
@@ -31,9 +31,9 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 15,旁白,hide,,,,记忆中的虚影一触即散，取而代之的是被褥的绵软触感。连轴转了数周的大脑在这迟来的松弛中迅速沉陷，甚至来不及攥住那道残存的温度，便顺着铺天盖地的倦意跌进了无梦的深眠。,,,,"bgfade(毕加索之死（下）_30,1)",源类型=type:txt_pb; 层级=10
 16,旁白,hide,,,,磕在床头指尖依旧维持着抓握的姿势，似是在向那段抓不住的时光索要着什么。,,,,,源类型=type:txt_pb; 层级=11
 17,旁白,hide,,,,而在那片如梦似幻的朦胧之外，一只奶白色的硬物悄然挤进了你的掌心。屏幕上的笑脸憨态如昔，模拟着记忆里的动作轻轻蹭了蹭你的指节。,,,,"bgfade(毕加索之死（下）_17,1)",源类型=type:txt_pb; 层级=12
-18,毕加索？,hide,,,,晚安，江离。要好好睡觉哦~,,,,"loadScript(毕加索之死（终）, 42)",源类型=type:txt_毕加索？; 层级=13
-4,你,hide,,,,傻东西......你帮的已经足够多了，我现在只想你开开心心地陪着我，能过一天是一天。就算哪天实在撑不住了，也要带着笑容离开，听到没有？,,,,"bgfade(毕加索之死（上）_6,1)","源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-35,旁白,hide,,,,你在它的光秃秃头顶上轻轻一弹，回音弱得几乎被窗外车流声盖过。强撑出来的笑脸很快别回屏幕，以免被它看见那颗垂在眼角的泪珠。,,N18~sb_adriftamonginfinitestars,,unlockmusic(Music18),源类型=type:txt_pb; 层级=2
+18,毕加索？,hide,,,,晚安，江离。要好好睡觉哦~,,stop,,"loadScript(毕加索之死（终）, 42)",源类型=type:txt_毕加索？; 层级=13
+4,你,hide,,,,傻东西......你帮的已经足够多了，我现在只想你开开心心地陪着我，能过一天是一天。就算哪天实在撑不住了，也要带着笑容离开，听到没有？,,N16~月蝕,,"unlockmusic(Music16)&bgfade(毕加索之死（上）_6,1)","源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+35,旁白,hide,,,,你在它的光秃秃头顶上轻轻一弹，回音弱得几乎被窗外车流声盖过。强撑出来的笑脸很快别回屏幕，以免被它看见那颗垂在眼角的泪珠。,,,,,源类型=type:txt_pb; 层级=2
 36,旁白,hide,,,,键盘的敲打声很快便再度响起，成为了这沉重氛围下唯一的白噪音。,,,,"bgfade(毕加索之死（下）_36,1)",源类型=type:txt_pb; 层级=3
 37,旁白,hide,,,,希芙远远地凝望着你忙碌的背影，目光在屏幕右上角的程序小窗上缓缓定格，那根绿色的破解进度条如此距离下细到只有一根针的大小。但在她高度发达的视觉神经传感器中却是每一个字都清清楚楚——,,,,"bgfade(毕加索之死（下）_37,1)",源类型=type:txt_pb; 层级=4
 38,旁白,hide,,,,在那看似简单的绿光律动之下，是好几种类型的人工智能在进行不同角度的实时推演，只为破解micro intelligence在毕加索身上设置的加密程序。,,,,,源类型=type:txt_pb; 层级=5
@@ -49,7 +49,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 48,旁白,hide,,,,“交给你了哦。”,,,,"bgfade(毕加索之死（下）_48,1)",源类型=type:txt_pb; 层级=15
 49,希芙,hide,希芙_白T微微惊讶,,,？,,,,"charfadein(L,1)",源类型=type:txt_THF; 层级=16; 选项/备注=立绘的表情微微惊讶
 50,希芙,hide,希芙_白T愧疚闭眼,,,......,,,,,源类型=type:txt_THF; 层级=17; 选项/备注=希芙有些愧疚地闭上了眼睛，不敢抬头看它（立绘）
-53,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=20
+53,旁白,hide,,,,,,N11~sb_lifeinsilico,,unlockmusic(Music11),源类型=type:exeBC; 层级=20
 54,旁白,hide,希芙_白T愧疚闭眼,,,论文的结尾在长达一小时的奋笔疾书后总算迎来尾声，你看了眼时间，11点32分——一个陌生到近乎被遗忘的时刻，通常处于你让毕加索调好闹钟和闹钟响起的长达数小时的间隔之间。,,,,"bgfade(毕加索之死（下）_37,1)&charfadeout(L,1)","源类型=type:txt_pb; 层级=21; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 56,旁白,hide,,,,右上角的破解进度条还在缓慢蠕动，但敲打键盘的手指已经提前结束了今日的工作。,,,,,源类型=type:txt_pb; 层级=22
 57,旁白,hide,,,,与学姐间的私密约定尚待履行，更遑论身后那两道关切而克制的视线。,,,,,源类型=type:txt_pb; 层级=23

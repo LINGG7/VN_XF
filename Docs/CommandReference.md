@@ -489,6 +489,21 @@ memoryoff()
 
 ## 7. 音频、视频、提示与文字
 
+
+### BGM 列的播放位置和循环
+
+| BGM 单元格 | 播放行为 |
+|---|---|
+| `N14~TheLongDark` | 从头播放并整曲循环。 |
+| `N14~TheLongDark(from=14s)` | 从第 14 秒起播，到曲尾后按整曲循环。 |
+| `N14~TheLongDark(from=14s, to=88s)` | 播放第 14 到第 88 秒，到达结束位置后停止。 |
+| `N14~TheLongDark(from=14s, to=88s, loop=true)` | 在第 14 到第 88 秒之间循环。 |
+| `N14~TheLongDark(from=14s, loop=true)` | 播到曲尾后回到第 14 秒循环。 |
+
+`from` 默认为第 0 秒。`to` 是歌曲内的结束位置，须大于 `from`。起播或循环位置按秒填写，支持小数。同一曲子带参数重新出现时会应用新的播放位置。区间边界按帧检查。
+
+
+
 ### `playsfx`
 
 ```text

@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,6 +13,11 @@ public class MusicManager : BaseManager<MusicManager>
     private float BGMVolume = 1f;
     private string currentPlayingBGM = null; // 【新增】记录当前正在播放的 BGM 名称
     private string pendingBGM = null;
+    private BgmPlaybackOptions pendingBgmOptions;
+    private int bgmRangeStart;
+    private int bgmRangeEnd;
+    private bool bgmRangeLoops;
+    public bool HasBgmRangeFinished { get; private set; }
     private bool mainMenuBgmActive;
     private const string MainMenuBgmName = "N1~IceCream";
     private Coroutine fadeCoroutine = null;
@@ -49,6 +57,7 @@ public class MusicManager : BaseManager<MusicManager>
     private void Update()
     {
         // 每帧检测音效是否播放完毕
+        UpdateBgmRange();
         CheckSFXEnd();
     }
 
@@ -92,78 +101,199 @@ public class MusicManager : BaseManager<MusicManager>
         bgmPaused = false;
         if (BGM != null) BGM.UnPause();
     }
+    // A timed cue is stored in the script and save data exactly as written.
+    public struct BgmPlaybackOptions
+    {
+        public float? From { get; internal set; }
+        public float? End { get; internal set; }
+        public bool? Loop { get; internal set; }
+        internal float Start => From ?? 0f;
+    }
+
+    private static readonly Regex BgmOptionsPrefix = new Regex(@"\(\s*(?:from|to|loop)\s*=", RegexOptions.IgnoreCase);
+
+    public static bool HasPlaybackOptions(string cue) =>
+        !string.IsNullOrEmpty(cue) && BgmOptionsPrefix.IsMatch(cue);
+
+    public static bool TryParseBgmCue(string cue, out string name, out BgmPlaybackOptions options)
+    {
+        name = cue?.Trim();
+        options = default;
+        if (string.IsNullOrEmpty(name)) return false;
+
+        Match match = BgmOptionsPrefix.Match(name);
+        if (!match.Success) return true;
+        if (match.Index == 0 || !name.EndsWith(")", StringComparison.Ordinal)) return false;
+
+        string[] arguments = name.Substring(match.Index + 1, name.Length - match.Index - 2).Split(',');
+        name = name.Substring(0, match.Index).TrimEnd();
+        if (name.Length == 0) return false;
+
+        var keys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (string argument in arguments)
+        {
+            int separator = argument.IndexOf('=');
+            if (separator < 0) return false;
+            string key = argument.Substring(0, separator).Trim();
+            string value = argument.Substring(separator + 1).Trim();
+            if (!keys.Add(key)) return false;
+
+            switch (key.ToLowerInvariant())
+            {
+                case "from":
+                    if (!TryParseBgmSeconds(value, out float start)) return false;
+                    options.From = start;
+                    break;
+                case "to":
+                    if (!TryParseBgmSeconds(value, out float end)) return false;
+                    options.End = end;
+                    break;
+                case "loop":
+                    if (!bool.TryParse(value, out bool loop)) return false;
+                    options.Loop = loop;
+                    break;
+                default:
+                    return false;
+            }
+        }
+
+        return !options.End.HasValue || options.End.Value > options.Start;
+    }
+
+    public static bool TryParseBgmSeconds(string value, out float seconds)
+    {
+        value = value?.Trim() ?? "";
+        if (value.EndsWith("s", StringComparison.OrdinalIgnoreCase))
+            value = value.Substring(0, value.Length - 1).TrimEnd();
+        return float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out seconds)
+            && !float.IsNaN(seconds) && !float.IsInfinity(seconds) && seconds >= 0f;
+    }
+
     public void PlayBGM(string name)
     {
         mainMenuBgmActive = false;
-        // 先规范化名称，防止空白字符串导致加载目录本身
-        if (!string.IsNullOrEmpty(name))
+        if (!TryParseBgmCue(name, out string track, out BgmPlaybackOptions options))
         {
-            name = name.Trim();
-        }
-
-        if (string.IsNullOrEmpty(name))
-        {
-            Debug.LogWarning("[MusicManager] PlayBGM 被调用，但传入的 BGM 名称为空或仅包含空白，已跳过播放。");
+            Debug.LogWarning($"[MusicManager] 无效的 BGM 播放配置：'{name}'");
             return;
         }
 
-        // Invalidate a different pending request even when reusing the current clip.
-        if (pendingBGM != null && pendingBGM != name)
+        HasBgmRangeFinished = false;
+        if (pendingBGM == track)
+        {
+            pendingBgmOptions = options;
+            return;
+        }
+
+        // Cancel a different outstanding load or fade-out before reusing the current clip.
+        if (pendingBGM != null)
         {
             ++bgmRequestVersion;
             pendingBGM = null;
+            CancelFadeAndRestoreVolume();
         }
-        // 【修复】如果新 BGM 和当前正在播放的 BGM 相同，则跳过播放，避免重复播放导致不连贯
-        Debug.Log($"[MusicManager][BGM] PlayBGM requested. name='{name}', currentPlayingBGM='{currentPlayingBGM}', hasSource={BGM != null}, isPlaying={(BGM != null && BGM.isPlaying)}, hasClip={(BGM != null && BGM.clip != null)}");
 
-        if (!string.IsNullOrEmpty(name) && name == currentPlayingBGM && BGM != null && BGM.clip != null)
+        if (track == currentPlayingBGM && BGM != null && BGM.clip != null)
         {
+            bool seek = HasPlaybackOptions(name);
+            if (!TryGetBgmSamples(BGM.clip, options, out int start, out int end)) return;
             if (bgmPaused)
             {
                 bgmPaused = false;
                 BGM.UnPause();
             }
-            // Recover a stopped source when returning from a menu/gallery preview.
-            if (!BGM.isPlaying && !bgmPaused)
+            ConfigureBgmRange(options, start, end);
+            if (seek)
+                BGM.timeSamples = start;
+            if (!BGM.isPlaying)
             {
                 CancelFadeAndRestoreVolume();
                 BGM.Play();
             }
-            Debug.Log($"[MusicManager] BGM {name} 已在播放，跳过重复播放");
             return;
         }
 
-        if (pendingBGM == name) return;
         bgmPaused = false;
         CancelFadeAndRestoreVolume();
         int requestVersion = ++bgmRequestVersion;
-        pendingBGM = name;
+        pendingBGM = track;
+        pendingBgmOptions = options;
         if (BGM == null)
         {
             GameObject obj = new GameObject("BGM_Player");
             BGM = obj.AddComponent<AudioSource>();
         }
-        string loadPath = VNProjectConfig.Instance.BgmResPath;
-        Debug.Log($"[MusicManager][BGM] Loading AudioClip. path='{loadPath}/{name}'");
-        ResourcesManager.GetInstance().LoadAsync<AudioClip>(loadPath +"/" + name, (clip) =>
-        {
-            if (requestVersion != bgmRequestVersion || pendingBGM != name)
-            {
-                return;
-            }
 
-            if (clip == null)
+        string loadPath = VNProjectConfig.Instance.BgmResPath;
+        Debug.Log($"[MusicManager][BGM] Loading AudioClip. path='{loadPath}/{track}'");
+        ResourcesManager.GetInstance().LoadAsync<AudioClip>(loadPath + "/" + track, clip =>
+        {
+            if (requestVersion != bgmRequestVersion || pendingBGM != track) return;
+
+            if (clip == null || !TryGetBgmSamples(clip, pendingBgmOptions, out _, out _))
             {
-                Debug.LogError($"[MusicManager][BGM] AudioClip load returned null. path='{loadPath}/{name}', name='{name}'");
+                Debug.LogError($"[MusicManager][BGM] 无法播放 '{name}'，音频未找到或播放区间超出曲长。");
                 pendingBGM = null;
                 mainMenuBgmActive = false;
                 return;
             }
 
-            pendingBGM = null;
-            currentPlayingBGM = name;
             StartBGMTransition(clip, requestVersion);
         });
+    }
+
+    public void ResumeBGM(string cue)
+    {
+        if (bgmPaused)
+        {
+            bgmPaused = false;
+            if (BGM != null) BGM.UnPause();
+        }
+        else if (!HasPlaybackOptions(cue))
+        {
+            PlayBGM(cue);
+        }
+    }
+
+    private static bool TryGetBgmSamples(AudioClip clip, BgmPlaybackOptions options, out int start, out int end)
+    {
+        start = (int)Math.Min(clip.samples, (double)options.Start * clip.frequency);
+        end = options.End.HasValue
+            ? (int)Math.Min(clip.samples, (double)options.End.Value * clip.frequency)
+            : clip.samples;
+        return start < end;
+    }
+
+    private void ConfigureBgmRange(BgmPlaybackOptions options, int start, int end)
+    {
+        bool bounded = options.End.HasValue || options.Loop.HasValue;
+        bgmRangeStart = start;
+        bgmRangeEnd = bounded ? end : 0;
+        bgmRangeLoops = options.Loop == true;
+        BGM.loop = !bounded;
+    }
+
+    private void UpdateBgmRange()
+    {
+        if (BGM == null || BGM.clip == null || bgmPaused || AudioListener.pause || bgmRangeEnd == 0) return;
+
+        bool playing = BGM.isPlaying;
+        int sample = BGM.timeSamples;
+        if (playing && sample < bgmRangeEnd) return;
+
+        if (bgmRangeLoops)
+        {
+            int overshoot = playing ? (sample - bgmRangeEnd) % (bgmRangeEnd - bgmRangeStart) : 0;
+            BGM.timeSamples = bgmRangeStart + overshoot;
+            if (!playing) BGM.Play();
+        }
+        else
+        {
+            bgmRangeEnd = 0;
+            HasBgmRangeFinished = true;
+            BGM.Stop();
+            currentPlayingBGM = null;
+        }
     }
 
     public void PauseBGM()
@@ -179,6 +309,8 @@ public class MusicManager : BaseManager<MusicManager>
         ++bgmRequestVersion;
         pendingBGM = null;
         currentPlayingBGM = null; // 【新增】停止时清空当前播放的 BGM
+        bgmRangeEnd = 0;
+        HasBgmRangeFinished = false;
         bgmPaused = false;
 
         if (BGM == null || BGM.clip == null)
@@ -219,42 +351,49 @@ public class MusicManager : BaseManager<MusicManager>
             fadeCoroutine = null;
         }
 
-        bool hasCurrentClip = BGM != null && BGM.clip != null;
-        if (!hasCurrentClip)
+        if (BGM.clip != null && BGM.isPlaying)
         {
-            BGM.clip = clip;
-            BGM.volume = 0f;
-            BGM.loop = true;
-            BGM.Play();
-            if (bgmPaused) BGM.Pause();
+            fadeCoroutine = MonoManager.GetInstance().StartCoroutine(FadeOutReplaceAndFadeIn(clip, requestVersion));
+        }
+        else if (StartBgmClip(clip))
+        {
             fadeCoroutine = MonoManager.GetInstance().StartCoroutine(FadeIn(requestVersion));
-            return;
+        }
+    }
+
+    private bool StartBgmClip(AudioClip clip)
+    {
+        // An updated seek may arrive while the original clip is fading out.
+        BgmPlaybackOptions options = pendingBgmOptions;
+        string track = pendingBGM;
+        pendingBGM = null;
+        if (!TryGetBgmSamples(clip, options, out int start, out int end))
+        {
+            fadeVolumeFactor = 1f;
+            BGM.volume = BGMVolume;
+            Debug.LogWarning($"[MusicManager][BGM] 播放区间超出曲长：'{track}'");
+            return false;
         }
 
-        fadeCoroutine = MonoManager.GetInstance().StartCoroutine(FadeOutReplaceAndFadeIn(clip, requestVersion));
+        BGM.Stop();
+        BGM.clip = clip;
+        ConfigureBgmRange(options, start, end);
+        if (start > 0)
+            BGM.timeSamples = start;
+        BGM.volume = 0f;
+        fadeVolumeFactor = 0f;
+        currentPlayingBGM = track;
+        BGM.Play();
+        if (bgmPaused) BGM.Pause();
+        return true;
     }
 
     private IEnumerator FadeOutReplaceAndFadeIn(AudioClip nextClip, int requestVersion)
     {
         float startFactor = BGMVolume > 0.0001f ? Mathf.Clamp01(BGM.volume / BGMVolume) : 0f;
         yield return FadeVolume(startFactor, 0f, requestVersion);
-        if (requestVersion != bgmRequestVersion || BGM == null)
-        {
-            yield break;
-        }
-
-        BGM.Stop();
-        BGM.clip = nextClip;
-        BGM.loop = true;
-        BGM.volume = 0f;
-        fadeVolumeFactor = 0f;
-        BGM.Play();
-        if (bgmPaused) BGM.Pause();
-        yield return FadeVolume(0f, 1f, requestVersion);
-        if (requestVersion == bgmRequestVersion)
-        {
-            fadeVolumeFactor = 1f;
-        }
+        if (requestVersion == bgmRequestVersion && BGM != null && StartBgmClip(nextClip))
+            yield return FadeIn(requestVersion);
     }
 
     private IEnumerator FadeIn(int requestVersion)

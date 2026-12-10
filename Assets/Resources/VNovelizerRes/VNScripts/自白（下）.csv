@@ -22,19 +22,19 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 触发源：未知型号的智能语音助手
 建议：启动强制干预，以避免算力损耗
 执行：驳回。",,,,whitesystemlog(),源类型=type:txt_system; 层级=13
-15,希芙,hide,,,,20分钟后，我把做好的菜从厨房里盛出来，摆好碗筷。,,N4~AtTheEndOfAllThings,,"unlockmusic(Music4)&bgfade(自白（下）_15,1)",源类型=type:txt_THF; 层级=14; 选项/备注=此处转为餐桌背景
+15,希芙,hide,,,,20分钟后，我把做好的菜从厨房里盛出来，摆好碗筷。,,,,"bgfade(自白（下）_15,1)",源类型=type:txt_THF; 层级=14; 选项/备注=此处转为餐桌背景
 16,希芙,hide,,,,两副碗筷。,,,,,源类型=type:txt_THF; 层级=15
-17,希芙,hide,,,,摆到一半，我又把对面那副收了回去。他还没有回来。我不知道他会不会回来吃饭，也许他会和学校里的朋友一起吃饭、也可能是和某位女生，这个想法让我有些坐立难安。,,,,,源类型=type:txt_THF; 层级=16
+17,希芙,hide,,,,摆到一半，我又把对面那副收了回去。他还没有回来。我不知道他会不会回来吃饭，也许他会和学校里的朋友一起吃饭、也可能是和某位女生，这个想法让我有些坐立难安。,,,,"bgfade(自白（下）_17,1)",源类型=type:txt_THF; 层级=16
 18,希芙,hide,,,,我把那副碗筷拿在手里，站了一会儿，又拿了回去。,,,,,源类型=type:txt_THF; 层级=17
 19,希芙,hide,,,,最后，我只放了一副，但我希望他能回来。,,,,,源类型=type:txt_THF; 层级=18
-20,希芙,hide,,,,紧接着，我看向了它——那只装着毕加索遗骸的，摆在床头的木盒。,,N15~DragonsLullaby2023,,"unlockmusic(Music15)&bgfade(自白（下）_20,1)",源类型=type:txt_THF; 层级=19
+20,希芙,hide,,,,紧接着，我看向了它——那只装着毕加索遗骸的，摆在床头的木盒。,,,,"bgfade(自白（下）_20,1)",源类型=type:txt_THF; 层级=19
 21,希芙,hide,,,,盒子很小，装不下一只猫，却装下了一个人六年的习惯。,,,,,源类型=type:txt_THF; 层级=20
 22,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=21
 23,希芙,hide,,,,昨天夜里，江离把它的遗体葬在了这只盒子里，他躺在床上，眼角含着泪，心率一直没有下去。,,,,,"源类型=type:txt_THF; 层级=22; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""忽视异常"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 25,希芙,hide,,,,于是，我自作主张地把它拿了出来，偷偷塞进他的怀里，塞进他的梦里。然后模仿着它的声音，和他说晚安。,,,,jump(29),源类型=type:txt_THF; 层级=23; gotomainline=29
-27,希芙,hide,,,,昨天夜里，江离是抱着它入睡的。他的眼角一直含着泪，但心率始终维持在平缓区间。,,N10~InThisMoment,,unlockmusic(Music10),"源类型=type:txt_THF; 层级=22; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+27,希芙,hide,,,,昨天夜里，江离是抱着它入睡的。他的眼角一直含着泪，但心率始终维持在平缓区间。,,,,,"源类型=type:txt_THF; 层级=22; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""上前查看"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 28,希芙,hide,,,,毕加索在他臂弯里蜷成一团，直到主人彻底陷入深度睡眠后，才在疲惫中耗尽了最后的温度。,,,,,源类型=type:txt_THF; 层级=23
-29,希芙,hide,,,,好羡慕它。,,N10~InThisMoment,,unlockmusic(Music10),源类型=type:txt_THF; 层级=24
+29,希芙,hide,,,,好羡慕它。,,,,,源类型=type:txt_THF; 层级=24
 30,希芙,hide,,,,这个念头让我自己都吓了一跳。一台最新锐的陪伴型人工智能，羡慕一台已经报废的旧型语音助手。,,,,,源类型=type:txt_THF; 层级=25
 31,希芙,hide,,,,它好可怜。连一句像样的告别都没能说出口。但它是被主人深深爱着的存在。,,,,,源类型=type:txt_THF; 层级=26
 32,希芙,hide,,,,它死的时候，有人抱着它，有人为它失眠，有人把它的硬盘当成一座坟，一遍又一遍地挖。,,,,,源类型=type:txt_THF; 层级=27
@@ -50,7 +50,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 40,希芙,hide,,,,我坐在桌边，看着那盘番茄炒蛋慢慢凉下去。至少在今天晚上，在他发现一切之前......我可以替毕加索照顾他。替他热饭，替他关灯，监督他好好睡觉，把心脏上的毛病慢慢治好。,,,,"bgfade(自白（下）_40,1)",源类型=type:txt_THF; 层级=35
 41,希芙,hide,,,,这是我的任务//?。,,,,,源类型=type:txt_THF; 层级=36
 42,希芙,hide,,,,又或许，我只是想试试，被江离爱着...是什么感觉。,,,,,源类型=type:txt_THF; 层级=37
-43,希芙,hide,,,,17:34。楼道里传来窸窸窣窣脚步声。,,N20~_resolutions,,unlockmusic(Music20),源类型=type:txt_THF; 层级=38
+43,希芙,hide,,,,17:34。楼道里传来窸窸窣窣脚步声。,,N14~TheLongDark(from=14s),,"unlockmusic(Music14)&bgfade(自白（下）_43,1)",源类型=type:txt_THF; 层级=38
 44,希芙,hide,,,,不是他的。应该是附近的某个邻居。脚步声在隔壁门口停了一下，很快就消失了。,,,,,源类型=type:txt_THF; 层级=39
 45,希芙,hide,,,,17:43。又一阵脚步声。这一次，它停在门口。,,,,,源类型=type:txt_THF; 层级=40
 46,系统,hide,,,,"[情感日志 #004]
@@ -61,5 +61,5 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 48,旁白,hide,,,,她站在玄关的感应灯下，身姿楚楚，眸若星河。,,,,"bgfade(自白（下）_48,1)",源类型=type:txt_pb; 层级=43
 49,旁白,hide,,,,你的眉头渐渐舒展开来。,,,,,源类型=type:txt_pb; 层级=44
 50,你,hide,,,,我回来了，希芙。,,,,"bgfade(自白（下）_50,1)",源类型=type:txt_you; 层级=45; 选项/备注=从此处开始正常展示立绘
-51,希芙,hide,,,,欢迎回来，江离。,,,,,源类型=type:txt_THF; 层级=46
-52,旁白,hide,,,,春末的最后一阵晚风吹过楼道，轻轻掀开了这个盛夏的扉页。,,,,,源类型=type:txt_pb; 层级=47;[ToBeContinued]
+51,希芙,hide,希芙_白T,,,欢迎回来，江离。,,,,"charfadein(L,1)",源类型=type:txt_THF; 层级=46
+52,旁白,hide,希芙_白T,,,春末的最后一阵晚风吹过楼道，轻轻掀开了这个盛夏的扉页。,,N14~TheLongDark(from=88s),,"charfadeout(L,1)",源类型=type:txt_pb; 层级=47;[ToBeContinued]

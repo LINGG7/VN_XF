@@ -1,6 +1,6 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,,,N1~IceCream,false,unlockmusic(Music1),源类型=type:exeBC; 层级=0
-26,你,hide,,,,当然。,,N16~月蝕,,unlockmusic(Music16),源类型=type:txt_you; 层级=1
+1,旁白,hide,,,,,,N21~starfield_romance1,false,unlockmusic(Music21),源类型=type:exeBC; 层级=0
+26,你,hide,,,,当然。,,N21~starfield_romance1,,unlockmusic(Music21),源类型=type:txt_you; 层级=1
 2,旁白,hide,,,,你点了点头，闲不出第三条胳膊的上肢堪堪空出一条手肘，在金属门的冷硬表面上轻轻一抵，这才有些费劲地把这扇年久失修的老式电子门顶开一道可供两人通过的缝隙。,,,,"bgfade(聚餐后续3_2,1)",源类型=type:txt_pb; 层级=2
 3,苏晚晴,hide,,,,门真该换了，至少应该有个智能感应的自动开合装置。,,,,,源类型=type:txt_SWQ; 层级=3
 4,旁白,hide,,,,她抵着门缝蛄蛹了几下，自己苗条的身材通过得容易，后面的垃圾袋却是险些夹至爆浆。,,,,,源类型=type:txt_pb; 层级=4
@@ -8,7 +8,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 91,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=6
 6,旁白,hide,,,,话音刚落，头顶的声控灯就十分配合地灭掉一盏，剩下一盏在你们走到第三层时才迟迟亮起，把两个人的影子重叠在身后的墙面上。,,,,"bgfade(聚餐后续3_6,1)",源类型=type:txt_pb; 层级=7
 7,旁白,hide,,,,来到二楼拐角处，走在前面的苏晚晴忽然放慢了脚步。你以为是她累了，可提绳传来的力道却分明稳得可怕。,,,,,源类型=type:txt_pb; 层级=8
-8,苏晚晴,hide,,,,对了，江离。,,N5~Undertow,,unlockmusic(Music5),源类型=type:txt_SWQ; 层级=9
+8,苏晚晴,hide,,,,对了，江离。,,,,,源类型=type:txt_SWQ; 层级=9
 9,旁白,hide,,,,她很少连名带姓地叫你。平时都是“江离同学”，带着一点刻意拿捏好的距离。,,,,,源类型=type:txt_pb; 层级=10
 10,苏晚晴,hide,,,,昨晚上......发生了什么吗？,,,,,源类型=type:txt_SWQ; 层级=11
 11,旁白,hide,,,,楼道里很安静。你能听见楼下有人在收晾在外面的被子，竹竿碰到防盗网，一声一声。但这些声音和你此刻怦然加速的心跳比起来，远得像是隔着层水幕。,,,,,源类型=type:txt_pb; 层级=12
@@ -19,7 +19,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 16,旁白,hide,,,,你要告诉她吗？,,,,,源类型=type:txt_pb; 层级=17
 17,旁白,hide,,,,,,,,choice(告诉她毕加索的事|jump(18))&choice(隐瞒原因|jump(19)),源类型=type:selectBC; 层级=18; keeptext=16
 18,旁白,hide,,,,,,,,jump(20),源类型=type:txt_pb; 层级=19; tag=告诉她毕加索的事
-20,你,hide,,,,毕加索......走了。,,N16~月蝕,,unlockmusic(Music16),源类型=type:txt_you; 层级=20
+20,你,hide,,,,毕加索......走了。,,,,,源类型=type:txt_you; 层级=20
 21,旁白,hide,,,,你注意到自己的声音很轻，像是怕吵醒这个残酷的事实。,,,,,源类型=type:txt_pb; 层级=21
 22,苏晚晴,hide,,,,......毕加索？,,,,,源类型=type:txt_SWQ; 层级=22
 23,你,hide,,,,家里那个智能助手，白色的。养了六年，昨晚......没电了，头顶的灯再也没亮起来。,,,,,源类型=type:txt_you; 层级=23
@@ -31,7 +31,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 31,苏晚晴,hide,苏晚晴_0,,,奶奶走的时候，我也觉得家里突然空了一块。明明她东西都摆在原位，可就是有一块地方，怎么放都不对。,,,,"charfadein(L,1)",源类型=type:txt_SWQ; 层级=29
 97,旁白,hide,苏晚晴_0,,,,,,,,源类型=type:exeBC; 层级=30
 32,旁白,hide,苏晚晴_0,,,她抬了抬那只握着提绳的手，似乎下意识地想拍拍你的肩，但最后也只是替你把垃圾袋的提手往上抬了抬，免得那份包袱把你勒得太深。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=31
-33,你,hide,,,,我以为学姐你一向不喜欢人工智能。,,N16~月蝕,,unlockmusic(Music16),源类型=type:txt_you; 层级=32
+33,你,hide,,,,我以为学姐你一向不喜欢人工智能。,,,,,源类型=type:txt_you; 层级=32
 34,苏晚晴,hide,苏晚晴_0,,,或许吧，但倘若相处了六年都还没有一点感情的话，到底谁才是那台真正的机器呢？,,,,"charfadein(L,1)",源类型=type:txt_SWQ; 层级=33
 35,旁白,hide,苏晚晴_0,,,她的声音在昏暗的楼道里轻得像一片飘落的花瓣，却精准地落在你心口最柔软的位置，在上面漾开一圈温软的涟漪。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=34
 36,旁白,hide,,,,会痛，会难过，恰恰证明你还被切切实实地困在这些不讲道理的情绪里，还没有被异化成一台只按逻辑运行的冰冷机器。,,,,,源类型=type:txt_pb; 层级=35
@@ -47,7 +47,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 104,苏晚晴,hide,,,,不足挂齿。,,,,"loadScript(对峙, 1)",源类型=type:txt_SWQ; 层级=42; gotomainline=对峙_1
 98,旁白,hide,苏晚晴_0,,,她抬起一只抱着文件袋的手，下意识地想拍拍你的肩，但动作到了一半又无奈地收了回去，最终只是虚虚地落回文件袋的边缘，轻轻蹭过那半张露在外面的，无人观赏的蝴蝶兰花瓣。,,,,"charfadeout(L,1)&jump(33)","源类型=type:txt_pb; 层级=31; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""拒绝邀请"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=33"
 19,旁白,hide,,,,,,,,jump(55),源类型=type:txt_pb; 层级=19; tag=隐瞒原因
-55,你,hide,,,,没什么。只是上课时被老师点了，所以不敢看手机。,,N5~Undertow,,unlockmusic(Music5),源类型=type:txt_you; 层级=20
+55,你,hide,,,,没什么。只是上课时被老师点了，所以不敢看手机。,,,,,源类型=type:txt_you; 层级=20
 56,旁白,hide,,,,你说完就有点后悔。这个借口听上去过于顺口，而且漏洞百出。,,,,,源类型=type:txt_pb; 层级=21
 57,旁白,hide,,,,她看了你两秒，并没有拆穿。,,,,,源类型=type:txt_pb; 层级=22
 58,苏晚晴,hide,,,,好。,,,,,源类型=type:txt_SWQ; 层级=23
@@ -60,7 +60,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 64,旁白,hide,,,,感觉到你略显紧绷的力道，她没有再继续追问，而是变魔术似的，话锋一转。,,,,,源类型=type:txt_pb; 层级=30
 71,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=31
 65,苏晚晴,hide,,,,明天去游乐园，就算什么项目也不玩，坐在长椅上发一下午呆也行。就当给自己放个假。,,,,,"源类型=type:txt_SWQ; 层级=32; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-66,你,hide,,,,那问卷的事情呢？,,N5~Undertow,,unlockmusic(Music5),源类型=type:txt_you; 层级=33
+66,你,hide,,,,那问卷的事情呢？,,,,,源类型=type:txt_you; 层级=33
 67,苏晚晴,hide,,,,交给更有时间和精力的人去处理就好，比如某位刚完成新作的，高年级艺术生。,,,,,源类型=type:txt_SWQ; 层级=34
 68,旁白,hide,,,,转角处的声控灯在头顶亮了一下，把她眼底的笑意涂抹地格外明朗。,,,,"bgfade(聚餐后续3_68,1)",源类型=type:txt_pb; 层级=35
 107,旁白,hide,,,,知性与热诚以一种近乎完美的比例在她身上调和在一起，那份成熟可靠的女性魅力仿佛随时可以接住你的一切情绪。,,,,,源类型=type:txt_pb; 层级=36
@@ -80,7 +80,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 100,你,hide,苏晚晴_0,,,嗯，一言为定。,,,,"charfadeout(L,1)&loadScript(对峙, 1)",源类型=type:txt_you; 层级=39; gotomainline=对峙_1
 76,旁白,hide,,,,,,,,jump(80),源类型=type:txt_pb; 层级=35; 选项/备注=此处选择或将导致感情线断裂，请谨慎选择; tag=拒绝邀请
 80,你,hide,,,,抱歉，最近可能抽不出时间。周末还有些事情需要处理。,,,,,源类型=type:txt_you; 层级=36
-81,苏晚晴,hide,苏晚晴_0,,,学业上的事？,,N5~Undertow,,"unlockmusic(Music5)&charfadein(L,1)",源类型=type:txt_SWQ; 层级=37
+81,苏晚晴,hide,苏晚晴_0,,,学业上的事？,,,,"charfadein(L,1)",源类型=type:txt_SWQ; 层级=37
 82,你,hide,苏晚晴_0,,,一部分，还有近期一些的遭遇。总之，比较复杂。,,,,"charfadeout(L,1)",源类型=type:txt_you; 层级=38
 83,苏晚晴,hide,苏晚晴_0,,,......,,,,"charfadein(L,1)",源类型=type:txt_SWQ; 层级=39
 84,旁白,hide,苏晚晴_0,,,苏晚晴没有回头，用亭亭玉立的背影遮住了脸颊上一闪而过的失落，只余听不出情绪的清冷尾音顺着迎面而来的风钻入你的耳朵。,,,,"charfadeout(L,1)",源类型=type:txt_pb; 层级=40
@@ -95,7 +95,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 95,苏晚晴,hide,,,,昨晚上......发生了什么吗？,,,,,源类型=type:txt_SWQ; 层级=10
 96,旁白,hide,,,,楼道里很安静。你能听见楼下有人在收晾在外面的被子，竹竿碰到防盗网，一声一声。但这些声音和你此刻怦然加速的心跳比起来，远得像是隔着层水幕。,,,,jump(13),源类型=type:txt_pb; 层级=11; gotomainline=13
 27,你,hide,,,,抱歉，最近可能抽不出时间。周末还有些事情需要处理。,,,,jump(81),源类型=type:txt_you; 层级=1; gotomainline=81
-116,旁白,hide,,,,你点了点头，闲不出第三条胳膊的上肢堪堪空出一条手肘，在金属门的冷硬表面上轻轻一抵，这才有些费劲地把这扇年久失修的老式电子门顶开一道可供两人通过的缝隙。,,,,"bgfade(聚餐后续3_116,1)",源类型=type:txt_pb; 层级=1
+116,旁白,hide,,,,你点了点头，闲不出第三条胳膊的上肢堪堪空出一条手肘，在金属门的冷硬表面上轻轻一抵，这才有些费劲地把这扇年久失修的老式电子门顶开一道可供两人通过的缝隙。,,N21~starfield_romance1,,"unlockmusic(Music21)&bgfade(聚餐后续3_116,1)",源类型=type:txt_pb; 层级=1
 117,苏晚晴,hide,,,,门真该换了，至少应该有个智能感应的自动开合装置。,,,,,源类型=type:txt_SWQ; 层级=2
 118,旁白,hide,,,,她抵着门缝蛄蛹了几下，自己苗条的身材通过得容易，你手里的垃圾袋却是险些夹至爆浆。,,,,,源类型=type:txt_pb; 层级=3
-119,你,hide,,,,据说这扇门自建校以来就已经在这里了，但维护得一直不好。谁知道他们把从社团那儿省下的经费挪用去了哪里呢？ ,,stop,,jump(91),源类型=type:txt_you; 层级=4; gotomainline=91
+119,你,hide,,,,据说这扇门自建校以来就已经在这里了，但维护得一直不好。谁知道他们把从社团那儿省下的经费挪用去了哪里呢？ ,,,,jump(91),源类型=type:txt_you; 层级=4; gotomainline=91

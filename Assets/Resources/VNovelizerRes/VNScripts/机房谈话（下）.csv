@@ -15,9 +15,9 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 15,你,hide,,,,？！,,,,,源类型=type:txt_you; 层级=9
 16,旁白,hide,,,,你的脑海中一刹间至少蹦出了七八种不好的猜测，其中三条和毕加索背后的“micro intelligence”公司有关，剩下的担忧则主要来自于制造希芙的那家名字古怪的研究所。,,,,,源类型=type:txt_pb; 层级=10
 17,旁白,hide,,,,无论被前者发现自己试图拷贝公司的模型数据，还是被后者追踪到希芙的位置，其背后牵涉的巨大后果，都绝不是你这个无权无势的普通学生能承受的住的。,,,,,源类型=type:txt_pb; 层级=11
-18,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=12
+18,旁白,hide,,,,,,N24~8bit Bossa,,unlockmusic(Music24),源类型=type:exeBC; 层级=12
 19,芬德,hide,,,,噗哈哈哈，瞧你抖的那怂样。是不是以为上课干别的事儿被教导处的老师发现了？,,,,,"源类型=type:txt_FD; 层级=13; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""绝不接受"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-21,旁白,hide,,,,它似乎对自己制造的惊吓效果颇为满意，翅膀扑腾着在你肩头转了半圈。肩侧的空间显然不足以支撑它完成这个高难度动作，于是转到60度便顺势跳到了电脑桌的边缘。,,N6~signaltonoise,,unlockmusic(Music6),源类型=type:txt_pb; 层级=14
+21,旁白,hide,,,,它似乎对自己制造的惊吓效果颇为满意，翅膀扑腾着在你肩头转了半圈。肩侧的空间显然不足以支撑它完成这个高难度动作，于是转到60度便顺势跳到了电脑桌的边缘。,,,,,源类型=type:txt_pb; 层级=14
 22,旁白,hide,,,,你低头瞥了眼这只没点正形的机械鹦鹉，这才看清它翅羽边缘沾着的一点机油的痕迹。,,,,,源类型=type:txt_pb; 层级=15
 23,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=16
 24,旁白,hide,,,,不只是翅膀，背部、关节处甚至是靠近内存芯片的头部都分部着大大小小的刮痕和缺口，损坏严重的部分甚至能看到裸露的电路元件与飞散的金属线头，让你不禁怀疑起它昨晚缺席的真正理由。,,,,"bgfade(机房谈话（下）_24,1)&jump(26)","源类型=type:txt_pb; 层级=17; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=26"
@@ -28,7 +28,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 31,芬德,hide,,,,嗨，当然是水平姿势控制仪出了问题，飞的时候坠机了呗。也许下次应该让云峰兄给我整点黄色染料涂在爪子和背上，这样就能cos牢大致敬“曼巴out”了。,,,,,源类型=type:txt_FD; 层级=21
 32,你,hide,,,,你是说限高50米的学校里，就你这个重量能把自己跌得青一块紫一块的？我虽然不是机械专业的，但好歹也算天天和机器人打交道。要是下次撒这种谎，建议还是拿去考考那些刚入学的新生吧。,,,,,源类型=type:txt_you; 层级=22
 33,旁白,hide,,,,芬德的金属喙子几不可察地顿了顿，它的头微微侧过去，视线落在机房窗外那片被正午阳光照得发白的梧桐树上，像是在细数着上面的叶片数量。,,,,,源类型=type:txt_pb; 层级=23
-34,你,hide,,,,被人打了？,,,,,源类型=type:txt_you; 层级=24
+34,你,hide,,,,被人打了？,,N15~DragonsLullaby2023,,unlockmusic(Music15),源类型=type:txt_you; 层级=24
 35,旁白,hide,,,,芬德没有吭声，只是用喙尖一下下啄着桌沿的橡胶包边。,,,,,源类型=type:txt_pb; 层级=25
 36,你,hide,,,,我好歹也算是你的1/6个设计师，除了喂了些网络烂梗外，多多少少还是参与过你的人格搭建的。尤其是那些喜欢“一个人憋着所有事情”的部分。,,,,,源类型=type:txt_you; 层级=26
 37,旁白,hide,,,,就和它的模型训练师本人一样。,,,,,源类型=type:txt_pb; 层级=27
@@ -37,7 +37,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 40,旁白,hide,,,,你俯身凑近了些，指尖轻轻拨开它翅膀下那块沾着机油的合金羽毛，露出大片挂着修复凝胶的灰黑色骨架。,,,,,源类型=type:txt_pb; 层级=30
 41,旁白,hide,,,,修理的水平介于你和赵英杰之间，而且略显仓促，看起来应该是唐云峰的手笔。,,,,,源类型=type:txt_pb; 层级=31
 42,你,hide,,,,谁啊，下手真狠。连锐器都用上了，多大的仇啊。,,,,,源类型=type:txt_you; 层级=32
-43,芬德,hide,,,,这个也没有办法嘛，毕竟是我抢走了人家的工作。原本前段时间社团里是有几个学弟在搞大创项目的。但云峰兄看了他们的方案后，觉得实在上不了台面，又不好明说，就转头把活儿塞给了我。,,N6~signaltonoise,,unlockmusic(Music6),源类型=type:txt_FD; 层级=33
+43,芬德,hide,,,,这个也没有办法嘛，毕竟是我抢走了人家的工作。原本前段时间社团里是有几个学弟在搞大创项目的。但云峰兄看了他们的方案后，觉得实在上不了台面，又不好明说，就转头把活儿塞给了我。,,,,,源类型=type:txt_FD; 层级=33
 44,芬德,hide,,,,我这儿也算赶鸭子上架，想着帮咱们社团多赚了笔竞赛经费。谁知那几位做方案的小伙子觉得自己的心血被辜负，想去找云峰理论。,,,,,源类型=type:txt_FD; 层级=34
 45,芬德,hide,,,,当时他人不在，只留了我一个看门。他们在实验室里等了快一上午，一问方案是我写的，心里那股火便顺理成章地撒到我身上了。,,,,,源类型=type:txt_FD; 层级=35
 46,你,hide,,,,没有飞起来躲一下吗？,,,,,源类型=type:txt_you; 层级=36
@@ -52,7 +52,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 80,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=45
 56,芬德,hide,,,,我......我想我会好起来的，先把伤势治好，再慢慢找到自己在社团中的位置，大伙一路上不都是这么过来的吗？,,,,"bgfade(机房谈话（下）_56,1)",源类型=type:txt_FD; 层级=46; 选项/备注=立绘图改为芬德强颜欢笑的表情，眨着眼张开嘴
 57,你,hide,,,,嗯......会好起来的。以后要是有人再欺负你，你可以随时给我说，我帮你想办法收拾他们。,,,,,源类型=type:txt_you; 层级=47
-65,芬德,hide,,,,诶？那我可有话说了，事实上我刚被人欺负过，就因为你小子不回消息。,,,,jump(79),源类型=type:txt_FD; 层级=48; gotomainline=79
+65,芬德,hide,,,,诶？那我可有话说了，事实上我刚被人欺负过，就因为你小子不回消息。,,N24~8bit Bossa,,unlockmusic(Music24)&jump(79),源类型=type:txt_FD; 层级=48; gotomainline=79
 81,芬德,hide,,,,我......我想我会好起来的，先把伤势治好，再慢慢找到自己在社团中的位置，大伙一路上不都是这么过来的吗？,,,,"loadScript(天台聚餐（上）, 50)","源类型=type:txt_FD; 层级=46; 选项/备注=立绘图改为芬德强颜欢笑的表情，眨着眼张开嘴。只是背景改为楼顶天台的门口。一束阳光从门缝渗了进来。增加画面的氛围感; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""直问原因"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}; gotomainline=天台聚餐（上）)_50"
 28,旁白,hide,,,,,,,,jump(29),源类型=type:txt_pb; 层级=19; tag=直问原因
 29,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=20

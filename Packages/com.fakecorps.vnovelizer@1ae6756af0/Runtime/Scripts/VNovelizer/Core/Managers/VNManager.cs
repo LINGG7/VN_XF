@@ -24,6 +24,7 @@ public partial class VNManager : BaseManager<VNManager>
     // === 核心数据 ===
     public List<StoryLine> StoryLines { get; private set; } = new List<StoryLine>();
     public Dictionary<string, int> LineIDIndexMap { get; private set; } = new Dictionary<string, int>();
+    private StoryBranchSequence branchSequence = new StoryBranchSequence(0, _ => null);
 
     // 当前行索引
     public int CurrentLineIndex { get; set; } = -1;
@@ -185,6 +186,28 @@ public partial class VNManager : BaseManager<VNManager>
 
         // 【新增】显示加载进度面板
         ShowLoadingPanelAndStartGame();
+    }
+
+    public void StopStoryEditorPreview()
+    {
+        if (ScriptParser.PreviewSource == null) return;
+
+        StopCurrentFlowForEndingChoice();
+        MonoManager.GetInstance().StopAllCoroutines();
+        LoadingProgressManager progress = LoadingProgressManager.GetInstance();
+        progress.OnAllTasksCompleted -= OnGameLoadingCompleted;
+        progress.ClearAllTasks(false);
+        UIManager.GetInstance().HidePanel("LoadingProgressPanel");
+        EventCenter.GetInstance().RemoveEventListener(VNGameEvents.TypingFinished, OnTypingFinished);
+        ResetReplayState();
+        ClearHistoryLog();
+        ClearRecordedScriptTags();
+        SetScriptData(new List<StoryLine>(), new Dictionary<string, int>(), null);
+        pendingScriptName = null;
+        pendingLineID = null;
+        onGameStartedCallback = null;
+        ScriptParser.PreviewSource = null;
+        GlobalDataManager.GetInstance().EndPreviewSession();
     }
 
     /// <summary>
@@ -548,7 +571,7 @@ public partial class VNManager : BaseManager<VNManager>
         bool encounteredChoice = false;
 
         // 模拟运行
-        for (int i = 0; i < targetIndex; i++)
+        for (int i = 0; i < targetIndex;)
         {
             if (i >= StoryLines.Count) break;
             StoryLine line = StoryLines[i];
@@ -615,20 +638,11 @@ public partial class VNManager : BaseManager<VNManager>
 
             if (IsHiddenBranchControlLine(line) && TryGetLineLevel(line, out int hiddenLevel))
             {
-                int hiddenTargetIndex = FindMatchedChildBranchIndex(i, hiddenLevel);
-                if (hiddenTargetIndex < 0)
-                    hiddenTargetIndex = FindNextSameLevelIndex(i, hiddenLevel);
-                if (hiddenTargetIndex < 0 && !HasChildBranchConditions(i, hiddenLevel))
-                    hiddenTargetIndex = FindFirstChildLevelIndex(i, hiddenLevel);
-
-                if (hiddenTargetIndex < 0)
-                    break;
-
+                int hiddenTargetIndex = ResolveConditionTarget(i, hiddenLevel);
                 Debug.Log($"[VNManager][NoteBranch][FastForward] Hidden line ID={line.ID}, index={i}, level={hiddenLevel}, tags=[{GetRecordedScriptTagsForDebug()}], resolvedIndex={hiddenTargetIndex}, resolvedID={(hiddenTargetIndex >= 0 && hiddenTargetIndex < StoryLines.Count ? StoryLines[hiddenTargetIndex].ID : "")}");
-                i = hiddenTargetIndex - 1;
-                continue;
+                i = hiddenTargetIndex;
             }
-
+            else i = branchSequence.After(i);
         }
 
         // 预演结束，应用 BGM 和 特效（只有完全快进到目标行时才应用）
@@ -772,6 +786,7 @@ public partial class VNManager : BaseManager<VNManager>
     {
         unchecked { scriptLoadVersion++; }
         this.StoryLines = lines;
+        branchSequence = new StoryBranchSequence(lines.Count, index => lines[index].Note);
         this.LineIDIndexMap = idMap;
         this.CurrentLineIndex = 0;
         this.lastLine = null;
@@ -1245,7 +1260,7 @@ public partial class VNManager : BaseManager<VNManager>
         if (!TryConsumeStaminaForCurrentLine())
             return;
 
-        CurrentLineIndex++;
+        CurrentLineIndex = branchSequence.After(CurrentLineIndex);
 
         if (skipAnimations)
         {
@@ -1622,11 +1637,11 @@ public partial class VNManager : BaseManager<VNManager>
         {
             if (currentLine.BGM == "stop") { MusicManager.GetInstance().StopBGM(); currentBGM = ""; }
             else if (currentLine.BGM == "pause") MusicManager.GetInstance().PauseBGM();
-            else if (currentLine.BGM == "resume") MusicManager.GetInstance().PlayBGM(currentBGM);
+            else if (currentLine.BGM == "resume") MusicManager.GetInstance().ResumeBGM(currentBGM);
             else
             {
                 // 【修复】如果新 BGM 和当前 BGM 相同，跳过播放，避免重复播放导致不连贯
-                if (currentLine.BGM != currentBGM)
+                if (currentLine.BGM != currentBGM || MusicManager.HasPlaybackOptions(currentLine.BGM))
                 {
                     MusicManager.GetInstance().PlayBGM(currentLine.BGM);
                     currentBGM = currentLine.BGM;
@@ -1683,7 +1698,7 @@ public partial class VNManager : BaseManager<VNManager>
         string finalText = dialogueLine.Text;
 
         // 启用本地化：每行独立解析，不在行与行之间继承译文（空/缺失则按配置回退 CSV）
-        if (VNLocalizationService.IsEnabled())
+        if (ScriptParser.PreviewSource == null && VNLocalizationService.IsEnabled())
         {
             bool fallbackToCsv = VNProjectConfig.Instance != null && VNProjectConfig.Instance.FallbackToCsvWhenMissing;
 
@@ -1804,32 +1819,35 @@ public partial class VNManager : BaseManager<VNManager>
 #endif
         if (!TryGetLineLevel(line, out int parentLevel))
         {
-            CurrentLineIndex++;
+            CurrentLineIndex = branchSequence.After(CurrentLineIndex);
             return true;
         }
-        int targetIndex = FindMatchedChildBranchIndex(CurrentLineIndex, parentLevel);
-        if (targetIndex < 0)
-            targetIndex = FindNextSameLevelIndex(CurrentLineIndex, parentLevel);
-        if (targetIndex < 0 && !HasChildBranchConditions(CurrentLineIndex, parentLevel))
-            targetIndex = FindFirstChildLevelIndex(CurrentLineIndex, parentLevel);
-        CurrentLineIndex = targetIndex < 0 ? StoryLines.Count : targetIndex;
+        CurrentLineIndex = ResolveConditionTarget(CurrentLineIndex, parentLevel);
         return true;
     }
-    private bool IsHiddenBranchControlLine(StoryLine line)
-    {
-        if (line == null)
-            return false;
 
-        string sourceType = GetNoteValue(line.Note, "\u6e90\u7c7b\u578b");
-        return string.Equals(sourceType, "type:exeBC", System.StringComparison.OrdinalIgnoreCase) ||
-               (!string.IsNullOrEmpty(line.Note) &&
-                line.Note.IndexOf("type:exeBC", System.StringComparison.OrdinalIgnoreCase) >= 0);
+    private int ResolveConditionTarget(int index, int parentLevel)
+    {
+        int target = FindMatchedChildBranchIndex(index, parentLevel);
+        if (target >= 0) return target;
+
+        int continuation = branchSequence.AfterCondition(index);
+        if (continuation < StoryLines.Count) return continuation;
+        if (!HasChildBranchConditions(index, parentLevel))
+        {
+            int first = FindFirstChildLevelIndex(index, parentLevel);
+            if (first >= 0) return first;
+        }
+        return continuation;
     }
+
+    private bool IsHiddenBranchControlLine(StoryLine line) => StoryBranchSequence.IsCondition(line?.Note);
 
     private int FindMatchedChildBranchIndex(int parentIndex, int parentLevel)
     {
         int childLevel = parentLevel + 1;
         int fallbackCandidateIndex = -1;
+        int defaultCandidateIndex = -1;
         StoryLine parentLine = parentIndex >= 0 && parentIndex < StoryLines.Count ? StoryLines[parentIndex] : null;
         Debug.Log($"[VNManager][NoteBranch] Match start parentID={parentLine?.ID}, parentIndex={parentIndex}, parentLevel={parentLevel}, childLevel={childLevel}, tags=[{GetRecordedScriptTagsForDebug()}]");
 
@@ -1844,6 +1862,12 @@ public partial class VNManager : BaseManager<VNManager>
 
             if (level != childLevel)
                 continue;
+
+            if (string.Equals(GetNoteValue(candidate.Note, "branchDefault"), "true", System.StringComparison.OrdinalIgnoreCase))
+            {
+                if (defaultCandidateIndex < 0) defaultCandidateIndex = i;
+                continue;
+            }
 
             if (TryEvaluateWhereList(candidate.Note, out bool isMatch, out string conditionSummary))
             {
@@ -1891,6 +1915,12 @@ public partial class VNManager : BaseManager<VNManager>
                 Debug.Log($"[VNManager][NoteBranch] Matched legacy candidate ID={candidate.ID} by tag={normalizedConditionTag}");
                 return i;
             }
+        }
+
+        if (defaultCandidateIndex >= 0)
+        {
+            VNDebug.LogVerbose($"[VNManager][NoteBranch] Using explicit default ID={StoryLines[defaultCandidateIndex]?.ID}.");
+            return defaultCandidateIndex;
         }
 
         if (fallbackCandidateIndex >= 0)
@@ -1943,23 +1973,6 @@ public partial class VNManager : BaseManager<VNManager>
 
             if (level == childLevel)
                 return i;
-        }
-
-        return -1;
-    }
-
-    private int FindNextSameLevelIndex(int currentIndex, int level)
-    {
-        for (int i = currentIndex + 1; i < StoryLines.Count; i++)
-        {
-            if (!TryGetLineLevel(StoryLines[i], out int candidateLevel))
-                continue;
-
-            if (candidateLevel == level)
-                return i;
-
-            if (candidateLevel < level)
-                break;
         }
 
         return -1;
@@ -2228,22 +2241,7 @@ public partial class VNManager : BaseManager<VNManager>
         return tag;
     }
 
-    private bool TryGetLineLevel(StoryLine line, out int level)
-    {
-        level = 0;
-        if (line == null)
-            return false;
-
-        string value = GetNoteValue(line.Note, "\u5c42\u7ea7");
-        if (int.TryParse(value, out level))
-            return true;
-
-        if (string.IsNullOrEmpty(line.Note))
-            return false;
-
-        Match match = Regex.Match(line.Note, @"(?:\u5c42\u7ea7|灞傜骇)\s*=\s*(\d+)");
-        return match.Success && int.TryParse(match.Groups[1].Value, out level);
-    }
+    private bool TryGetLineLevel(StoryLine line, out int level) => StoryBranchSequence.TryGetLevel(line?.Note, out level);
 
     private string GetNoteValue(string note, string key)
     {
@@ -2453,6 +2451,7 @@ public partial class VNManager : BaseManager<VNManager>
 
     public void SaveGame(int slotIndex)
     {
+        if (ScriptParser.PreviewSource != null) return;
         string screenshotPath = SaveManager.GetInstance().SaveCachedScreenshot(slotIndex);
         SaveData saveData = BuildSaveData(slotIndex, screenshotPath);
         SaveManager.GetInstance().SaveGame(slotIndex, saveData);
@@ -2741,17 +2740,20 @@ public partial class VNManager : BaseManager<VNManager>
 
     private bool CanAutoSave()
     {
-        return !string.IsNullOrEmpty(currentScriptName) && lastLine != null;
+        return ScriptParser.PreviewSource == null && !string.IsNullOrEmpty(currentScriptName) && lastLine != null;
     }
 
     private string GetCurrentBGMForSave()
     {
+        MusicManager musicManager = MusicManager.GetInstance();
+        if (musicManager.HasBgmRangeFinished) return "";
+
         if (!string.IsNullOrEmpty(currentBGM))
         {
             return currentBGM;
         }
 
-        string playingBGM = MusicManager.GetInstance().GetCurrentBGMName();
+        string playingBGM = musicManager.GetCurrentBGMName();
         return string.IsNullOrEmpty(playingBGM) ? "" : playingBGM;
     }
 
@@ -3463,7 +3465,7 @@ public partial class VNManager : BaseManager<VNManager>
         // 第二步：等待AutoSpeed时间后进入下一行
         yield return new WaitForSeconds(delay);
 
-        VNDebug.LogVerbose($"[VNManager] 自动播放进入下一行 (行索引: {CurrentLineIndex + 1})");
+        VNDebug.LogVerbose($"[VNManager] 自动播放进入下一行 (行索引: {branchSequence.After(CurrentLineIndex)})");
         _autoPlayCoroutine = null;
         AdvanceToNextLine(false);
     }

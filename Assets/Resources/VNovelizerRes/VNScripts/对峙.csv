@@ -1,12 +1,12 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,一楼门口，垃圾站的味道混着食堂午饭的油烟飘过来。你把袋子丢进桶里，回头时，苏晚晴正站在路灯底下等你。,,N1~IceCream,false,"unlockmusic(Music1)&bgfade(对峙_1,1)",源类型=type:txt_pb; 层级=0
+1,旁白,hide,,,,一楼门口，垃圾站的味道混着食堂午饭的油烟飘过来。你把袋子丢进桶里，回头时，苏晚晴正站在路灯底下等你。,,N4~AtTheEndOfAllThings,false,"unlockmusic(Music4)&bgfade(对峙_1,1)",源类型=type:txt_pb; 层级=0
 2,旁白,hide,,,,保温桶在她手里晃了晃，里面的水分早已沥干。,,,,,源类型=type:txt_pb; 层级=1
 3,苏晚晴,hide,,,,走吧，先把桶放回活动室。,,,,,源类型=type:txt_SWQ; 层级=2
 4,旁白,hide,,,,树德楼二层的灯只开了一半。活动室里空无一人，椅子歪歪扭扭地围着长桌和工作台，墙上“创新、自由、自主、互助”的标语在暗处褪成模糊的浅灰色轮廓。,,,,"bgfade(对峙_4,1)",源类型=type:txt_pb; 层级=3
 5,旁白,hide,,,,苏晚晴把保温桶放在社长办公桌的桌角，顺手把几把椅子推回原位。她的动作很自然，像做过很多次。,,,,,源类型=type:txt_pb; 层级=4
-8,旁白,hide,,,,,,N5~Undertow,,unlockmusic(Music5),源类型=type:exeBC; 层级=5
+8,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=5
 6,苏晚晴,hide,苏晚晴_0,,,明天会有人来收。你早点回去，明天要是挂着黑眼圈的话，我可是会转头就走。,,,,"charfadein(L,1)","源类型=type:txt_SWQ; 层级=6; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""接受邀请"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-7,旁白,hide,苏晚晴_0,,,,,N1~IceCream,,unlockmusic(Music1),源类型=type:exeBC; 层级=7
+7,旁白,hide,苏晚晴_0,,,,,,,,源类型=type:exeBC; 层级=7
 10,旁白,hide,苏晚晴_0,,,你站在门口，忽然想起上一次站在这里，还是例会那天。你们站在同一片星空下，畅谈着人生的困境和理想，彼时的你还不知道，一条小小的生命会在同一个晚上离开。,,,,"charfadeout(L,1)","源类型=type:txt_pb; 层级=8; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""参加例会"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 25,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=9
 12,苏晚晴,hide,,,,江离同学。,,,,,"源类型=type:txt_SWQ; 层级=10; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""接受邀请"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
@@ -55,7 +55,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 67,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=46
 66,旁白,hide,,,,你只说了一个字。但下一秒就在心里后悔起这个草率的应允。明日的游乐园之约本已是煮熟的鸭子，却在临近出锅前被郭孝君突然抛出的死线生生压在了案板上，吃起来总有股烧焦的怪味。,,,,,"源类型=type:txt_pb; 层级=47; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""接受邀请"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 79,旁白,hide,,,,无论天台上的豪言壮语如何激励人心，当现实的重压重新落下的那一刻，青年仿佛又回到了那个无能为力的泥潭之中。,,,,,源类型=type:txt_pb; 层级=48
-69,旁白,hide,,,,导师点了点头，似乎对你的顺从并不感到意外，只是将那叠薄薄的打印稿不容拒绝地塞进了你的指尖。,,stop,,"bgfade(对峙_48,1)",源类型=type:txt_pb; 层级=49
+69,旁白,hide,,,,导师点了点头，似乎对你的顺从并不感到意外，只是将那叠薄薄的打印稿不容拒绝地塞进了你的指尖。,,,,"bgfade(对峙_48,1)",源类型=type:txt_pb; 层级=49
 70,郭孝君,hide,,,,希望你这次可以说到做到。酝酿了这么久的课题，总得拿点东西出来。别让我周三时在别的老师面前难做。,,,,,源类型=type:txt_GXJ; 层级=50
 71,你,hide,,,,我知道。总不能每次都让您替我兜底。,,,,,源类型=type:txt_you; 层级=51
 72,旁白,hide,,,,你听见自己的声音里有一根很细的刺。他当然也听出来了。,,,,,源类型=type:txt_pb; 层级=52

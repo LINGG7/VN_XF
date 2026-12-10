@@ -42,13 +42,13 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 46,旁白,hide,,,,而你——一个刚读完研一不久的普通学生，正因为自己的一时好奇而深陷于到这场始料未及的风暴中心。,,,,,源类型=type:txt_pb; 层级=39
 47,旁白,hide,,,,墙外，西装男们在一番搜索后并无斩获，领头的那人对着耳麦低声说了些什么，挥挥手便带着人往巷子另一头追了过去。,,,,,源类型=type:txt_pb; 层级=40
 48,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=41
-49,旁白,hide,,,,皮鞋踩在青石板上的脆响渐渐远去，但你的心脏却依旧在胸腔内狂跳不止。直到整条巷子重归寂静，女人这才松开了捂在你嘴唇上的手，一脸歉意地朝你小鞠一躬。,,N4~AtTheEndOfAllThings,,"unlockmusic(Music4)&bgfade(上前查看_31,1)","源类型=type:txt_pb; 层级=42; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""静止不动"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-51,??,hide,希芙_0,,,谢谢你，刚才没有暴露我。,,,,"charfadein(L,1)",源类型=type:txt_QQ; 层级=43
+49,旁白,hide,,,,皮鞋踩在青石板上的脆响渐渐远去，但你的心脏却依旧在胸腔内狂跳不止。直到整条巷子重归寂静，女人这才松开了捂在你嘴唇上的手，一脸歉意地朝你小鞠一躬。,,,,"bgfade(上前查看_31,1)","源类型=type:txt_pb; 层级=42; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""静止不动"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+51,??,hide,希芙_0,,,谢谢你，刚才没有暴露我。,,N15~DragonsLullaby2023,,"unlockmusic(Music15)&charfadein(L,1)",源类型=type:txt_QQ; 层级=43
 52,你,hide,希芙_0,,,毕竟我也不知道他们会不会把我一起抓走。,,,,"charfadeout(L,1)",源类型=type:txt_you; 层级=44
 53,旁白,hide,,,,你朝后退开一小步，让两人重新回到安全的社交距离。,,,,,源类型=type:txt_pb; 层级=45
 54,你,hide,,,,所以他们都是些什么人，为什么要来抓你？,,,,jump(56),源类型=type:txt_you; 层级=46; gotomainline=56
 50,旁白,hide,,,,皮鞋踩在青石板上的脆响渐渐远去，但你的心脏却依旧在胸腔内狂跳不止。直到整条巷子重归寂静，你这才松开钳在女人手腕上的手指，把肢体冲突降级为言语质问。,,,,"bgfade(上前查看_31,1)","源类型=type:txt_pb; 层级=42; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""用力挣脱"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
-55,你,hide,,,,他们是什么人，为什么要来抓你？,,,,,源类型=type:txt_you; 层级=43
+55,你,hide,,,,他们是什么人，为什么要来抓你？,,N15~DragonsLullaby2023,,unlockmusic(Music15),源类型=type:txt_you; 层级=43
 56,??,hide,希芙_0,,,应该是实验室的外派人员，专门被派来逮我这台原型机回去。,,,,"charfadein(L,1)",源类型=type:txt_QQ; 层级=44
 57,你,hide,希芙_0,,,原型机？,,,,"charfadeout(L,1)",源类型=type:txt_you; 层级=45
 58,旁白,hide,,,,你仔细打量了她一番，无论皮肤还是毛发都没有明显的人造痕迹，就连方才额头上流下的汗液和手上的体温都令人感到无比真实，俨然就是一名如假包换的美少女。,,,,,源类型=type:txt_pb; 层级=46
@@ -62,7 +62,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 66,希芙,hide,,,,所以我趁着安保交接的间隙逃了出来，当时心里只有一个念头，就是不想再痛了......,,,,,源类型=type:txt_THF; 层级=54
 67,旁白,hide,,,,“哔哔——”,,,,playsfx(LowBattery),源类型=type:txt_pb; 层级=55
 68,旁白,hide,,,,一声清晰的蜂鸣不期而至，把她还未的话掐断在原地。透过细腻光滑的皮肤，一个淡红色的低电量警示悄然爬上她雪白的玉颈，像一滴凝固在皮肤上的蜡。,,,,"bgfade(上前查看_31,1)",源类型=type:txt_pb; 层级=56
-69,你,hide,,,,那......要不先跟我回去吧。,,,,,源类型=type:txt_you; 层级=57
+69,你,hide,,,,那......要不先跟我回去吧。,,N4~AtTheEndOfAllThings,,unlockmusic(Music4),源类型=type:txt_you; 层级=57
 70,旁白,hide,,,,面对少女无人庇护的悲惨处境，于心不忍的青年终究还是敞开了接纳的门。,,,,,源类型=type:txt_pb; 层级=58
 71,你,hide,,,,我家就在楼上，房间不算很大，但多少还是可以帮你充充电。,,,,,源类型=type:txt_you; 层级=59
 72,你,hide,,,,之后的事情可以再想办法，既然刚才一墙之隔都没有发现你，说明至少他们当时还没来得及给你装上定位器之类的东西。,,,,,源类型=type:txt_you; 层级=60

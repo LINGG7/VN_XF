@@ -1,5 +1,5 @@
 ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Command,Note
-1,旁白,hide,,,,,,N7~Cicadas,false,"unlockmusic(Music7)&bgfade(天台聚餐（上）_1,1)",源类型=type:exeBC; 层级=0
+1,旁白,hide,,,,,,,false,"bgfade(天台聚餐（上）_1,1)",源类型=type:exeBC; 层级=0
 2,你,hide,,,,所以，你来找我就是因为社长要你来报信？这算哪门子“被欺负”，总不能是克扣了你的维修经费吧？,,,,,"源类型=type:txt_you; 层级=1; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""关心伤势"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 4,芬德,hide,,,,当然不是，但那小子还欠我三顿token儿没结呢！,,,,,源类型=type:txt_FD; 层级=2
 5,旁白,hide,,,,趁你起身关电脑的工夫，它突然在桌前180度地转了一圈，尾羽翘起来对着你的脸。,,,,jump(9),源类型=type:txt_pb; 层级=3; gotomainline=9
@@ -12,7 +12,7 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 12,芬德,hide,,,,不是......有东西卡里边了，帮个忙呗。,,,,,源类型=type:txt_FD; 层级=7
 13,旁白,hide,,,,它又抖了抖自己那并不存在的屁股，露出一截雪白的信封边角，在暗色的羽毛间格外醒目。,,,,,源类型=type:txt_pb; 层级=8
 14,旁白,hide,,,,指尖刚触到那截露在羽毛外的信封边角，芬德就像被烫到似的猛地抖了下身子，一张巴掌大的信封便顺着松动的缝隙滑了出来，正正落进了你的掌心。,,,,"bgfade(天台聚餐（上）_14,1)",源类型=type:txt_pb; 层级=9
-15,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=10
+15,旁白,hide,,,,,,N4~AtTheEndOfAllThings,,unlockmusic(Music4),源类型=type:exeBC; 层级=10
 16,你,hide,,,,聚餐邀请函，署名：苏晚晴。,,,,,"源类型=type:txt_you; 层级=11; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""呆在家里"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 18,旁白,hide,,,,那是你去年在社团招新会上结识的一位研三艺术系学姐，尽管专业跨度不小，却因为共同参与过一次校园AI艺术装置展的合作，至今仍保持着不远不近的联络。,,,,,源类型=type:txt_pb; 层级=12
 19,旁白,hide,,,,身旁这只机械鹦鹉的美术方案就是出自她的手笔，某种意义上也算是芬德的半个母亲。,,,,,源类型=type:txt_pb; 层级=13
@@ -36,19 +36,19 @@ ID,Speaker,HeadProfile,CharLeft,CharMid,CharRight,Text,Background,BGM,Voice,Comm
 39,旁白,hide,,,,你重重揉了把它那颗滑溜溜的脑袋，便头也不回地走向机房门口。身后传来它扑棱着翅膀追上来的动静，没一会儿就跟块狗皮膏药似得黏回了的肩膀。,,,,"bgfade(天台聚餐（上）_39,1)",源类型=type:txt_pb; 层级=27
 40,芬德,hide,,,,载我一程呗，江离老弟。看在我帮你递信跑腿还挨了顿揍的份儿上，总不能让我这带伤的鸟儿自己飞回去吧？,,,,,源类型=type:txt_FD; 层级=28
 41,旁白,hide,,,,,,,,,源类型=type:exeBC; 层级=29
-42,你,hide,,,,挨揍？,,,,,"源类型=type:txt_you; 层级=30; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""直问原因"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
+42,你,hide,,,,挨揍？,,N15~DragonsLullaby2023,,unlockmusic(Music15),"源类型=type:txt_you; 层级=30; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""直问原因"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 44,旁白,hide,,,,虽然先前早有疑心，但当这身伤势的成因从它自己口中得到证实的那一刻，身为一个刚失去智能助手的主人，心里还是难免咯噔了一下。,,,,,源类型=type:txt_pb; 层级=31
 45,你,hide,,,,谁揍了你？,,,,,源类型=type:txt_you; 层级=32
 46,芬德,hide,,,,啊这......这是能说的吗？,,,,,源类型=type:txt_FD; 层级=33
 47,你,hide,,,,别玩烂梗了，我看你伤得也不轻。如果是被人故意搞成这样，身为你的模型训练者，我自然有理由为你讨回公道。,,,,,源类型=type:txt_you; 层级=34
 48,芬德,hide,,,,呵，这时候想起自己是我的生物爹了......刚刚还下手没轻没重的，毛都快被你摸秃皮了。哎......,,,,,源类型=type:txt_FD; 层级=35
 49,旁白,hide,,,,它的声音低了些，尾羽也耷拉下来，连那对总转得滴溜溜的深紫眸子都黯淡了些。,,,,"loadScript(机房谈话（下）, 43)",源类型=type:txt_pb; 层级=36; gotomainline=机房谈话_43
-50,你,hide,,,,......,,N7~Cicadas,,"unlockmusic(Music7)&bgfade(天台聚餐（上）_50,1)",源类型=type:txt_you; 层级=37
+50,你,hide,,,,......,,,,"bgfade(天台聚餐（上）_50,1)",源类型=type:txt_you; 层级=37
 64,你,hide,,,,嗯......会好起来的。以后要是有人再欺负你，你可以随时给我说，我帮你想办法收拾他们。,,,,,源类型=type:txt_you; 层级=38
 65,旁白,hide,,,,人类的手指在那身亮闪闪的羽毛上温柔地拍了拍，指尖从布满划痕的裂口处小心翼翼地划过，门窗射入的日光把伤口处的凝胶烘烤地温热而滑腻，像流出的鲜血般粘在你的心窝。,,,,,源类型=type:txt_pb; 层级=39
 66,旁白,hide,,,,芬德把头轻轻靠在你的耳廓上，两颗紫眸惬意地眯着——那是被挠到痒处时才会露出的、带着点傻气的满足的神态。,,,,,源类型=type:txt_pb; 层级=40
 67,旁白,hide,,,,一路无话。,,,,"bgfade(毕加索之死（终）_42,1)",源类型=type:txt_pb; 层级=41; 选项/备注=这一幕与下一幕之间插入黑场过渡，并伴随着一声开门的音效
-68,旁白,hide,,,,门在机械的控制下嘎吱一声打开，把正午的高温和室外的干燥一齐抛进了日光切出的小小缝隙之间。,,,,"playsfx(DoorCloseORLock)&loadScript(天台聚餐（中）, 1)",源类型=type:txt_pb; 层级=42; gotomainline=天台聚餐（中）_1
+68,旁白,hide,,,,门在机械的控制下嘎吱一声打开，把正午的高温和室外的干燥一齐抛进了日光切出的小小缝隙之间。,,N23~Simplicity,,"unlockmusic(Music23)&playsfx(DoorCloseORLock)&loadScript(天台聚餐（中）, 1)",源类型=type:txt_pb; 层级=42; gotomainline=天台聚餐（中）_1
 43,你,hide,,,,我看我也没什么拒绝的权力......站稳了，别被颠下来。,,,,,"源类型=type:txt_you; 层级=30; wherelist={""wheretype"":""1"",""wheredatas"":[{""sortnum"":""1"",""way"":""="",""conditions"":[{""algorithm"":""+"",""valuetype"":""4"",""valuekey"":"""",""valuedata"":""关心伤势"",""dowlist4"":[]}],""targets"":[{""algorithm"":""+"",""valuetype"":""1"",""valuekey"":"""",""valuedata"":""1"",""dowlist4"":[]}]}]}"
 51,芬德,hide,,,,好嘞，江师傅。,,,,,源类型=type:txt_FD; 层级=31; 选项/备注=立绘笑脸表情
 52,旁白,hide,,,,油嘴滑舌的小喙刚要凑到你耳边贫第二句，就被你轻轻弹了回去。一人一鸟的两只影子在窗户跃入的斜光里无限拉长，顺着楼梯的浅灰色的台阶一路甩荡。,,,,"bgfade(天台聚餐（上）_52,1)",源类型=type:txt_pb; 层级=32
