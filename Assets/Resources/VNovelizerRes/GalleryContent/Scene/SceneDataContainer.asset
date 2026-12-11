@@ -21,7 +21,7 @@ MonoBehaviour:
     DetailText: "\u591C\u5DF7\u521D\u9047"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 6a8f27d19cf976e4aa40d95ac0f0ac2a, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u4E0A\u524D\u67E5\u770B_31"
     isUnLocked: 0
   - VNscriptID: xf_scene_my_name
@@ -32,7 +32,7 @@ MonoBehaviour:
     DetailText: "\u53EB\u6211\u6C5F\u79BB"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 5fdb0410cdfd73b4391c1c02c3b0836d, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u5BB6\u4E2D\u8C08\u8BDD\uFF08\u4E0A\uFF09_57"
     isUnLocked: 0
   - VNscriptID: xf_scene_night_invitation
@@ -43,7 +43,7 @@ MonoBehaviour:
     DetailText: "\u591C\u98CE\u91CC\u7684\u9080\u7EA6"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: d9fa5e6c02c89f64ea3812dbf0c8636f, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u665A\u95F4\u9080\u7EA6\uFF08\u4E0B\uFF09_67"
     isUnLocked: 0
   - VNscriptID: xf_scene_picasso_in_his_hands
@@ -54,7 +54,7 @@ MonoBehaviour:
     DetailText: "\u6367\u5728\u624B\u5FC3\u7684\u7B11\u8138"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: f67c0602f3cb95b40a53104a4bb8f134, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u7B2C\u4E00\u591C\uFF08\u4E0A\uFF09_15"
     isUnLocked: 0
   - VNscriptID: xf_scene_pinky_promise
@@ -65,7 +65,7 @@ MonoBehaviour:
     DetailText: "\u4E00\u767E\u5E74\uFF0C\u4E0D\u8BB8\u53D8"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: ac6a95976bc01eb4c9f88b5b87c3d3ec, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_4"
     isUnLocked: 0
   - VNscriptID: xf_scene_goodnight_picasso
@@ -76,7 +76,7 @@ MonoBehaviour:
     DetailText: "\u665A\u5B89\uFF0C\u6BD5\u52A0\u7D22"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: d0413c7b5248353419a732ce58ee9036, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u6BD5\u52A0\u7D22\u4E4B\u6B7B\uFF08\u7EC8\uFF09_66"
     isUnLocked: 0
   - VNscriptID: xf_scene_rooftop_lunch
@@ -87,7 +87,7 @@ MonoBehaviour:
     DetailText: "\u5929\u53F0\u5348\u9910"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 4abb717ea477b2a45a0841cb305ba67a, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E2D\uFF09_6"
     isUnLocked: 0
   - VNscriptID: xf_scene_a_free_bird
@@ -98,7 +98,7 @@ MonoBehaviour:
     DetailText: "\u60F3\u505A\u4E00\u53EA\u81EA\u7531\u7684\u9E1F"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 0993e79aeeefd474f89e8874dd09078c, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u5929\u53F0\u805A\u9910\uFF08\u4E0B\uFF09_61"
     isUnLocked: 0
   - VNscriptID: xf_scene_after_lights_out
@@ -109,7 +109,7 @@ MonoBehaviour:
     DetailText: "\u706F\u706D\u4EE5\u540E"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 08951723c081b4a45878e32116c79c39, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u805A\u9910\u540E\u7EED3_74"
     isUnLocked: 0
   - VNscriptID: xf_scene_standing_up_to_guo
@@ -120,7 +120,7 @@ MonoBehaviour:
     DetailText: "\u6211\u7684\u56DE\u7B54\u4E5F\u662F\u4E00\u6837\uFF0C\u8001\u5E08"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: b5c84c336597b4e4f8be56261d67d57b, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_10"
     isUnLocked: 0
   - VNscriptID: xf_scene_warm_spark
@@ -131,7 +131,7 @@ MonoBehaviour:
     DetailText: "\u4E00\u9897\u6E29\u70ED\u7684\u706B\u79CD"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 7b045697124ad424aa3b41065ede2984, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0A\uFF09_56"
     isUnLocked: 0
   - VNscriptID: xf_scene_welcome_home
@@ -142,6 +142,6 @@ MonoBehaviour:
     DetailText: "\u6B22\u8FCE\u56DE\u6765\uFF0C\u6C5F\u79BB"
     LockedSprite: {fileID: 0}
     LockedSpritePath: 
-    UnLockedSprite: {fileID: 0}
+    UnLockedSprite: {fileID: 21300000, guid: 869623b171aa8b842b8a80d681735d5f, type: 3}
     UnLockedSpritePath: "VNovelizerRes/Backgrounds/\u81EA\u767D\uFF08\u4E0B\uFF09_48"
     isUnLocked: 0

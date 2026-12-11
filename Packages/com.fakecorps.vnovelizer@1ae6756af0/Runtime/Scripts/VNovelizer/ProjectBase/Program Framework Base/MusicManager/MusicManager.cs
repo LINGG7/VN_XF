@@ -509,6 +509,12 @@ public class MusicManager : BaseManager<MusicManager>
     private void LoadSFXClip(string name, UnityAction<AudioClip> callback)
     {
         string path = VNProjectConfig.Instance.SFXResPath + "/" + name;
+        ResourcesManager resources = ResourcesManager.GetInstance();
+        if (resources.PreviewResourceProvider?.Handles(path, typeof(AudioClip)) == true)
+        {
+            resources.LoadAsync(path, callback);
+            return;
+        }
         if (sfxClips.TryGetValue(path, out AudioClip cached) && cached != null &&
             cached.loadState == AudioDataLoadState.Loaded)
         {
@@ -523,7 +529,7 @@ public class MusicManager : BaseManager<MusicManager>
         waiting = new List<UnityAction<AudioClip>>();
         if (callback != null) waiting.Add(callback);
         pendingSfx.Add(path, waiting);
-        ResourcesManager.GetInstance().LoadAsync<AudioClip>(path, clip =>
+        resources.LoadAsync<AudioClip>(path, clip =>
             MonoManager.GetInstance().StartCoroutine(PrepareSFXClip(path, clip)));
     }
 

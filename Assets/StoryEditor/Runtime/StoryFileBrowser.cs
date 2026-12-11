@@ -15,7 +15,7 @@ namespace VNStoryEditor
         public static void Open(MonoBehaviour receiver, Action<string, byte[]> receive)
         {
 #if UNITY_EDITOR
-            string path = UnityEditor.EditorUtility.OpenFilePanelWithFilters("打开剧本", "", new[] { "剧本", "json,xlsx" });
+            string path = UnityEditor.EditorUtility.OpenFilePanelWithFilters("打开剧本或素材清单", "", new[] { "剧本或素材清单", "json,xlsx" });
             if (!string.IsNullOrEmpty(path))
                 receive(Path.GetFileName(path), File.ReadAllBytes(path));
 #elif UNITY_WEBGL

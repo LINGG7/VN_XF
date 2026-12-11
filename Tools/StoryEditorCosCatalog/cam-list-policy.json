@@ -1,0 +1,19 @@
+{
+  "version": "2.0",
+  "statement": [
+    {
+      "effect": "allow",
+      "action": ["name/cos:GetBucket"],
+      "resource": ["qcs::cos:ap-chengdu:uid/1437342219:game-res-1437342219/*"],
+      "condition": {
+        "string_equal": {
+          "cos:prefix": [
+            "vn%2Fzybcqdxy%2Feditor%2Fresources%2Fbackgrounds%2F",
+            "vn%2Fzybcqdxy%2Feditor%2Fresources%2Faudio%2Fbgm%2F",
+            "vn%2Fzybcqdxy%2Feditor%2Fresources%2Faudio%2Fsfx%2F"
+          ]
+        }
+      }
+    }
+  ]
+}

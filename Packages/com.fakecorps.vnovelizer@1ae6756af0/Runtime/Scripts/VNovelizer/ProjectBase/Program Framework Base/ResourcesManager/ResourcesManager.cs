@@ -7,18 +7,28 @@ using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
 
+public interface IVNPreviewResourceProvider
+{
+    bool Handles(string key, Type assetType);
+    UnityEngine.Object GetCached(string key, Type assetType);
+    IEnumerator Load(string key, Type assetType, Action<UnityEngine.Object> callback);
+}
+
 /// <summary>
 /// Central Addressables loader. Addresses keep the old Resources-style keys
 /// so existing config paths continue to work after assets are marked addressable.
 /// </summary>
 public class ResourcesManager : BaseManager<ResourcesManager>
 {
+    public IVNPreviewResourceProvider PreviewResourceProvider { get; set; }
     private readonly Dictionary<string, AsyncOperationHandle> loadedAssetHandles = new Dictionary<string, AsyncOperationHandle>();
     private readonly Dictionary<string, AsyncOperationHandle> loadedAssetListHandles = new Dictionary<string, AsyncOperationHandle>();
     private readonly Dictionary<string, AsyncOperationHandle> loadedLocationHandles = new Dictionary<string, AsyncOperationHandle>();
 
     public T Load<T>(string name) where T : UnityEngine.Object
     {
+        if (PreviewResourceProvider?.Handles(name, typeof(T)) == true)
+            return PreviewResourceProvider.GetCached(name, typeof(T)) as T;
 #if UNITY_WEBGL && !UNITY_EDITOR
         Debug.LogWarning($"[ResourcesManager] Synchronous Addressables loading is not supported on WebGL. Using Resources fallback for: {name}");
         return LoadFromResources<T>(name);
@@ -126,6 +136,12 @@ public class ResourcesManager : BaseManager<ResourcesManager>
             }
         }
 
+        if (PreviewResourceProvider?.Handles(name, typeof(T)) == true)
+        {
+            MonoManager.GetInstance().StartCoroutine(ILoadAsync<T>(name, callback, taskID));
+            return;
+        }
+
         T localAsset = Resources.Load<T>(name);
         if (localAsset != null)
         {
@@ -193,6 +209,16 @@ public class ResourcesManager : BaseManager<ResourcesManager>
 
     private IEnumerator ILoadAsync<T>(string name, UnityAction<T> callback, string taskID) where T : UnityEngine.Object
     {
+        IVNPreviewResourceProvider preview = PreviewResourceProvider;
+        if (preview?.Handles(name, typeof(T)) == true)
+        {
+            T result = preview.GetCached(name, typeof(T)) as T;
+            if (result == null) yield return preview.Load(name, typeof(T), asset => result = asset as T);
+            if (!string.IsNullOrEmpty(taskID)) LoadingProgressManager.GetInstance().CompleteTask(taskID);
+            callback?.Invoke(result);
+            yield break;
+        }
+
         IList<IResourceLocation> locations = null;
         yield return GetResourceLocationsAsync<T>(name, result => locations = result);
 
@@ -240,6 +266,15 @@ public class ResourcesManager : BaseManager<ResourcesManager>
 
     private IEnumerator ILoadOptionalAsync<T>(string name, UnityAction<T> callback) where T : UnityEngine.Object
     {
+        IVNPreviewResourceProvider preview = PreviewResourceProvider;
+        if (preview?.Handles(name, typeof(T)) == true)
+        {
+            T cached = preview.GetCached(name, typeof(T)) as T;
+            if (cached != null) callback?.Invoke(cached);
+            else yield return preview.Load(name, typeof(T), asset => callback?.Invoke(asset as T));
+            yield break;
+        }
+
         IList<IResourceLocation> locations = null;
         yield return GetResourceLocationsAsync<T>(name, result => locations = result);
 

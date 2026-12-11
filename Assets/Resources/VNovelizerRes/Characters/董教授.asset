@@ -17,6 +17,7 @@ MonoBehaviour:
   - Element: 0
     Sprite: {fileID: 21300000, guid: fb42f99b0bebad244a20ba78466cdf27, type: 3}
     SpritePath: "VNovelizerRes/CharactersPic/\u8463\u79CB\u6960"
+    Offset: {x: 0, y: 0}
   HeadSprites: []
   SpeakerBox: {fileID: 0}
   HeadFrame: {fileID: 0}

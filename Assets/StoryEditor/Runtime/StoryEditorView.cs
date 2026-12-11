@@ -5,9 +5,11 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using Newtonsoft.Json.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Networking;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.Scripting;
 using UnityEngine.UI;
@@ -91,8 +93,16 @@ namespace VNStoryEditor
         private int selectedIndex;
         private StoryCommand selectedCommand;
         private Picker picker;
+        private const int ResourcePageSize = 60;
+        private int resourcePage;
         private TMP_InputField assetTarget;
         private Func<StoryAssetCatalog, string[]> assetOptions;
+        private StoryRemoteAssetManifest remoteManifest;
+        private StoryRemoteAssets remoteAssets;
+        private StoryRemoteCatalogSource remoteCatalog;
+        private StoryRemoteCatalogSource fetchingCatalog;
+        private string remoteLoadError;
+        private bool preparingPreview;
         private int choiceIndex;
         private StoryBranchConditions.Mode conditionMode;
         private string[] conditionTags = Array.Empty<string>();
@@ -141,6 +151,8 @@ namespace VNStoryEditor
             assets.ReadMusicGallery();
 
             open.onClick.AddListener(OpenFile);
+            TMP_Text openLabel = open.GetComponentInChildren<TMP_Text>();
+            if (openLabel != null) openLabel.text = "导入剧本 / 清单";
             newStory.onClick.AddListener(OpenNewStory);
             addNode.onClick.AddListener(AddNode);
             deleteNode.onClick.AddListener(OpenDeleteNode);
@@ -183,7 +195,11 @@ namespace VNStoryEditor
                 OpenPicker("匹配方式", "搜索匹配方式");
             });
             closeAssets.onClick.AddListener(() => assetPopup.SetActive(false));
-            findAsset.onValueChanged.AddListener(_ => FillPicker());
+            findAsset.onValueChanged.AddListener(_ =>
+            {
+                resourcePage = 0;
+                FillPicker();
+            });
 
             for (int i = 0; i < fields.Length; i++)
             {
@@ -207,7 +223,7 @@ namespace VNStoryEditor
             BindAssetField(StoryField.CharLeft, "立绘", catalog => catalog.portraits);
             BindAssetField(StoryField.CharMid, "立绘", catalog => catalog.portraits);
             BindAssetField(StoryField.CharRight, "立绘", catalog => catalog.portraits);
-            BindAssetField(StoryField.Background, "背景", catalog => catalog.backgrounds);
+            BindAssetField(StoryField.Background, "背景", catalog => catalog.ResourcesFor(StoryMaterialKind.Background), true);
             fields[(int)StoryField.BGM].onSelect.AddListener(_ => OpenBgmEditor());
             BindAssetField(StoryField.Voice, "语音", catalog => catalog.voice);
 
@@ -233,6 +249,12 @@ namespace VNStoryEditor
             SelectChapter(0);
             assetPopup.SetActive(false);
             ShowInspector(Inspector.Scene);
+            try
+            {
+                var source = StoryRemoteCatalogSource.FromLaunchUrl(Application.absoluteURL);
+                if (source != null) UseRemoteCatalog(source);
+            }
+            catch (Exception error) { ShowError(error); }
 #if !UNITY_EDITOR
             StartCoroutine(RefreshAddressableMusic());
 #endif
@@ -534,7 +556,25 @@ namespace VNStoryEditor
             IReadOnlyList<StoryDocument> imported;
             string extension = Path.GetExtension(fileName);
             if (string.Equals(extension, ".json", StringComparison.OrdinalIgnoreCase))
-                imported = new[] { StoryJson.Import(Encoding.UTF8.GetString(bytes), fileName, speakers) };
+            {
+                string json = Encoding.UTF8.GetString(bytes).TrimStart('\uFEFF');
+                if (json.TrimStart().StartsWith("{", StringComparison.Ordinal))
+                {
+                    JObject data = JObject.Parse(json);
+                    if ((string)data["schema"] == StoryRemoteCatalogSource.Schema)
+                        UseRemoteCatalog(new StoryRemoteCatalogSource((string)data["projectId"], (string)data["catalogUrl"]));
+                    else
+                    {
+                        var manifest = StoryRemoteAssetManifest.Parse(data);
+                        CheckRemoteProject(manifest.ProjectId);
+                        remoteCatalog = null;
+                        materialsPanel.SetRemoteRefresh(false);
+                        LoadRemoteManifest(manifest);
+                    }
+                    return;
+                }
+                imported = new[] { StoryJson.Import(json, fileName, speakers) };
+            }
             else if (string.Equals(extension, ".xlsx", StringComparison.OrdinalIgnoreCase))
             {
                 using (var stream = new MemoryStream(bytes, false))
@@ -550,6 +590,85 @@ namespace VNStoryEditor
             documents.AddRange(imported);
             SelectChapter(first);
             status.text = $"已打开 {imported.Count} 章，共 {imported.Sum(document => document.Rows.Count)} 行。";
+        }
+
+        private void CheckRemoteProject(string projectId)
+        {
+            if (preparingPreview || !editor.activeSelf)
+                throw new InvalidOperationException("正在准备试玩，请稍后再加载素材清单。");
+            string activeProject = remoteCatalog?.ProjectId ?? remoteManifest?.ProjectId;
+            if (activeProject != null && documents.Count > 0 && activeProject != projectId)
+                throw new InvalidOperationException("当前会话已有另一项目的剧本。请保存草稿并重新打开编辑器，再加载新项目的素材库。");
+        }
+
+        private void UseRemoteCatalog(StoryRemoteCatalogSource source)
+        {
+            CheckRemoteProject(source.ProjectId);
+            if (remoteManifest != null && remoteManifest.ProjectId != source.ProjectId)
+            {
+                remoteAssets?.Dispose();
+                remoteAssets = null;
+                remoteManifest = null;
+                assets.UseRemoteManifest(null);
+                if (assetPopup.activeSelf) FillPicker();
+                materialsPanel.RefreshStatus();
+            }
+            remoteCatalog = source;
+            materialsPanel.SetRemoteRefresh(true);
+            RefreshRemoteCatalog(true);
+        }
+
+        private void RefreshRemoteCatalog(bool showStatus)
+        {
+            if (remoteCatalog == null || fetchingCatalog == remoteCatalog || preparingPreview || !editor.activeSelf) return;
+            if (showStatus) SetStatus("正在读取 COS 素材库…");
+            fetchingCatalog = remoteCatalog;
+            StartCoroutine(FetchRemoteCatalog(remoteCatalog, showStatus));
+        }
+
+        private IEnumerator FetchRemoteCatalog(StoryRemoteCatalogSource source, bool showStatus)
+        {
+            using (var request = UnityWebRequest.Get(source.CatalogUrl))
+            {
+                request.timeout = 15;
+                yield return request.SendWebRequest();
+                if (fetchingCatalog == source) fetchingCatalog = null;
+                if (remoteCatalog != source || preparingPreview || !editor.activeSelf) yield break;
+                try
+                {
+                    if (request.responseCode == 409)
+                        throw new InvalidDataException((string)JObject.Parse(request.downloadHandler.text)["error"]);
+                    if (request.result != UnityWebRequest.Result.Success)
+                        throw new IOException(request.error);
+                    var manifest = StoryRemoteAssetManifest.Parse(request.downloadHandler.text);
+                    if (manifest.ProjectId != source.ProjectId)
+                        throw new InvalidDataException("目录返回了其他项目的素材。");
+                    if (!manifest.Matches(remoteManifest)) LoadRemoteManifest(manifest);
+                    if (showStatus) SetStatus($"COS 素材库已刷新，共 {manifest.Assets.Count} 项。");
+                }
+                catch (Exception error)
+                {
+                    SetStatus($"COS 素材库刷新失败 · {error.Message}。可在资源协作中重试。");
+                }
+            }
+        }
+
+        private void LoadRemoteManifest(StoryRemoteAssetManifest manifest)
+        {
+            var provider = new StoryRemoteAssets(manifest, message =>
+            {
+                remoteLoadError = message;
+                SetStatus(message);
+                Debug.LogWarning(message);
+            });
+            remoteAssets?.Dispose();
+            remoteManifest = manifest;
+            remoteAssets = provider;
+            assets.UseRemoteManifest(manifest);
+            if (assetPopup.activeSelf) FillPicker();
+            graph.Draw(Chapter, selectedIndex, false);
+            materialsPanel.RefreshStatus();
+            SetStatus($"已加载项目「{manifest.ProjectId}」的远程素材清单，共 {manifest.Assets.Count} 项。");
         }
 
         private void Export()
@@ -643,11 +762,24 @@ namespace VNStoryEditor
 
         internal void SetStatus(string message) => status.text = message;
 
-#if UNITY_EDITOR
         internal void RefreshAssetCatalog()
+        {
+            if (remoteCatalog != null)
+            {
+                RefreshRemoteCatalog(true);
+                return;
+            }
+#if UNITY_EDITOR
+            RefreshLocalAssetCatalog();
+#endif
+        }
+
+#if UNITY_EDITOR
+        internal void RefreshLocalAssetCatalog()
         {
             UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceSynchronousImport);
             assets = StoryAssetCatalog.Read();
+            assets.UseRemoteManifest(remoteManifest);
             assets.ReadMusicGallery();
             if (assetPopup.activeSelf && picker == Picker.Assets) FillPicker();
             graph.Draw(Chapter, selectedIndex, false);
@@ -675,24 +807,54 @@ namespace VNStoryEditor
 
         private void Preview()
         {
-            if (Row == null) return;
+            if (Row == null || preparingPreview) return;
             string id = Row[StoryField.ID].Trim();
             if (id.Length == 0 || Chapter.Rows.Count(row => row[StoryField.ID].Trim() == id) != 1)
             {
                 status.text = "请从 ID 唯一的台词开始试玩。";
                 return;
             }
+            remoteLoadError = null;
+            if (remoteAssets != null)
+            {
+                StartCoroutine(PreparePreview(Chapter, selectedIndex, id, previewTags.text));
+                return;
+            }
+            BeginPreview(Chapter, id, previewTags.text);
+        }
+
+        private System.Collections.IEnumerator PreparePreview(StoryDocument chapter, int index, string id, string tags)
+        {
+            preparingPreview = true;
+            preview.interactable = false;
+            SetStatus("正在预载试玩所需的远程素材…");
+            string error = null;
+            try { yield return remoteAssets.Prepare(chapter, index, result => error = result); }
+            finally
+            {
+                preparingPreview = false;
+                preview.interactable = Row != null;
+            }
+            if (error != null) SetStatus(remoteLoadError ?? error);
+            else if (Chapter == chapter && Row != null && Row[StoryField.ID].Trim() == id) BeginPreview(chapter, id, tags);
+            else SetStatus("远程素材已预载。可从当前节点重新开始试玩。");
+        }
+
+        private void BeginPreview(StoryDocument chapter, string id, string tags)
+        {
             try
             {
                 editor.SetActive(false);
                 returnButton.gameObject.SetActive(true);
                 canvas.sortingOrder = 1000;
-                StoryPreview.Start(documents, Chapter, id, previewTags.text);
+                ResourcesManager.GetInstance().PreviewResourceProvider = remoteAssets;
+                StoryPreview.Start(documents, chapter, id, tags);
             }
             catch (Exception error)
             {
                 if (ScriptParser.PreviewSource != null)
                     VNManager.GetInstance().StopStoryEditorPreview();
+                ClearPreviewResourceProvider();
                 RestoreEditor();
                 ShowError(error);
             }
@@ -700,8 +862,31 @@ namespace VNStoryEditor
 
         private void EndPreview()
         {
-            StoryPreview.Stop();
-            RestoreEditor();
+            try { StoryPreview.Stop(); }
+            finally
+            {
+                ClearPreviewResourceProvider();
+                remoteAssets?.CancelDownloads();
+                RestoreEditor();
+                if (remoteLoadError != null) SetStatus(remoteLoadError);
+            }
+        }
+
+        private void ClearPreviewResourceProvider()
+        {
+            var manager = ResourcesManager.GetInstance();
+            if (ReferenceEquals(manager.PreviewResourceProvider, remoteAssets)) manager.PreviewResourceProvider = null;
+        }
+
+        private void OnDestroy()
+        {
+            if (current != this) return;
+            if (remoteAssets != null)
+            {
+                ClearPreviewResourceProvider();
+                remoteAssets.Dispose();
+            }
+            current = null;
         }
 
         private void RestoreEditor()
@@ -1033,14 +1218,14 @@ namespace VNStoryEditor
             }
         }
 
-        private void BindAssetField(StoryField field, string label, Func<StoryAssetCatalog, string[]> options)
+        private void BindAssetField(StoryField field, string label, Func<StoryAssetCatalog, string[]> options, bool remote = false)
         {
             TMP_InputField target = fields[(int)field];
-            target.onSelect.AddListener(_ => OpenAssetPicker(target, label, options));
+            target.onSelect.AddListener(_ => OpenAssetPicker(target, label, options, remote));
         }
 
         internal void PickMaterialAsset(TMP_InputField target, StoryMaterialKind kind) =>
-            OpenAssetPicker(target, StoryMaterials.KindName(kind), catalog => catalog.ResourcesFor(kind));
+            OpenAssetPicker(target, StoryMaterials.KindName(kind), catalog => catalog.ResourcesFor(kind), true);
 
         private void OpenBgmEditor()
         {
@@ -1085,6 +1270,7 @@ namespace VNStoryEditor
         {
             picker = Picker.BgmTracks;
             OpenPicker("BGM 曲目与操作", "搜索曲目或播放操作");
+            RefreshRemoteCatalog(false);
         }
 
         private void SelectBgmTrack(string track)
@@ -1145,10 +1331,10 @@ namespace VNStoryEditor
             switch (selectedCommand.Arguments[index].Kind)
             {
                 case StoryCommand.ValueKind.Background:
-                    OpenAssetPicker(parameters[index], "背景", catalog => catalog.backgrounds);
+                    OpenAssetPicker(parameters[index], "背景", catalog => catalog.ResourcesFor(StoryMaterialKind.Background), true);
                     break;
                 case StoryCommand.ValueKind.Sound:
-                    OpenAssetPicker(parameters[index], "音效", catalog => catalog.sfx);
+                    OpenAssetPicker(parameters[index], "音效", catalog => catalog.ResourcesFor(StoryMaterialKind.Sound), true);
                     break;
                 case StoryCommand.ValueKind.MusicGallery:
                     picker = Picker.MusicGallery;
@@ -1168,16 +1354,18 @@ namespace VNStoryEditor
             OpenPicker("命令", "搜索命令名称或用途");
         }
 
-        private void OpenAssetPicker(TMP_InputField target, string label, Func<StoryAssetCatalog, string[]> options)
+        private void OpenAssetPicker(TMP_InputField target, string label, Func<StoryAssetCatalog, string[]> options, bool remote)
         {
             picker = Picker.Assets;
             assetTarget = target;
             assetOptions = options;
             OpenPicker(label, "搜索资源名称");
+            if (remote) RefreshRemoteCatalog(false);
         }
 
         private void OpenPicker(string label, string placeholder)
         {
+            resourcePage = 0;
             assetLabel.text = label;
             ((TMP_Text)findAsset.placeholder).text = placeholder;
             findAsset.SetTextWithoutNotify(string.Empty);
@@ -1198,8 +1386,7 @@ namespace VNStoryEditor
                 AddInsertionOption("淡出停止（stop）", () => SelectBgmTrack("stop"));
                 AddInsertionOption("暂停（pause）", () => SelectBgmTrack("pause"));
                 AddInsertionOption("恢复（resume）", () => SelectBgmTrack("resume"));
-                foreach (string track in assets.music.Where(track => track.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0).Take(60))
-                    AddListButton(assetList, track, () => SelectBgmTrack(track));
+                AddResourceOptions(assets.ResourcesFor(StoryMaterialKind.Music), query, SelectBgmTrack);
                 return;
             }
             if (picker == Picker.BgmLoop)
@@ -1269,13 +1456,11 @@ namespace VNStoryEditor
                 return;
             }
 
-            foreach (string option in (assetOptions?.Invoke(assets) ?? Array.Empty<string>()).Where(option =>
-                option.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0).Take(60))
-                AddListButton(assetList, option, () =>
-                {
-                    if (Row != null) assetTarget.text = option;
-                    assetPopup.SetActive(false);
-                });
+            AddResourceOptions(assetOptions?.Invoke(assets) ?? Array.Empty<string>(), query, option =>
+            {
+                if (Row != null) assetTarget.text = option;
+                assetPopup.SetActive(false);
+            });
 
             void AddInsertionOption(string label, UnityEngine.Events.UnityAction action)
             {
@@ -1289,6 +1474,25 @@ namespace VNStoryEditor
                 if (label.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)
                     AddListButton(assetList, label, () => SelectConditionMode(mode));
             }
+        }
+
+        private void AddResourceOptions(IEnumerable<string> names, string query, Action<string> select)
+        {
+            string[] matches = names.Where(name => name.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+            int lastPage = Math.Max(0, (matches.Length - 1) / ResourcePageSize);
+            resourcePage = Math.Min(resourcePage, lastPage);
+            if (resourcePage > 0) AddListButton(assetList, $"上一页 · {resourcePage + 1}/{lastPage + 1}", () =>
+            {
+                resourcePage--;
+                FillPicker();
+            });
+            foreach (string name in matches.Skip(resourcePage * ResourcePageSize).Take(ResourcePageSize))
+                AddListButton(assetList, name, () => select(name));
+            if (resourcePage < lastPage) AddListButton(assetList, $"下一页 · {resourcePage + 1}/{lastPage + 1}", () =>
+            {
+                resourcePage++;
+                FillPicker();
+            });
         }
 
         private void SelectCommand(StoryCommand command)

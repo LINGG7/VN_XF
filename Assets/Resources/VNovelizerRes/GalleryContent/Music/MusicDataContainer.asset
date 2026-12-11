@@ -15,145 +15,145 @@ MonoBehaviour:
   musicList:
   - name: Music1
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 32d203d51f20c084dbb0d517a3736a74, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N1~IceCream"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N1~IceCream
     isUnlocked: 0
   - name: Music2
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: a74587078f836584abfb887938e2713f, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N2~sb_castlesinthesky"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N2~sb_castlesinthesky
     isUnlocked: 0
   - name: Music3
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: ea876c6135bd10b46bc36728e2d2c93f, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N3~Moonlight"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N3~Moonlight
     isUnlocked: 0
   - name: Music4
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 019f6d4989775e547b53d0abca7e5da8, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N4~AtTheEndOfAllThings"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N4~AtTheEndOfAllThings
     isUnlocked: 0
   - name: Music5
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 17c7500b12c9ed0478a8b59a676a914a, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N5~Undertow"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N5~Undertow
     isUnlocked: 0
   - name: Music6
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 30fcf992aaf8b644b9d0af7cbdb35cee, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N6~signaltonoise"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N6~signaltonoise
     isUnlocked: 0
   - name: Music7
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: a693fbfcab5c61745998bf3efbba8093, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N7~Cicadas"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N7~Cicadas
     isUnlocked: 0
   - name: Music8
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 70a55e653c5825742a6f88b7b54a2022, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N8~ivan_velkov-adventure-150bpm_guitar-298325"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N8~ivan_velkov-adventure-150bpm_guitar-298325
     isUnlocked: 0
   - name: Music9
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: cfc5fa922abee2948a8098c8d54ec2d8, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N9~Meanwhile"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N9~Meanwhile
     isUnlocked: 0
   - name: Music10
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: a9993288b76d8d14a909d7046fc697e8, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N10~InThisMoment"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N10~InThisMoment
     isUnlocked: 0
   - name: Music11
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: a7e6fc860c30bfa46961d96b39e6ae9a, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N11~sb_lifeinsilico"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N11~sb_lifeinsilico
     isUnlocked: 0
   - name: Music12
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 1bdf3911419f9934db8905befa9183ac, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N12~Decoherence"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N12~Decoherence
     isUnlocked: 0
   - name: Music13
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 35a1d6b37bcb91e4f94325b5f24397d2, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N13~sb_sanctuary"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N13~sb_sanctuary
     isUnlocked: 0
   - name: Music14
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: a5e5266768e360049bf01718b2e9644a, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N14~TheLongDark"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N14~TheLongDark
     isUnlocked: 0
   - name: Music15
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: ddd3aab79cfa2a4499194473f7ecc45e, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N15~DragonsLullaby2023"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N15~DragonsLullaby2023
     isUnlocked: 0
   - name: Music16
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: e1f060ea3a67335439c055a9457a9e39, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N16~月蝕"
+    musicPath: "VNovelizerRes/Audio/Music/BGM/N16~\u6708\u8755"
     isUnlocked: 0
   - name: Music17
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 50b2346d917a6474a9c16391fa35d91c, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N17~Echoes"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N17~Echoes
     isUnlocked: 0
   - name: Music18
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: ac2d7a0bc2cad77439bc0b2535d894b6, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N18~sb_adriftamonginfinitestars"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N18~sb_adriftamonginfinitestars
     isUnlocked: 0
   - name: Music19
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: ac0e87eced48cba40b7b42054ba83be7, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N19~gregorquendel-bach-air-on-the-g-string-bwv-1068-arr-for-music-box-version-2-229179"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N19~gregorquendel-bach-air-on-the-g-string-bwv-1068-arr-for-music-box-version-2-229179
     isUnlocked: 0
   - name: Music20
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 337d4e092bcd7bd4f8f433d9644ae294, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N20~_resolutions"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N20~_resolutions
     isUnlocked: 0
   - name: Music21
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: db46d08360527d54a8fabb78c5e9c211, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N21~starfield_romance1"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N21~starfield_romance1
     isUnlocked: 0
   - name: Music22
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 1d3770c346507d54f8f97bc8bcb6297a, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N22~sb_felicity"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N22~sb_felicity
     isUnlocked: 0
   - name: Music23
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 655068d148cc33e4982d72d95b23cb0e, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N23~Simplicity"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N23~Simplicity
     isUnlocked: 0
   - name: Music24
     picture: {fileID: 0}
-    picturePath: ""
+    picturePath: 
     music: {fileID: 8300000, guid: 3d86070be1ac4f6479d39bf4219aef15, type: 3}
-    musicPath: "VNovelizerRes/Audio/Music/BGM/N24~8bit Bossa"
+    musicPath: VNovelizerRes/Audio/Music/BGM/N24~8bit Bossa
     isUnlocked: 0

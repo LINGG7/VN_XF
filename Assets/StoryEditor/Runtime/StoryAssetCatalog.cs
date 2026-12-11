@@ -19,6 +19,9 @@ namespace VNStoryEditor
         public string[] sfx = Array.Empty<string>();
         public string[] voice = Array.Empty<string>();
         private readonly Dictionary<string, string> musicGallery = new Dictionary<string, string>(StringComparer.Ordinal);
+        private StoryRemoteAssetManifest remoteManifest;
+
+        internal void UseRemoteManifest(StoryRemoteAssetManifest manifest) => remoteManifest = manifest;
 
         internal IEnumerable<KeyValuePair<string, string>> MusicGallery => musicGallery;
 
@@ -58,8 +61,11 @@ namespace VNStoryEditor
 
         private static string[] Order(IEnumerable<string> names) => names.Distinct().OrderBy(name => name, StringComparer.OrdinalIgnoreCase).ToArray();
 
-        public string[] ResourcesFor(StoryMaterialKind kind) => kind == StoryMaterialKind.Background ? backgrounds :
-            kind == StoryMaterialKind.Music ? music : sfx;
+        public string[] ResourcesFor(StoryMaterialKind kind)
+        {
+            string[] local = kind == StoryMaterialKind.Background ? backgrounds : kind == StoryMaterialKind.Music ? music : sfx;
+            return remoteManifest == null ? local : Order(local.Concat(remoteManifest.Assets.Where(asset => asset.Kind == kind).Select(asset => asset.Name)));
+        }
 
         public bool Contains(StoryMaterialKind kind, string name) => ResourcesFor(kind).Contains(name, StringComparer.Ordinal);
 

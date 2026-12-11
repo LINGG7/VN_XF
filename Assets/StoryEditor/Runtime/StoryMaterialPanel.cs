@@ -48,13 +48,21 @@ namespace VNStoryEditor
             apply.onClick.AddListener(Apply);
             saveDraft.onClick.AddListener(view.ExportDraft);
             nextPending.onClick.AddListener(view.FindPendingMaterial);
+            refresh.onClick.AddListener(view.RefreshAssetCatalog);
 #if UNITY_EDITOR
             import.onClick.AddListener(Import);
-            refresh.onClick.AddListener(view.RefreshAssetCatalog);
 #else
             import.gameObject.SetActive(false);
             refresh.gameObject.SetActive(false);
 #endif
+        }
+
+        internal void SetRemoteRefresh(bool enabled)
+        {
+#if !UNITY_EDITOR
+            refresh.gameObject.SetActive(enabled);
+#endif
+            refresh.GetComponentInChildren<TMP_Text>(true).text = enabled ? "刷新 COS 素材" : "刷新资源";
         }
 
         internal void SetRow(StoryRow selected, int cueIndex = 0)
@@ -172,7 +180,7 @@ namespace VNStoryEditor
             try
             {
                 string name = StoryAssetCatalog.ImportFile(kind, file, StoryAssetCatalog.Read());
-                view.RefreshAssetCatalog();
+                view.RefreshLocalAssetCatalog();
                 final.SetTextWithoutNotify(name);
                 view.SetStatus($"已导入 {name}。点击「保存占位」将它绑定到本节点。");
             }

@@ -1,0 +1,11 @@
+{
+  "name": "vn-story-editor-cos-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cos-nodejs-sdk-v5": "3.0.0"
+  }
+}
